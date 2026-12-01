@@ -372,6 +372,7 @@
   var sheet = $('#sheet'), body = $('#shBody'), lastFocus = null, liveCleanup = null, curCase = -1;
   var live = function (p) {
     var bx = document.createElement('div'); bx.className = 'live';
+    if (!p.mobile && matchMedia('(max-width:760px)').matches) p = Object.assign({}, p, { mobile: true });
     bx.innerHTML = '<p class="live-h"><b>' + esc(T('Pruébala tú')) + '</b><span>' + esc(T(p.mobile ? 'Úsala como en el móvil' : 'Estírala desde el tirador para verla en móvil')) + '</span></p>' +
       '<div class="live-st"><div class="live-fr"><div class="live-bar"><i></i><i></i><i></i><span>' + esc(T(p.host)) + '</span></div><div class="live-vp"><img src="' + p.shot + '" alt=""><iframe title="' + esc(T(p.name)) + '" loading="lazy"></iframe></div></div>' +
       (p.mobile ? '' : '<button type="button" class="live-handle" aria-label="' + esc(T('Estirar la web')) + '"><span class="live-px"></span></button>') + '</div>';
@@ -397,6 +398,10 @@
     if (p.cover) { el.classList.add('logo'); el.style.setProperty('--pb', p.cover.pb); el.innerHTML = '<img src="' + p.cover.logo + '" alt="">'; return; }
     if (p.canvas) { el.classList.add('canvas'); el.innerHTML = vtag(p.canvas); return; }
     if (p.lay === 'amigos') { el.classList.add('logo'); el.style.setProperty('--pb', p.tint); el.innerHTML = '<div class="phones" style="--pb:transparent;margin:0;padding:0;height:100%">' + phone(p.media[0]) + phone(p.media[1]) + '</div>'; return; }
+    var small = matchMedia('(max-width:760px)').matches;
+    var mob = small && p.media && p.media.filter(function (x) { return /-m(\.mp4)?(\?.*)?$/.test(x) || /-m$/.test(x); })[0];
+    if (!mob && small && p.phones) mob = p.phones[0];
+    if (mob) { el.classList.add('mob'); el.innerHTML = vtag(mob); return; }
     el.innerHTML = vtag(p.media[0]);
   };
   var thumb = function (p) {
