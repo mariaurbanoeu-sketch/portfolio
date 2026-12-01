@@ -2,7 +2,7 @@
    Siempre se pide primero lo último a la red; la copia guardada solo se usa sin conexión.
    Al publicar, el nombre de la caché cambia solo (ver .github/workflows/pages.yml). */
 var C = 'pu-dev';
-var CORE = ['/', '/css/site.css', '/js/site.js', '/fonts/montserrat.woff2', '/fonts/pixelify.woff2', '/favicon.png', '/favicon-sad.png'];
+var CORE = ['/', '/css/v6.css', '/js/v6.js', '/js/vendor/lenis.min.js', '/fonts/outfit.woff2', '/favicon.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(CORE.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== C; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));

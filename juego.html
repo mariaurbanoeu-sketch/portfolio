@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paula Urbano · Diseñadora y desarrolladora web</title>
+<meta name="description" content="Paula Urbano, diseñadora y desarrolladora web en Valencia. Diseño y programo webs que mis clientes pueden gestionar solos.">
+<meta name="theme-color" content="#221616">
+<link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Paula">
+<link rel="canonical" href="https://paulaurbanog.com/juego/">
+<link rel="alternate" hreflang="en" href="https://paulaurbanog.com/en/">
+<meta property="og:title" content="Paula Urbano · Diseñadora y desarrolladora web">
+<meta property="og:description" content="Diseño y programo webs que mis clientes pueden gestionar solos. Valencia, España.">
+<meta property="og:image" content="https://paulaurbanog.com/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Paula Urbano, diseñadora y desarrolladora web.">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://paulaurbanog.com/">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pixelify.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=90">
+<script>(function(d){d.classList.add('js');try{var q=location.search.match(/[?&]lang=(en|es)/);if(q)localStorage.setItem('lang',q[1]);var L=localStorage.getItem('lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'es';if(!/^(es|ca|gl|eu)/i.test(L)){d.lang='en';d.classList.add('en','en-wait');setTimeout(function(){d.classList.remove('en-wait')},3000);document.write('<script src="js/en.js?v=19"><\/script>')}}catch(e){}var g=!/[?&]modo=normal/.test(location.search);d.classList.add(g?'m-game':'m-fast');try{sessionStorage.setItem('pm',g?'game':'fast')}catch(e){}})(document.documentElement)</script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="intro" id="intro" aria-hidden="true"><canvas id="introCv"></canvas><p class="intro-c"><span id="introStep">wireframe</span><button type="button" id="introSkip">Saltar</button></p></div>
+<div class="ts" id="ts" role="dialog" aria-modal="true" aria-labelledby="tsT">
+  <div class="ts-in">
+    <p class="ts-k">Paula Urbano · Diseñadora y desarrolladora web</p><button type="button" class="lang-b ts-lang" data-lang data-nt>EN</button>
+    <canvas id="tsCv" width="32" height="32" aria-hidden="true"></canvas>
+    <p class="ts-t" id="tsT">Hola, soy Paula</p>
+    <p class="ts-d">Mira mi portfolio o recórrelo jugando. Si no eliges, entras al portfolio en 5 segundos.</p>
+    <div class="ts-b">
+      <button type="button" class="ts-o on" data-ts="fast"><span class="ts-cur" aria-hidden="true"></span>Ver portfolio<small>La versión normal, directa</small></button>
+      <button type="button" class="ts-o ts-sec" data-ts="game"><span class="ts-cur" aria-hidden="true"></span>Modo juego<small>Un mapa con 6 niveles · unos 4 min</small></button>
+    </div>
+    <div class="ts-bar" aria-hidden="true"><i id="tsBar"></i></div>
+    <p class="ts-h">← → para elegir · Enter</p>
+  </div>
+</div>
+
+<header class="hd">
+  <span class="hd-prog" aria-hidden="true"></span>
+  <a class="hd-logo" href="#top">Paula Urbano</a>
+  <nav class="hd-nav" id="nav" aria-label="Secciones">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#figma">Figma</a>
+    <a href="#marcas">Marcas</a>
+    <a href="#sobre">Sobre mí</a>
+    <a href="#contacto" class="hd-cta">Escríbeme</a>
+  </nav>
+  <button class="hd-insp" id="insp" type="button" aria-pressed="false" aria-keyshortcuts="F"><span class="sw" aria-hidden="true"></span><b class="long">Modo Figma</b><b class="short">Figma</b><kbd aria-hidden="true">F</kbd></button>
+  <button class="lang-b hd-lang" type="button" data-lang data-nt>EN</button>
+  <button class="hd-here" id="here" type="button" aria-haspopup="dialog" aria-label="Secciones"><canvas width="9" height="9" aria-hidden="true"></canvas><span id="hereT">Inicio</span><i aria-hidden="true"></i></button>
+  <button class="hd-menu" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><b>Menú</b></button>
+</header>
+
+<main id="main">
+
+<!-- ============ PORTADA ============ -->
+<section class="hero" id="top" data-bg="wine" data-bg-sobrio="cherry" data-frame="Portada">
+  <div class="wf" aria-hidden="true">
+    <div class="wf-txt"><em>H1 · Outfit 800</em><i class="h"></i><i class="h"></i><i class="h s"></i><i class="sc"></i><i class="p"></i><i class="p"></i><i class="p s"></i><span class="wf-btns"><i></i><i></i></span></div>
+    <div class="wf-img"><em>Paulagotchi · canvas 64 × 64</em></div>
+  </div>
+  <div class="hero-txt">
+    <h1 class="hero-h hx-h f-only"><span class="ln"><span>Diseño webs</span></span> <span class="ln"><span>y después</span></span> <span class="ln"><span>las programo.</span></span></h1>
+    <h1 class="hero-h g-only"><span class="ln"><span data-en="Web">Diseñadora y</span></span> <span class="ln"><span data-en="designer &amp;">desarrolladora</span></span> <span class="ln"><span data-en="developer">web</span></span></h1>
+    <p class="hero-lead g-only">Diseño y programo webs que mis clientes pueden gestionar solos.</p>
+    <p class="hero-lead f-only">Del Figma al código y del código a una web que el cliente gestiona solo. Todo hecho por mí. Ahora mismo acepto nuevos proyectos.</p>
+    <div class="ctas">
+      <a class="btn" href="#proyectos">Ver proyectos <i class="ic ic-down"></i></a>
+      <a class="btn ghost" href="Paula-Urbano-CV.pdf" download>Descargar CV <i class="ic ic-down"></i></a>
+    </div>
+  </div>
+
+  <div class="gotchi-wrap g-only">
+    <svg class="arrow" viewBox="0 0 160 120" aria-hidden="true"><path d="M8 18 C 60 0, 120 20, 138 86"/><path d="M124 74 L138 88 L146 70"/></svg>
+    <div class="gotchi" id="gotchi" role="group" aria-label="Paulagotchi: un tamagotchi con Paula en pixel">
+      <span class="g-ring" aria-hidden="true"></span>
+      <div class="g-shell">
+        <p class="g-brand">Paulagotchi</p>
+        <div class="g-screen">
+          <p class="g-clock" id="gClock" aria-hidden="true"></p>
+          <canvas id="gCanvas" width="64" height="64" aria-hidden="true"></canvas>
+          <p class="g-status" id="gStatus" aria-live="polite">diseño + código</p>
+        </div>
+        <div class="g-btns">
+          <button type="button" data-g="a" aria-label="A: ver proyectos"><span>A</span></button>
+          <button type="button" data-g="b" aria-label="B: jugar a atrapar bugs"><span>B</span></button>
+          <button type="button" data-g="c" aria-label="C: escribirme"><span>C</span></button>
+        </div>
+        <p class="g-legend"><span>proyectos</span><span>jugar</span><span>hablar</span></p>
+      </div>
+    </div>
+    <div class="mode-pick" id="modePick" role="group" aria-label="Elige cómo ver la web" hidden>
+      <p class="mp-q"><span>Selecciona modo</span></p>
+      <div class="mp-cards">
+        <button class="mp-card on" type="button" data-mode-set="game"><span class="mp-cur" aria-hidden="true"></span><canvas class="mp-cv" id="mpCv" width="32" height="32" aria-hidden="true"></canvas><b>Modo juego</b><small>Haz crecer a tu Paulagotchi</small><span class="mp-go">Start</span></button>
+        <button class="mp-card" type="button" data-mode-set="fast"><span class="mp-cur" aria-hidden="true"></span><canvas class="mp-cv" width="9" height="9" data-px="web" aria-hidden="true"></canvas><b>Modo rápido</b><small>Solo mis webs, sin juego</small><span class="mp-go">Ver</span></button>
+      </div>
+      <p class="mp-hint">← → para elegir · Enter para empezar</p>
+    </div>
+    <button class="g-later f-only" id="gLater" type="button">¿Jugamos luego? <span>Activar modo juego</span></button>
+    <button class="shake g-only" id="gTilt" type="button" hidden><span class="shake-bugs" aria-hidden="true"><canvas width="8" height="7"></canvas><canvas width="8" height="7"></canvas><canvas width="8" height="7"></canvas></span><span class="shake-ph" aria-hidden="true"><canvas id="shakeCv" width="12" height="18"></canvas></span><span class="shake-t"><b id="shakeB">Hay bugs en esta web</b><small id="shakeS">Agita el teléfono para sacarlos</small><em id="shakeE">o toca aquí para jugar</em></span></button>
+  </div>
+  <div class="hx f-only">
+    <div class="hx-stage" id="hxStage" aria-hidden="true">
+      <div class="hx-w hx-fig" data-d="1">
+        <p class="hx-step"><b>1</b>Lo diseño</p>
+        <div class="hx-bar"><span class="hx-ttl" id="hxFigT">Nails by MelyG / Portada</span></div>
+        <div class="hx-fig-in">
+          <ul class="hx-layers"><li>Portada</li><li class="i1">Nav</li><li class="i1">Hero</li><li class="i2 on">Título</li><li class="i2">Botón</li><li class="i2">Foto</li><li class="i1">Pie</li></ul>
+          <div class="hx-canvas"><span class="hx-fname">Portada</span><div class="hx-frame"><img id="hxFigI" src="img/nails-d.webp" alt="" width="1200" height="750" decoding="async"><i class="hx-sel"><b></b><b></b><b></b><b></b></i></div></div>
+        </div>
+      </div>
+      <div class="hx-w hx-code" data-d="2">
+        <p class="hx-step"><b>2</b>Lo programo</p>
+        <div class="hx-bar"><span class="hx-ttl" id="hxCodeT">hero.html</span></div>
+        <pre class="hx-pre"><code id="hxCode"></code><i class="hx-caret"></i></pre>
+      </div>
+      <div class="hx-w hx-web" data-d="3">
+        <p class="hx-step"><b>3</b>Funciona y el cliente lo gestiona</p>
+        <div class="hx-bar hx-bbar"><span class="hx-dots"><i></i><i></i><i></i></span><span class="hx-url" id="hxUrl">nailsbymelyg.com</span></div>
+        <div class="hx-site"><img id="hxWebI" src="img/nails-d.webp" alt="" width="1200" height="750" decoding="async"><img id="hxWebI2" src="img/nails-d.webp" alt="" width="1200" height="750" decoding="async"></div>
+      </div>
+      <div class="hx-cur" id="hxCur"><svg viewBox="0 0 18 25"><path d="M0 0v22l6-6 4 9 4-2-4-8h8z"/></svg><span>Paula</span></div>
+    </div>
+    <div class="hx-pick" role="group" aria-label="Elige una web">
+      <button type="button" class="on" data-i="0"><span>Nails by MelyG</span><i></i></button>
+      <button type="button" data-i="1"><span>Kronox</span><i></i></button>
+      <button type="button" data-i="2"><span>Nácar Estilismo</span><i></i></button>
+    </div>
+  </div>
+  <nav class="hero-proof" aria-label="Webs en línea"><b>Webs en línea</b><a href="#nails">Nails by MelyG</a><a href="#kronox">Kronox</a><a href="#nacar">Nácar Estilismo</a><a href="#creativos">Jairo Azogue</a><a href="#creativos">Catalina Silva</a></nav>
+</section>
+
+<!-- ============ CELULAR: proyectos a pantalla completa que se deslizan ============ -->
+<section class="reels" id="reels" aria-label="Mis webs">
+  <article class="reel reel-nails" id="r-nails" data-bg="nails" data-bg-sobrio="cherry2" data-icon="nail" data-here="nails">
+    <div class="reel-top"><p class="reel-n"><span>Manicurista en Katy, Texas</span></p><h2 class="reel-h">Nails by <em>MelyG</em></h2><p class="reel-d">Web con reservas, simulador de manicura y gift cards.</p><p class="reel-rv"><span class="rv-st" role="img" aria-label="5 de 5 estrellas"><i></i><i></i><i></i><i></i><i></i></span><q>Un trabajo de 10/10</q><small>Mely G.</small></p></div>
+    <figure class="phone reel-ph"><video muted playsinline loop preload="none" data-poster="img/nails-m.webp?v=2" data-src="video/nails-m.mp4?v=2"></video><iframe class="lv" data-live="https://nailsbymelyg.com/?vista=portfolio" data-w="390" title="Nails by MelyG en vivo" tabindex="-1" loading="lazy" aria-hidden="true"></iframe><span class="reel-hold">Mantén presionado para verla en grande</span></figure>
+    <div class="reel-act"><button class="btn reel-go" type="button" data-enter="nails">Entrar en la web de Mely <i class="ic ic-right"></i></button><button class="btn ghost reel-more" type="button" data-more="nails">Ver detalles y reto</button></div>
+    <p class="reel-hint" aria-hidden="true"><i></i>Desliza hacia arriba</p>
+  </article>
+  <article class="reel reel-kronox" id="r-kronox" data-bg="kronox" data-bg-sobrio="cherry" data-icon="cam" data-here="kronox">
+    <div class="reel-top"><p class="reel-n"><span>Director de videoclips en Sevilla</span></p><h2 class="reel-h">Kronox</h2><p class="reel-d">Su web y el panel para cambiarla sin depender de mí.</p></div>
+    <figure class="phone reel-ph"><video muted playsinline loop preload="none" data-poster="img/kpanel-m.webp?v=2" data-src="video/kpanel-m.mp4?v=2"></video><iframe class="lv" data-live="https://kronoxprod.netlify.app/" data-w="390" title="Kronox en vivo" tabindex="-1" loading="lazy" aria-hidden="true"></iframe><span class="reel-hold">Mantén presionado para verla en grande</span></figure>
+    <div class="reel-act"><button class="btn reel-go" type="button" data-enter="kronoxweb">Entrar en la web de Kronox <i class="ic ic-right"></i></button><button class="btn ghost reel-more" type="button" data-more="kronox">Ver detalles y reto</button></div>
+    
+  </article>
+  <article class="reel reel-nacar" id="r-nacar" data-bg="nacar" data-bg-sobrio="cherry2" data-icon="bag" data-here="nacar">
+    <div class="reel-top"><p class="reel-n"><span>Tienda online en Sevilla</span></p><h2 class="reel-h">Nácar <em>Estilismo</em></h2><p class="reel-d">Tema de Shopify desde cero, en seis idiomas.</p></div>
+    <figure class="phone reel-ph"><video muted playsinline loop preload="none" data-poster="img/nacar-m.webp?v=2" data-src="video/nacar-m.mp4?v=2"></video><iframe class="lv" data-live="demos/nacar.html" data-w="390" title="Nácar en vivo" tabindex="-1" loading="lazy" aria-hidden="true"></iframe><span class="reel-hold">Mantén presionado para verla en grande</span></figure>
+    <div class="reel-act"><button class="btn reel-go" type="button" data-enter="nacar">Entrar en la tienda <i class="ic ic-right"></i></button><button class="btn ghost reel-more" type="button" data-more="nacar">Ver detalles y reto</button></div>
+    
+  </article>
+  <article class="reel reel-amigos" id="r-amigos" data-bg="amigos" data-bg-sobrio="cherry" data-icon="heart" data-here="amigos">
+    <div class="reel-top"><p class="reel-n"><span>Para un grupo de amigos</span></p><h2 class="reel-h">Entre Amigos por Venezuela</h2><p class="reel-d">App ligera para organizar donaciones: carga rápido aunque la conexión sea mala.</p></div>
+    <figure class="phone reel-ph"><video muted playsinline loop preload="none" data-poster="img/ea-m.webp?v=2" data-src="video/ea-m.mp4?v=2"></video><iframe class="lv" data-live="demos/entre-amigos.html" data-w="390" title="Entre Amigos en vivo" tabindex="-1" loading="lazy" aria-hidden="true"></iframe><span class="reel-hold">Mantén presionado para verla en grande</span></figure>
+    <div class="reel-act"><button class="btn reel-go" type="button" data-enter="amigos">Entrar en la app <i class="ic ic-right"></i></button><button class="btn ghost reel-more" type="button" data-more="amigos">Ver detalles y reto</button></div>
+    
+  </article>
+</section>
+<div class="peek" id="peek" aria-hidden="true"><video muted playsinline loop></video></div>
+<div class="g-say g-only" id="gSay" role="status" hidden><p id="gSayT"></p><button type="button" id="gSayPlay">Jugar a los bugs</button></div>
+
+<section class="idx f-only" id="indice" data-bg="wine" data-bg-sobrio="cherry2" data-frame="Proyectos" aria-labelledby="idxT">
+  <div class="idx-in">
+    <header class="idx-hd" data-reveal><h2 id="idxT">Webs que he diseñado y programado</h2><p>Pasa el ratón para verlas en movimiento.</p></header>
+    <ul class="idx-l">
+      <li><a href="#nails" data-v="video/nails-d.mp4?v=3" data-p="img/nails-d.webp"><b>Nails by MelyG</b><span>Web con reservas y gift cards</span><em>Cliente real</em></a></li>
+      <li><a href="#kronox" data-v="video/kpanel-d.mp4" data-p="img/kpanel-d.webp"><b>Kronox</b><span>Web y panel de administración</span><em>Cliente real</em></a></li>
+      <li><a href="#nacar" data-v="video/nacar-d.mp4?v=3" data-p="img/nacar-d.webp"><b>Nácar Estilismo</b><span>Tienda online en seis idiomas</span><em>Cliente real</em></a></li>
+      <li><a href="#amigos" data-v="video/ea-m.mp4?v=2" data-p="img/ea-m.webp?v=2" data-m="1"><b>Entre Amigos</b><span>App web para repartir ayuda</span><em>Para un grupo de amigos</em></a></li>
+      <li><a href="#creativos" data-p="img/jairo.webp"><b>Jairo Azogue</b><span>Portfolio de un editor de video</span><em>Cliente real</em></a></li>
+      <li><a href="#creativos" data-v="video/zk-d.mp4" data-p="img/zk-d.webp"><b>Zoguekidd</b><span>Portfolio de videoclips</span><em>Cliente real</em></a></li>
+      <li><a href="#creativos" data-p="img/cata-d.webp"><b>Catalina Silva</b><span>Portfolio de 3D y animación</span><em>Cliente real</em></a></li>
+    </ul>
+  </div>
+  <div class="idx-pv" id="idxPv" aria-hidden="true"><img alt="" decoding="async"><video muted playsinline loop preload="none"></video></div>
+</section>
+
+<!-- ============ MIS WEBS · un navegador con pestañas ============ -->
+<section class="cs" id="proyectos" data-bg="wine" data-frame="Mis webs" aria-label="Mis webs">
+  <div class="cs-in">
+    <header class="cs-hd"><p class="script">mira lo que hago</p><h2>Mis webs</h2><p class="cs-d">Elige un cartucho y mira la web en vivo.</p></header>
+    <div class="cs-g">
+      <div class="cs-l">
+        <div class="cs-menu" role="listbox" aria-label="Elige una web"><button class="cart on" type="button" role="option" aria-selected="true" data-i="0" style="--c:#662E3A;--a:#F3ECE8"><span class="cs-cur" aria-hidden="true"></span><span class="cart-b" aria-hidden="true"><i class="cl cl-nails"><img src="img/nails-d.webp" alt="" loading="lazy" decoding="async"><b>Nails by MelyG</b></i></span><span class="cs-t"><b>Nails by MelyG</b><small>Manicurista en Katy, Texas</small></span></button><button class="cart" type="button" role="option" aria-selected="false" data-i="1" style="--c:#0B0B0A;--a:#e5322d"><span class="cs-cur" aria-hidden="true"></span><span class="cart-b" aria-hidden="true"><i class="cl cl-kronox"><img src="img/kpanel-d.webp" alt="" loading="lazy" decoding="async"><b>Kronox</b></i></span><span class="cs-t"><b>Kronox</b><small>Director de videoclips en Sevilla</small></span></button><button class="cart" type="button" role="option" aria-selected="false" data-i="2" style="--c:#EFE7DC;--a:#8c7a63"><span class="cs-cur" aria-hidden="true"></span><span class="cart-b" aria-hidden="true"><i class="cl cl-nacar"><img src="img/nacar-d.webp" alt="" loading="lazy" decoding="async"><b>Nácar Estilismo</b></i></span><span class="cs-t"><b>Nácar Estilismo</b><small>Tienda online en Sevilla</small></span></button><button class="cart" type="button" role="option" aria-selected="false" data-i="3" style="--c:#0F1E3D;--a:#FFD23F"><span class="cs-cur" aria-hidden="true"></span><span class="cart-b" aria-hidden="true"><i class="cl cl-amigos"><img src="img/ea-m.webp?v=2" alt="" loading="lazy" decoding="async"><b>Entre Amigos</b></i></span><span class="cs-t"><b>Entre Amigos</b><small>Para un grupo de amigos</small></span></button></div>
+        <p class="cs-h" aria-hidden="true">↑ ↓ para elegir · Enter para jugar</p>
+        <aside class="cs-stats" aria-live="polite"><div class="cs-p on" data-i="0"><p class="tk-h"><span>Proyecto 01 / 04</span></p><p class="tk-n">Nails by MelyG</p><dl><div><dt>Cliente</dt><dd>Mely G., manicurista en Katy, Texas</dd></div><div><dt>Tipo</dt><dd>Web con reservas y gift cards</dd></div><div><dt>Qué hice</dt><dd>Diseño en Figma, UX/UI y desarrollo</dd></div><div><dt>Herramientas</dt><dd>Figma, HTML, CSS, JavaScript, GSAP, Square</dd></div><div><dt>Año</dt><dd>2026</dd></div></dl><span class="tk-bar" aria-hidden="true"></span><a class="bw-go" href="#nails">Ver el caso completo</a></div><div class="cs-p" data-i="1"><p class="tk-h"><span>Proyecto 02 / 04</span></p><p class="tk-n">Kronox</p><dl><div><dt>Cliente</dt><dd>Kronox, director de videoclips en Sevilla</dd></div><div><dt>Tipo</dt><dd>Web + panel de administración</dd></div><div><dt>Qué hice</dt><dd>UX/UI y desarrollo</dd></div><div><dt>Herramientas</dt><dd>HTML, CSS, JavaScript, Firebase</dd></div><div><dt>Año</dt><dd>2026</dd></div></dl><span class="tk-bar" aria-hidden="true"></span><a class="bw-go" href="#kronox">Ver el caso completo</a></div><div class="cs-p" data-i="2"><p class="tk-h"><span>Proyecto 03 / 04</span></p><p class="tk-n">Nácar Estilismo</p><dl><div><dt>Cliente</dt><dd>Nácar Estilismo, tienda de ropa en Sevilla</dd></div><div><dt>Tipo</dt><dd>Tienda online en seis idiomas</dd></div><div><dt>Qué hice</dt><dd>Diseño y desarrollo del tema</dd></div><div><dt>Herramientas</dt><dd>Shopify, Liquid</dd></div><div><dt>Año</dt><dd>2026</dd></div></dl><span class="tk-bar" aria-hidden="true"></span><a class="bw-go" href="#nacar">Ver el caso completo</a></div><div class="cs-p" data-i="3"><p class="tk-h"><span>Proyecto 04 / 04</span></p><p class="tk-n">Entre Amigos</p><dl><div><dt>Cliente</dt><dd>Un grupo de amigos</dd></div><div><dt>Tipo</dt><dd>App web ligera, pensada para conexiones malas</dd></div><div><dt>Qué hice</dt><dd>Investigación, UX/UI y desarrollo</dd></div><div><dt>Herramientas</dt><dd>HTML, CSS, JavaScript</dd></div><div><dt>Año</dt><dd>2026</dd></div></dl><span class="tk-bar" aria-hidden="true"></span><a class="bw-go" href="#amigos">Ver el caso completo</a></div></aside>
+      </div>
+      <div class="tv">
+        <div class="tv-box">
+          <div class="tv-slot" aria-hidden="true"><span class="tv-cart" id="tvCart"></span></div>
+          <img class="tv-img" src="img/tele.webp" width="943" height="863" alt="" decoding="async">
+          <div class="tv-scr" id="tvScr"><div class="tv-v on" data-i="0"><video muted playsinline loop preload="none" data-poster="img/nails-d.webp" data-src="video/nails-d.mp4?v=3"></video><iframe class="lv" data-live="https://nailsbymelyg.com/?vista=portfolio" data-w="1280" title="Web de Nails by MelyG en vivo" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></div><div class="tv-v" data-i="1"><video muted playsinline loop preload="none" data-poster="img/kpanel-d.webp" data-src="video/kpanel-d.mp4"></video><iframe class="lv" data-live="https://kronoxprod.netlify.app/" data-w="1280" title="Web de Kronox en vivo" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></div><div class="tv-v" data-i="2"><video muted playsinline loop preload="none" data-poster="img/nacar-d.webp" data-src="video/nacar-d.mp4?v=3"></video><iframe class="lv" data-live="demos/nacar.html" data-w="1280" title="Tienda de Nácar en vivo" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></div><div class="tv-v m" data-i="3"><video muted playsinline loop preload="none" data-poster="img/ea-m.webp?v=2" data-src="video/ea-m.mp4?v=2"></video><iframe class="lv" data-live="demos/entre-amigos.html" data-w="390" title="App de Entre Amigos en vivo" tabindex="-1" loading="lazy" aria-hidden="true"></iframe></div><div class="tv-static" aria-hidden="true"></div><p class="tv-osd" id="tvOsd" aria-hidden="true">CH 01</p></div>
+          <button class="tv-k k1" type="button" id="tvPrev" aria-label="Canal anterior"></button><button class="tv-k k2" type="button" id="tvNext" aria-label="Canal siguiente"></button>
+        </div>
+        <div class="tv-act"><span class="tv-url" id="tvUrl" data-urls="nailsbymelyg.com|kronoxprod.netlify.app|nácar · tienda online|entre amigos · app">nailsbymelyg.com</span><button type="button" id="tvNav">Navegar aquí</button><button type="button" id="tvFull">Pantalla completa</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="px-sep" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ============ PROYECTOS ============ -->
+<div id="casos">
+
+<!-- NAILS · carta de esmaltes -->
+<article class="pj nails" id="nails" data-bg="nails" data-bg-sobrio="cherry2" data-frame="Nails by MelyG" data-icon="nail">
+  <div class="pj-in">
+    <div class="pj-top">
+    <header class="pj-hd pj-case" data-reveal>
+      
+      <h2 class="nails-h">Nails by <em>MelyG</em></h2>
+      <p class="pj-cat">Diseño web / UX/UI / Desarrollo / Reservas online</p>
+      <p class="pj-desc">Estudio de manicura en Texas: las clientas diseñan sus uñas y su gift card antes de reservar.</p>
+    </header>
+    <dl class="pj-meta" data-reveal><div class="own-me"><dt>Mi trabajo</dt><dd>UX/UI y código</dd></div><div><dt>Su marca</dt><dd>logo, tipografía, colores y fotos</dd></div><div><dt>Herramientas</dt><dd>Figma, HTML, CSS, JavaScript, GSAP, Square</dd></div><div><dt>Nota en Lighthouse</dt><dd class="lh-g"><span class="lh-r" data-v="97"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="lh-f" cx="18" cy="18" r="15.9"/></svg><b>97</b><small>Accesibilidad</small></span><span class="lh-r" data-v="96"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="lh-f" cx="18" cy="18" r="15.9"/></svg><b>96</b><small>Buenas prácticas</small></span><span class="lh-r" data-v="92"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="lh-f" cx="18" cy="18" r="15.9"/></svg><b>92</b><small>SEO</small></span></dd></div></dl>
+    </div>
+    <div class="reto g-only" data-reto="nails" data-reveal>
+      <div class="reto-l"><p class="reto-n">Reto 1 de 4</p><p class="reto-t">Diseña tu manicura</p><p class="reto-d">Entra en la web de Mely y prueba el simulador: elige color, forma y acabado como haría una clienta.</p></div>
+      <div class="reto-r"><button class="btn reto-go" type="button" data-enter="nails" data-mode="reto">Empezar el reto</button><p class="reto-c"><span class="reto-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="reto-cn">Webs probadas: 0/4</span></p></div>
+    </div>
+    <div class="dv" data-reveal data-dv="nails" data-mode="pc">
+      <div class="dv-bar"><div class="dv-menu"><button type="button" class="dv-tog" aria-expanded="false" aria-haspopup="true"><span class="dv-k">Ver en</span><span class="dv-now"></span><i class="dv-car" aria-hidden="true"></i></button><div class="dv-tabs" role="group" aria-label="Ver la web en"><button type="button" data-d="pc" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><span>Computadora</span><small>1280 px</small></button><button type="button" data-d="tab" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.5" width="10" height="13" rx="1.5"/><path d="M7 12.5h2"/></svg><span>Tablet</span><small>820 px</small></button><button type="button" data-d="cel" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7 12.5h2"/></svg><span>Celular</span><small>390 px</small></button></div></div></div>
+      <div class="dv-stage"><div class="dv-frame vbox" data-src="https://nailsbymelyg.com/?vista=portfolio" data-pc="img/nails-d.webp" data-cel="img/nails-m.webp?v=2"><img class="dv-poster" alt="" loading="lazy"><iframe title="Web de Nails by MelyG en vivo" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></div>
+      <p class="dv-nk">Lo que pensé para sus clientas</p><ol class="dv-notes"><li tabindex="0"><b>Probar antes de reservar</b><span>Un simulador para elegir color, forma y acabado. La clienta llega a la cita sabiendo lo que quiere.</span></li><li tabindex="0"><b>En su idioma sin pedirlo</b><span>La web detecta si el teléfono está en español o en inglés y se abre así.</span></li><li tabindex="0"><b>Regalar en un minuto</b><span>La gift card se diseña en la web y se envía por WhatsApp.</span></li></ol>
+    </div>
+    <figure class="rv rv-mini" data-reveal>
+      <figcaption class="rv-h"><canvas data-px="nail" width="9" height="9" aria-hidden="true"></canvas><span><b>Mely G.</b><small>Nails by MelyG, Katy, Texas</small></span><span class="rv-st" role="img" aria-label="5 de 5 estrellas"><i></i><i></i><i></i><i></i><i></i></span></figcaption>
+      <details class="rv-more"><summary>Leer reseña</summary><div><p>¡Estoy más que feliz con el resultado de mi página web! Superó todas mis expectativas. Quedó increíble, moderna, elegante y muy interactiva, con movimientos y detalles que la hacen visualmente atractiva y entretenida.</p><p>Lo que más me encantó es lo fácil y práctico que resulta para mis clientas reservar sus citas (appointments) y comprar sus gift cards. Todo está diseñado para brindar una experiencia cómoda, rápida y profesional.</p><p>Además, quiero destacar la responsabilidad, dedicación y profesionalismo de la persona que hizo realidad este proyecto. Fue un verdadero placer trabajar con ella, siempre atenta a cada detalle y comprometida con lograr un resultado espectacular.</p><p>¡La recomiendo al 100 %! Sin duda, un trabajo de 10/10.</p><p>Gracias por hacer que Nails by MelyG tenga una página web tan hermosa, funcional y a la vanguardia.</p><small class="rv-tr">Traducida del español.</small></div></details>
+    </figure>
+    <p class="pj-actions"><button class="btn nails-btn" type="button" data-enter="nails">Entrar en la web de Mely <i class="ic ic-right"></i></button> <a class="btn ghost" href="https://nailsbymelyg.com/" target="_blank" rel="noopener">Abrir en otra pestaña <i class="ic ic-out"></i></a></p>
+  </div>
+</article>
+
+<!-- KRONOX · cine -->
+<article class="pj kronox" id="kronox" data-bg="kronox" data-bg-sobrio="cherry" data-frame="Kronox" data-icon="cam">
+  <div class="pj-in">
+    <div class="pj-top">
+    <header class="pj-hd pj-case" data-reveal>
+      
+      <h2 class="kx-h">Kronox</h2>
+      <p class="pj-cat">Diseño web / Panel de administración / Desarrollo</p>
+      <p class="pj-desc">Director de videoclips en Sevilla: sus videos, reseñas y condiciones en un sitio, y un panel propio.</p>
+    </header>
+    <dl class="pj-meta" data-reveal><div class="own-me"><dt>Mi trabajo</dt><dd>UX/UI y código de la web y del panel</dd></div><div><dt>Su marca</dt><dd>logo, tipografía, colores y videos</dd></div><div><dt>Herramientas</dt><dd>HTML, CSS, JavaScript, Firebase</dd></div><div><dt>Nota en Lighthouse</dt><dd class="lh-g"><span class="lh-r" data-v="100"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="lh-f" cx="18" cy="18" r="15.9"/></svg><b>100</b><small>Accesibilidad</small></span><span class="lh-r" data-v="96"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="lh-f" cx="18" cy="18" r="15.9"/></svg><b>96</b><small>Buenas prácticas</small></span><span class="lh-r" data-v="100"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9"/><circle class="lh-f" cx="18" cy="18" r="15.9"/></svg><b>100</b><small>SEO</small></span></dd></div></dl>
+    </div>
+    <div class="reto g-only" data-reto="kronox" data-reveal>
+      <div class="reto-l"><p class="reto-n">Reto 2 de 4</p><p class="reto-t">Ordena sus videoclips</p><p class="reto-d">Entra en el panel de Kronox y cambia el orden de sus videos con las flechas. Es lo que él hace sin llamarme.</p></div>
+      <div class="reto-r"><button class="btn reto-go" type="button" data-enter="kronox" data-mode="reto">Empezar el reto</button><p class="reto-c"><span class="reto-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="reto-cn">Webs probadas: 0/4</span></p></div>
+    </div>
+    <div class="dv" data-reveal data-dv="kronox" data-mode="pc">
+      <div class="dv-bar"><div class="dv-src" role="group" aria-label="Qué ver"><button type="button" data-src="https://kronoxprod.netlify.app/" data-pc="" data-cel="" data-title="Web de Kronox en vivo" aria-pressed="false">Su web</button><button type="button" data-src="demos/kronox-panel.html" data-pc="img/kpanel-d.webp" data-cel="img/kpanel-m.webp?v=2" data-title="Demo del panel de Kronox" aria-pressed="true">Su panel</button></div><div class="dv-menu"><button type="button" class="dv-tog" aria-expanded="false" aria-haspopup="true"><span class="dv-k">Ver en</span><span class="dv-now"></span><i class="dv-car" aria-hidden="true"></i></button><div class="dv-tabs" role="group" aria-label="Ver la web en"><button type="button" data-d="pc" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><span>Computadora</span><small>1280 px</small></button><button type="button" data-d="tab" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.5" width="10" height="13" rx="1.5"/><path d="M7 12.5h2"/></svg><span>Tablet</span><small>820 px</small></button><button type="button" data-d="cel" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7 12.5h2"/></svg><span>Celular</span><small>390 px</small></button></div></div></div>
+      <div class="dv-stage"><div class="dv-frame vbox" data-src="demos/kronox-panel.html" data-pc="img/kpanel-d.webp" data-cel="img/kpanel-m.webp?v=2"><img class="dv-poster" alt="" loading="lazy"><iframe title="Demo del panel de Kronox" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></div>
+      <p class="dv-nk">Detalles <span>· pasa el ratón por encima para verlos en la web</span></p><ol class="dv-notes"><li tabindex="0" data-sel="nav.tabs"><b>Una pestaña para cada cosa</b><span>Videos, fotos, textos, tarifas y reseñas: cada cosa en su sitio.</span></li><li tabindex="0" data-sel="#addVideo"><b>Subir un video es pegar un enlace</b><span>Pega el enlace de YouTube y el título se pone solo.</span></li><li tabindex="0" data-sel="#videoList"><b>Él decide el orden</b><span>Con las flechas cambia qué video sale primero en su web.</span></li></ol>
+    </div>
+    <p class="pj-actions"><button class="btn kx-btn" type="button" data-enter="kronoxweb">Entrar en la web de Kronox <i class="ic ic-right"></i></button> <button class="btn ghost" type="button" data-enter="kronox">Entrar en su panel <i class="ic ic-right"></i></button></p>
+  </div>
+</article>
+
+<!-- NÁCAR · revista de moda -->
+<article class="pj nacar" id="nacar" data-bg="nacar" data-bg-sobrio="cherry2" data-frame="Nácar" data-icon="bag">
+  <div class="pj-in">
+    <div class="pj-top">
+    <header class="pj-hd pj-case" data-reveal>
+      
+      <h2 class="nc-h">Nácar <em>Estilismo</em></h2>
+      <p class="pj-cat">Tienda online / Tema de Shopify / Desarrollo</p>
+      <p class="pj-desc">Tienda de ropa en Sevilla, con Shopify y en seis idiomas.</p>
+    </header>
+    <dl class="pj-meta" data-reveal><div class="own-me"><dt>Mi trabajo</dt><dd>UX/UI y tema de Shopify</dd></div><div><dt>Su marca</dt><dd>logo, tipografía y colores</dd></div><div><dt>Herramientas</dt><dd>Shopify, Liquid</dd></div></dl>
+    </div>
+    <div class="reto g-only" data-reto="nacar" data-reveal>
+      <div class="reto-l"><p class="reto-n">Reto 3 de 4</p><p class="reto-t">Llena la cesta</p><p class="reto-d">Entra en la tienda, añade una prenda y mira cómo la cesta se abre a un lado sin sacarte de donde estabas.</p></div>
+      <div class="reto-r"><button class="btn reto-go" type="button" data-enter="nacar" data-mode="reto">Empezar el reto</button><p class="reto-c"><span class="reto-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="reto-cn">Webs probadas: 0/4</span></p></div>
+    </div>
+    <div class="dv" data-reveal data-dv="nacar" data-mode="pc">
+      <div class="dv-bar"><div class="dv-menu"><button type="button" class="dv-tog" aria-expanded="false" aria-haspopup="true"><span class="dv-k">Ver en</span><span class="dv-now"></span><i class="dv-car" aria-hidden="true"></i></button><div class="dv-tabs" role="group" aria-label="Ver la web en"><button type="button" data-d="pc" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1"/><path d="M5.5 13.5h5M8 11v2.5"/></svg><span>Computadora</span><small>1280 px</small></button><button type="button" data-d="tab" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1.5" width="10" height="13" rx="1.5"/><path d="M7 12.5h2"/></svg><span>Tablet</span><small>820 px</small></button><button type="button" data-d="cel" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5"/><path d="M7 12.5h2"/></svg><span>Celular</span><small>390 px</small></button></div></div></div>
+      <div class="dv-stage"><div class="dv-frame vbox" data-src="demos/nacar.html" data-pc="img/nacar-d.webp" data-cel="img/nacar-m.webp?v=2"><img class="dv-poster" alt="" loading="lazy"><iframe title="Tienda de Nácar en vivo" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div></div>
+      <p class="dv-nk">Detalles <span>· pasa el ratón por encima para verlos en la web</span></p><ol class="dv-notes"><li tabindex="0" data-sel=".lang-select-wrap"><b>Seis idiomas</b><span>La clienta cambia el idioma desde aquí arriba.</span></li><li tabindex="0" data-sel="#cartHeaderBtn"><b>La cesta se abre a un lado</b><span>Así nadie pierde la página en la que estaba.</span></li></ol>
+    </div>
+    <p class="pj-actions"><button class="btn nc-btn" type="button" data-enter="nacar">Entrar en la tienda <i class="ic ic-right"></i></button></p>
+  </div>
+</article>
+
+<!-- ENTRE AMIGOS · el camino de una ayuda -->
+<article class="pj amigos" id="amigos" data-bg="amigos" data-bg-sobrio="cherry" data-frame="Entre Amigos" data-icon="heart">
+  <div class="pj-in">
+    <div class="pj-top">
+    <header class="pj-hd pj-case" data-reveal>
+      
+      <h2 class="ea-h">Entre Amigos por Venezuela</h2>
+      <p class="pj-cat">App web / Investigación / UX/UI / Desarrollo</p>
+      <p class="pj-desc">App para organizar ayuda tras los terremotos en Venezuela. Ligera para que cargue rápido aunque la conexión sea mala.</p>
+    </header>
+    <dl class="pj-meta" data-reveal><div class="own-me"><dt>Mi trabajo</dt><dd>investigación, UX/UI y código</dd></div><div><dt>Su marca</dt><dd>logo, tipografía y colores</dd></div><div><dt>Herramientas</dt><dd>HTML, CSS, JavaScript</dd></div></dl>
+    </div>
+    <div class="reto g-only" data-reto="amigos" data-reveal>
+      <div class="reto-l"><p class="reto-n">Reto 4 de 4</p><p class="reto-t">Publica una necesidad</p><p class="reto-d">Entra en la app, ve a «Necesidades» y publica una. Si un local cercano la tiene, sale el match.</p></div>
+      <div class="reto-r"><button class="btn reto-go" type="button" data-enter="amigos" data-mode="reto">Empezar el reto</button><p class="reto-c"><span class="reto-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="reto-cn">Webs probadas: 0/4</span></p></div>
+    </div>
+    <div class="ea-grid">
+      <div class="ea-left">
+        <figure class="phone ea-phone" data-reveal><video muted playsinline loop preload="none" data-poster="img/ea-m.webp?v=2" data-src="video/ea-m.mp4?v=2"></video><img class="ea-scr" data-step="1" src="img/ea/s1.webp" alt="" loading="lazy" width="390" height="844"><img class="ea-scr" data-step="2" src="img/ea/s2.webp" alt="" loading="lazy" width="390" height="844"><img class="ea-scr" data-step="3" src="img/ea/s3.webp" alt="" loading="lazy" width="390" height="844"><img class="ea-scr" data-step="4" src="img/ea/s4.webp" alt="" loading="lazy" width="390" height="844"><img class="ea-scr" data-step="5" src="img/ea/s5.webp" alt="" loading="lazy" width="390" height="844"></figure>
+      </div>
+      <div class="ea-route" data-reveal>
+        <p class="ea-route-t">El camino de una ayuda</p>
+        <ol>
+          <li data-step="1"><b>Se publica la necesidad</b><span>Qué hace falta, cuánto y dónde. Quien la publica pone un PIN de 4 dígitos.</span><img class="ea-thumb" src="img/ea/s1.webp" alt="Pantalla de la app: se publica la necesidad" loading="lazy" width="390" height="844"></li>
+          <li data-step="2"><b>Match automático</b><span>Si un local cercano tiene eso disponible, la app lo avisa.</span><img class="ea-thumb" src="img/ea/s2.webp" alt="Pantalla de la app: match automático" loading="lazy" width="390" height="844"></li>
+          <li data-step="3"><b>Comprado</b><span>Un donante lo compra y lo marca.</span><img class="ea-thumb" src="img/ea/s3.webp" alt="Pantalla de la app: comprado" loading="lazy" width="390" height="844"></li>
+          <li data-step="4"><b>En tránsito</b><span>Un conductor se ofrece a llevarlo y se ve quién fue a buscarlo.</span><img class="ea-thumb" src="img/ea/s4.webp" alt="Pantalla de la app: en tránsito" loading="lazy" width="390" height="844"></li>
+          <li data-step="5"><b>Recibido + PIN</b><span>Se confirma con el PIN, así quien donó sabe que llegó.</span><img class="ea-thumb" src="img/ea/s5.webp" alt="Pantalla de la app: recibido + pin" loading="lazy" width="390" height="844"></li>
+        </ol>
+        <canvas class="ea-box" width="10" height="10" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <p class="pj-actions"><button class="btn ea-btn" type="button" data-enter="amigos">Entrar en la app <i class="ic ic-right"></i></button></p>
+  </div>
+</article>
+
+<!-- CREATIVOS · hoja de contactos en grande -->
+<section class="pj crea" id="creativos" data-bg="film" data-bg-sobrio="cherry2" data-icon="star" data-frame="Portfolios para creativos">
+  <div class="pj-in">
+    <header class="pj-hd" data-reveal>
+      <p class="pj-n">Tres portfolios más</p>
+      <p class="script">mis favoritos</p>
+      <h2>Portfolios para creativos</h2>
+      <p class="pj-desc">Webs para tres personas que también crean. Antes de diseñar, miré qué busca cada uno en su sector.</p>
+    </header>
+  </div>
+  <div class="pj-in">
+    <!-- Jairo: dentro de un editor de video -->
+    <article class="app-row cr-jairo" data-reveal>
+      <div class="app-txt">
+        <p class="take-n">Editor de video</p>
+        <h3>Jairo Azogue</h3>
+        <p class="take-k">Director y editor de video</p>
+        <p>Su trabajo ordenado por tipo de pieza y sus herramientas como si fueran su escritorio. Ya está en su propio dominio.</p>
+        <a class="btn" href="https://jairoazogue.com/" target="_blank" rel="noopener">Ver su web <i class="ic ic-out"></i></a>
+      </div>
+      <div class="app app-pr" aria-label="La web de Jairo dentro de un editor de video">
+        <div class="app-top"><span class="app-dots"><i></i><i></i><i></i></span><span class="app-ws"><b>Edición</b><span>Color</span><span>Audio</span></span><span class="app-file">jairoazogue.com</span></div>
+        <div class="pr-main">
+          <div class="pr-mon">
+            <p class="pr-lbl">Programa: jairoazogue.com · en vivo</p>
+            <div class="pr-screen live-box"><img src="img/jairo.webp" alt="" loading="lazy" width="900" height="501"><iframe class="live" data-live="https://jairoazogue.com/" title="Web de Jairo Azogue en vivo" tabindex="-1"></iframe><button class="live-go" type="button">Navegar aquí</button></div>
+            <div class="pr-ctrl"><span class="tc pr-tc">00:00:00:00</span><span class="pr-btns" aria-hidden="true"><i class="pv"></i><i class="pp"></i><i class="nx"></i></span><span class="pr-fit">Ajustar</span></div>
+          </div>
+          <dl class="app-props"><div><dt class="ph">Propiedades del clip</dt></div><div><dt>Cliente</dt><dd>Jairo Azogue</dd></div><div><dt>Qué hice</dt><dd>Diseño y desarrollo de su web</dd></div><div><dt>Dominio</dt><dd>jairoazogue.com</dd></div></dl>
+        </div>
+        <div class="pr-tl" aria-hidden="true">
+          <div class="pr-ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div>
+          <div class="pr-track"><b>V1</b><div class="pr-clip v">jairoazogue.com.mp4</div></div>
+          <div class="pr-track"><b>A1</b><div class="pr-clip a"></div></div>
+          <i class="pr-head"></i>
+        </div>
+      </div>
+    </article>
+
+    <!-- ZogueKidd: en la pantalla de una cámara -->
+    <article class="app-row rev cr-zk" data-reveal>
+      <div class="app-txt">
+        <p class="take-n">Cámara</p>
+        <h3>ZogueKidd</h3>
+        <p class="take-k">Videoclips</p>
+        <p>Usa la misma base que la web de Kronox, con una estética totalmente distinta.</p>
+        <a class="btn" href="https://zoguekidd.netlify.app/" target="_blank" rel="noopener">Ver su web <i class="ic ic-out"></i></a>
+      </div>
+      <div class="app app-cam" aria-label="La web de ZogueKidd en la pantalla de una cámara">
+        <div class="cam-screen live-box">
+          <video muted playsinline loop preload="none" data-poster="img/zk-d.webp" data-src="video/zk-d.mp4"></video><iframe class="live" data-live="https://zoguekidd.netlify.app/" title="Web de ZogueKidd en vivo" tabindex="-1"></iframe><button class="live-go" type="button">Navegar aquí</button>
+          <div class="cam-hud" aria-hidden="true">
+            <span class="cam-tl"><i class="rec"></i>REC <span class="tc">00:00:00:00</span></span>
+            <span class="cam-tr">4K · 24P <i class="bat"><b></b><b></b><b></b></i></span>
+            <span class="cam-bl">ISO 800 · 1/50 · F2.8</span>
+            <span class="cam-br">zoguekidd.netlify.app</span>
+            <i class="cam-af"></i><i class="cam-thirds"></i>
+          </div>
+        </div>
+        <dl class="app-props cam-props"><div><dt class="ph">Ajustes</dt></div><div><dt>Cliente</dt><dd>ZogueKidd</dd></div><div><dt>Qué hice</dt><dd>Diseño y desarrollo de su web</dd></div><div><dt>Base</dt><dd>La de Kronox</dd></div></dl>
+      </div>
+    </article>
+
+    <!-- Catalina: en un visor 3D -->
+    <article class="app-row cr-cata" data-reveal>
+      <div class="app-txt">
+        <p class="take-n">Visor 3D</p>
+        <h3>Catalina Silva</h3>
+        <p class="take-k">3D y animación</p>
+        <p>La hicimos para que pudiera pedir prácticas en estudios de 3D.</p>
+        <figure class="rv sm rv-mini" data-reveal>
+          <figcaption class="rv-h"><canvas data-px="cube" width="9" height="9" aria-hidden="true"></canvas><span><b>Catalina Silva</b><small>3D y animación, su portfolio</small></span><span class="rv-st" role="img" aria-label="5 de 5 estrellas"><i></i><i></i><i></i><i></i><i></i></span></figcaption>
+          <details class="rv-more"><summary>Leer reseña</summary><div><p>Trabajar con Paula ha sido una experiencia increíble. Me encantó el resultado final de mi portfolio, no solo por la calidad técnica y visual, sino porque siento que realmente me representa como persona. Encontrar a alguien capaz de plasmar quién eres y transmitirlo a través de tu presentación profesional es algo muy especial, y Paula lo ha conseguido.</p><p>Desde el primer momento, escuchó atentamente mis ideas, recomendaciones, necesidades y deseos, y supo transformarlos en una propuesta creativa que encajaba perfectamente conmigo. La comunicación fue muy fácil y fluida durante todo el proceso. Solo tuve que enviarle los archivos y el briefing inicial, y ella se encargó del resto, aportando su visión creativa y cuidando cada detalle.</p><p>Me mantuvo al tanto de los avances en todo momento, compartiendo el progreso y permitiéndome revisar y aprobar cada etapa sobre la marcha. Gracias a esa comunicación constante y a su capacidad para entender lo que buscaba desde el principio, apenas fueron necesarias correcciones.</p><p>En definitiva, ha sido un placer colaborar con Paula. Me parece una diseñadora UI/UX excepcional, con una gran sensibilidad para entender a las personas, muchísima creatividad y la flexibilidad necesaria para adaptar cada proyecto a quien hay detrás. La recomendaría sin dudarlo a cualquiera que busque un resultado profesional, cuidado y, sobre todo, auténtico.</p><small class="rv-tr">Traducida del español.</small></div></details>
+        </figure>
+        <a class="btn" href="https://catalinasilva.netlify.app/" target="_blank" rel="noopener">Ver su web <i class="ic ic-out"></i></a>
+      </div>
+      <div class="app app-3d" aria-label="La web de Catalina dentro de un visor 3D">
+        <div class="app-top"><span class="app-dots"><i></i><i></i><i></i></span><span class="app-ws"><b>Layout</b><span>Modelado</span><span>Render</span></span><span class="app-file">catalina_silva.blend</span></div>
+        <div class="b3-main">
+          <div class="b3-view">
+            <p class="b3-lbl">Perspectiva de usuario<br><span>(1) Colección | catalina_silva.web</span></p>
+            <div class="b3-floor" aria-hidden="true"></div>
+            <div class="b3-obj"><div class="b3-card live-box"><span>Catalina Silva</span><em>3D y animación</em><img class="b3-shot" src="img/cata-d.webp" alt="Portada de la web de Catalina Silva" loading="lazy" width="1280" height="710"></div></div>
+            <svg class="b3-gizmo" viewBox="0 0 60 60" aria-hidden="true"><line x1="30" y1="30" x2="50" y2="36" stroke="#e5484d" stroke-width="2"/><line x1="30" y1="30" x2="18" y2="44" stroke="#7fb045" stroke-width="2"/><line x1="30" y1="30" x2="30" y2="8" stroke="#4c8df6" stroke-width="2"/><circle cx="50" cy="36" r="6" fill="#e5484d"/><circle cx="18" cy="44" r="6" fill="#7fb045"/><circle cx="30" cy="8" r="6" fill="#4c8df6"/><text x="50" y="38.5" font-size="7" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">X</text><text x="18" y="46.5" font-size="7" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">Y</text><text x="30" y="10.5" font-size="7" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">Z</text></svg>
+          </div>
+          <dl class="app-props b3-props"><div><dt class="ph">Escena</dt></div><div><dt>Objeto</dt><dd>catalina_silva.web</dd></div><div><dt>Qué hice</dt><dd>Diseño y desarrollo de su web</dd></div><div><dt>Para</dt><dd>Pedir prácticas en estudios de 3D</dd></div></dl>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+
+</div>
+
+<div class="px-sep" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ============ FIGMA · el lienzo ============ -->
+<section class="fig" id="figma" data-bg="figma" data-bg-sobrio="cherry" data-frame="Figma" data-icon="pen">
+  <div class="fig-in">
+    <div class="fig-bar" aria-hidden="true"><span class="fig-logo"><i></i><i></i><i></i><i></i><i></i></span><span class="fig-file">Diseños de la uni <small>/ Página 1</small></span><span class="fig-who"><i>P</i></span></div>
+    <header class="pj-hd" data-reveal>
+      <p class="script">Sin programar todavía</p>
+      <h2>Figma</h2>
+      <p class="pj-desc">Proyectos de la universidad que viven en Figma. Muévete por el lienzo como en mi archivo.</p>
+    </header>
+  </div>
+  <div class="fig-pin">
+    <div class="fig-track" tabindex="0" aria-label="Diseños en Figma. Usa las flechas para moverte">
+      <div class="fig-sec" data-sec="0" style="--sc:#8E5BE8">
+        <span class="fig-sec-name">Justo</span>
+        <div class="fig-sec-hd fig-cmt"><span class="fig-pin" aria-hidden="true">P</span><div class="fig-card-c"><b>Paula</b><p>App para comer bien sin pasarte del presupuesto: te dice qué cocinar con lo que tienes en casa y te hace la lista por pasillos del súper.</p><a href="https://www.figma.com/design/9rGtyGbIO9ybLslENWOWLu/proyecto-1?node-id=75-1054" target="_blank" rel="noopener">Abrir en Figma <i class="ic ic-out"></i></a></div></div>
+        <div class="fig-sec-fr"><figure class="fig-card phonecard" data-size="402 × 874"><figcaption>Justo / Bienvenida</figcaption><img src="img/figma/justo-bienvenida.webp" alt="Justo, bienvenida: yo te digo qué comer y qué comprar" loading="lazy" width="804" height="1748"></figure><figure class="fig-card phonecard" data-size="402 × 874"><figcaption>Justo / Hoy</figcaption><img src="img/figma/justo-hoy.webp" alt="Justo, pantalla Hoy con platos que aprovechan lo que tienes en casa" loading="lazy" width="804" height="1748"></figure><figure class="fig-card phonecard" data-size="402 × 874"><figcaption>Justo / Plato</figcaption><img src="img/figma/justo-plato.webp" alt="Justo, ficha de la tostada con tomate con sus ingredientes" loading="lazy" width="804" height="1748"></figure><figure class="fig-card phonecard" data-size="402 × 874"><figcaption>Justo / Cocinar</figcaption><img src="img/figma/justo-cocinar.webp" alt="Justo, paso a paso con temporizador" loading="lazy" width="804" height="1748"></figure><figure class="fig-card phonecard" data-size="402 × 874"><figcaption>Justo / Lista</figcaption><img src="img/figma/justo-lista.webp" alt="Justo, lista de la compra ordenada por pasillos" loading="lazy" width="804" height="1748"></figure><figure class="fig-card phonecard" data-size="402 × 874"><figcaption>Justo / Ticket</figcaption><img src="img/figma/justo-ticket.webp" alt="Justo, ticket de la compra hecha" loading="lazy" width="804" height="1748"></figure><figure class="fig-card phonecard" data-size="402 × 874"><figcaption>Justo / Logros</figcaption><img src="img/figma/justo-logros.webp" alt="Justo, logros sin presión" loading="lazy" width="804" height="1748"></figure></div>
+      </div>
+      <div class="fig-sec" data-sec="1" style="--sc:#0D99FF">
+        <span class="fig-sec-name">DTR</span>
+        <div class="fig-sec-hd fig-cmt"><span class="fig-pin" aria-hidden="true">P</span><div class="fig-card-c"><b>Paula</b><p>Tienda online de una marca de ropa inventada: home, colecciones, producto, carrito, favoritos y login.</p><a href="https://www.figma.com/proto/O1BYlgEZKLjiQEM1RxontS/Web-Detroit?node-id=13-2&amp;starting-point-node-id=534%3A1999" target="_blank" rel="noopener">Abrir prototipo <i class="ic ic-out"></i></a></div></div>
+        <div class="fig-sec-fr"><figure class="fig-card tall" data-size="1440 × 2088"><figcaption>DTR / Home</figcaption><img src="img/figma/dtr-home.webp" alt="DTR, home de la tienda" loading="lazy" width="720" height="1044"></figure><figure class="fig-card" data-size="1440 × 1024"><figcaption>DTR / Producto</figcaption><img src="img/figma/dtr-producto.webp" alt="DTR, ficha de producto" loading="lazy" width="1200" height="868"></figure><figure class="fig-card" data-size="1440 × 1024"><figcaption>DTR / Carrito</figcaption><img src="img/figma/dtr-carrito.webp" alt="DTR, carrito" loading="lazy" width="1200" height="853"></figure><figure class="fig-card" data-size="1440 × 1024"><figcaption>DTR / Login</figcaption><img src="img/figma/dtr-login.webp" alt="DTR, login" loading="lazy" width="900" height="640"></figure></div>
+      </div>
+      <div class="fig-sec" data-sec="2" style="--sc:#14AE5C">
+        <span class="fig-sec-name">Chía</span>
+        <div class="fig-sec-hd fig-cmt"><span class="fig-pin" aria-hidden="true">P</span><div class="fig-card-c"><b>Paula</b><p>App para cuidar a tu perrita cumpliendo tus propios hábitos: agua, paseo, comida y estudio. Cada hábito da semillas para vestirla.</p><a href="https://www.figma.com/design/C6iQ2MRf1XWpKnOwZ7gpjN/chia-app" target="_blank" rel="noopener">Abrir en Figma <i class="ic ic-out"></i></a></div></div>
+        <div class="fig-sec-fr"><figure class="fig-card phonecard" data-size="412 × 917"><figcaption>Chía / Inicio</figcaption><img src="img/figma/chia-inicio.webp" alt="Chía, pantalla de inicio con la perrita y sus barras de energía" loading="lazy" width="412" height="917"></figure><figure class="fig-card phonecard" data-size="412 × 917"><figcaption>Chía / Armario</figcaption><img src="img/figma/chia-armario.webp" alt="Chía, armario con los looks que se compran con semillas" loading="lazy" width="412" height="917"></figure></div>
+      </div>
+    </div>
+    <button class="fig-nav prev" type="button" data-d="-1" aria-label="Diseño anterior"><span aria-hidden="true"></span></button><button class="fig-nav next" type="button" data-d="1" aria-label="Diseño siguiente"><span aria-hidden="true"></span></button>
+    <div class="fig-count"><span class="fig-zoom">48%</span><span class="fig-hint">Arrastra para moverte por el lienzo</span><span class="fig-dots" id="figDots" aria-hidden="true"></span><span aria-live="polite"><b id="figN">1</b> / <span id="figT">13</span></span></div>
+    <div class="cursor-p fig-cur" id="figCur" aria-hidden="true"><svg viewBox="0 0 16 20"><path d="M1 1 L1 16 L5 12 L8 19 L11 18 L8 11 L14 11 Z"/></svg><span>Paula</span></div>
+  </div>
+</section>
+
+<!-- WORDPRESS -->
+<section class="pj wpx" id="wordpress" data-bg="olive" data-bg-sobrio="cherry2" data-frame="WordPress" data-icon="web">
+  <div class="pj-in">
+    <header class="pj-hd" data-reveal>
+      <p class="script">también en</p>
+      <h2>WordPress</h2>
+      <p class="pj-desc">Temas que programé desde cero en la universidad. Quien gestiona la web rellena el panel y la página se actualiza sola. Toca un campo para ver dónde sale.</p>
+    </header>
+    <div class="wpx-tabs" role="tablist" aria-label="Proyectos de WordPress">
+      <button type="button" role="tab" aria-selected="true" data-v="qs"><b>Robotika</b><span>Quiénes somos</span></button>
+      <button type="button" role="tab" aria-selected="false" data-v="ct"><b>Robotika</b><span>Contacto</span></button>
+      <button type="button" role="tab" aria-selected="false" data-v="nf"><b>Nerflis</b><span>Ficha de película</span></button>
+    </div>
+    <div class="wpx-g" data-reveal>
+      <figure class="wpx-web">
+        <figcaption><i></i><i></i><i></i><span id="wpxUrl">robotika.local/quienes-somos</span></figcaption>
+        <div class="wpx-vp"><div class="wpx-pg" id="wpxPg"><img id="wpxImg" src="img/wp/robotika-qs.webp" alt="Página Quiénes somos del tema Robotika" width="1100" height="1918" loading="lazy"><span class="wpx-hl" id="wpxHl" aria-hidden="true"><b></b></span></div></div>
+      </figure>
+      <div class="wpx-adm" aria-label="Panel de WordPress">
+        <nav class="wpx-side" id="wpxSide" aria-hidden="true"></nav>
+        <div class="wpx-main"><p class="wpx-t" id="wpxT">Editar página: Quiénes somos</p><div id="wpxF"></div></div>
+      </div>
+    </div>
+    <p class="wpx-note">Proyecto de la uni · Tema propio en PHP · Tipos de contenido personalizados · Campos con ACF</p>
+  </div>
+</section>
+
+<!-- ============ MARCAS · fichas que se voltean ============ -->
+<section class="brands" id="marcas" data-bg="plum" data-bg-sobrio="cherry" data-frame="Marcas" data-icon="star">
+  <header class="pj-hd" data-reveal>
+    <p class="script">y también</p>
+    <h2>Identidades de marca</h2>
+    <p class="pj-desc">Antes de la web viene la marca. Toca cada ficha para darle la vuelta.</p>
+  </header>
+  <div class="cards">
+    <article class="card" data-reveal>
+      <button class="card-in" type="button" aria-pressed="false">
+        <span class="face front" style="--bc:#AB4729">
+          <span class="lg-b" data-logo="vora" role="img" aria-label="Logotipo de Vora Beach Club"><img src="img/logos/vora.svg" alt="" loading="lazy" width="566" height="388"></span>
+          <span class="c-meta"><span class="c-sw"><i style="--s:#8B8635"><small>Oliva</small></i><i style="--s:#D06222"><small>Teja</small></i><i style="--s:#EAC892"><small>Arena</small></i></span><span class="c-type">Moret · Brandon Grotesque</span></span>
+          <span class="c-flip">Dar la vuelta</span>
+        </span>
+        <span class="face back">
+          <span class="c-apps"><img src="img/vora-1.webp?v=2" alt="" loading="lazy" width="800" height="1067"><img src="img/vora-2.webp?v=2" alt="" loading="lazy" width="1100" height="733"><img src="img/vora-3.webp?v=2" alt="" loading="lazy" width="1100" height="733"></span>
+          <span class="c-flip">Volver</span>
+        </span>
+      </button>
+      <h3>Vora</h3>
+      <p>Beach club en El Saler. «Vora» significa orilla en valenciano: hice el nombre, el logo, la carta, la señalética y el merch.</p>
+      <button class="link" type="button" data-manual="vora" data-n="10" data-name="Vora">Ver logo y mockups · 10 págs.</button>
+    </article>
+    <article class="card" data-reveal>
+      <button class="card-in" type="button" aria-pressed="false">
+        <span class="face front light" style="--bc:#FBE9D6">
+          <span class="lg-b" data-logo="cafe" role="img" aria-label="Logotipo de Café del Sur"><img src="img/logos/cafe.svg" alt="" loading="lazy" width="602" height="682"></span>
+          <span class="c-meta"><span class="c-sw"><i style="--s:#E63837"><small>Rojo</small></i><i style="--s:#FBE9D6"><small>Crema</small></i></span><span class="c-type">ITC Avant Garde · Brandon</span></span>
+          <span class="c-flip">Dar la vuelta</span>
+        </span>
+        <span class="face back">
+          <span class="c-apps"><img src="img/cafe-1.webp?v=2" alt="" loading="lazy" width="800" height="1067"><img src="img/cafe-2.webp?v=2" alt="" loading="lazy" width="1100" height="733"><img src="img/cafe-3.webp?v=2" alt="" loading="lazy" width="1100" height="733"></span>
+          <span class="c-flip">Volver</span>
+        </span>
+      </button>
+      <h3>Café del Sur</h3>
+      <p>Una marca de café con una imagen muy anticuada. La rediseñé para que pareciera un café de especialidad.</p>
+      <button class="link" type="button" data-manual="cafe" data-n="5" data-name="Café del Sur">Ver logo y mockups · 5 págs.</button>
+    </article>
+    <article class="card" data-reveal>
+      <button class="card-in" type="button" aria-pressed="false">
+        <span class="face front" style="--bc:#2D1B7F">
+          <span class="lg-b" data-logo="nidoo" role="img" aria-label="Logotipo de Nidoo"><img src="img/logos/nidoo.svg" alt="" loading="lazy" width="862" height="236"></span>
+          <span class="c-meta"><span class="c-sw"><i style="--s:#2D1B7F"><small>Índigo</small></i><i style="--s:#FF4B00"><small>Naranja</small></i><i style="--s:#191A1A"><small>Negro</small></i><i style="--s:#E6E6E6"><small>Gris</small></i></span><span class="c-type">Articulat CF · Tenon</span></span>
+          <span class="c-flip">Dar la vuelta</span>
+        </span>
+        <span class="face back">
+          <span class="c-apps"><img src="img/nidoo-1.webp?v=3" alt="" loading="lazy" width="800" height="1067"><img src="img/nidoo-2.webp?v=3" alt="" loading="lazy" width="1100" height="733"><img src="img/nidoo-3.webp?v=3" alt="" loading="lazy" width="1100" height="733"></span>
+          <span class="c-flip">Volver</span>
+        </span>
+      </button>
+      <h3>Nidoo</h3>
+      <p>Un estudio de diseño digital: la marca, los personajes, la papelería y la web.</p>
+      <button class="link" type="button" data-manual="nidoo" data-n="11" data-name="Nidoo">Ver logo y mockups · 11 págs.</button>
+    </article>
+  </div>
+</section>
+
+<!-- ============ SOBRE MÍ ============ -->
+<section class="about" id="sobre" data-bg="milk" data-bg-sobrio="blush" data-frame="Sobre mí" data-icon="heart">
+  <div class="about-in">
+    <figure class="printout" data-reveal tabindex="0" aria-label="Foto de Paula impresa por el Paulagotchi. Al pasar por encima se ve la foto real.">
+      <img class="po-printer" src="img/impresora.webp" width="800" height="577" alt="" loading="lazy" decoding="async">
+      <div class="po-paper"><div class="po-ph"><img class="po-lcd" src="img/paula-lcd.png" width="512" height="576" alt="" loading="lazy" decoding="async"><img class="po-real" src="img/paula.webp" width="640" height="800" alt="Paula Urbano" loading="lazy" decoding="async"></div>
+        <figcaption><b>paula urbano</b><span>valencia<span class="g-only"><br>impreso por paulagotchi</span></span></figcaption></div>
+    </figure>
+    <div class="about-body">
+      <header data-reveal>
+        <p class="script">sobre mí</p>
+        <h2>Vengo del diseño gráfico</h2>
+      </header>
+      <div class="about-txt" data-reveal>
+        <p>Aprendí a programar porque quería que mis diseños salieran de Figma y funcionaran de verdad. Estoy en el último año de Multimedia y Artes Digitales en la UCV y desde 2025 hago webs para clientes reales.</p>
+        <p>Vivo en Valencia, hablo español e inglés y busco prácticas a partir de enero, con convenio con la universidad.</p>
+      </div>
+    </div>
+  </div>
+  <div class="facts">
+    <p class="script small" data-reveal>3 cosas de mí</p>
+    <ol>
+      <li data-reveal><figure class="lcd-w"><canvas class="lcd" data-scene="grass" width="96" height="56" aria-hidden="true"></canvas><figcaption>yo intentando caminar en césped</figcaption></figure><p><b>No puedo caminar sobre césped.</b></p></li>
+      <li data-reveal><figure class="lcd-w"><canvas class="lcd" data-scene="lemon" width="96" height="56" aria-hidden="true"></canvas><figcaption>helado de limón, como siempre</figcaption></figure><p><b>Siempre pido lo mismo en los restaurantes.</b> Un helado de limón. No soy de probar nada nuevo.</p></li>
+      <li data-reveal><figure class="lcd-w"><canvas class="lcd" data-scene="music" width="96" height="56" aria-hidden="true"></canvas><figcaption>mi Spotify, sin sentido</figcaption></figure><p><b>Escucho todo tipo de música.</b> Mi Spotify no tiene sentido.</p></li>
+    </ol>
+    <div class="facts-mp" data-reveal><p class="script small">mi Spotify sin sentido</p>
+      <div class="mp" id="mp" aria-label="Algunas canciones que escucho">
+        <div class="mp-dev"><img src="img/reproductor.webp" width="520" height="1022" alt="" loading="lazy" decoding="async">
+          <div class="mp-scr"><div class="mp-top"><span class="mp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Sonando en aleatorio</span></div>
+          <p class="mp-now"><b id="mpT">Pink Matter</b><span id="mpA">Frank Ocean</span></p>
+          <div class="mp-bar" aria-hidden="true"><i id="mpBar"></i></div></div>
+          <div class="mp-ctl"><button type="button" id="mpPrev" aria-label="Canción anterior"><i class="ic ic-left"></i></button><a id="mpGo" href="#" target="_blank" rel="noopener" aria-label="Escuchar en Spotify"></a><button type="button" id="mpNext" aria-label="Siguiente canción"><i class="ic ic-right"></i></button></div>
+        </div>
+        <div class="mp-side"><ol class="mp-list" id="mpList"></ol><a class="mp-sp" id="mpGo2" href="#" target="_blank" rel="noopener">Escuchar en Spotify <i class="ic ic-out"></i></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HERRAMIENTAS · en pixel, como el Paulagotchi ============ -->
+<section class="tools" id="herramientas" data-bg="wine" data-bg-sobrio="cherry2" data-frame="Herramientas" data-icon="pen">
+  <header class="pj-hd" data-reveal>
+    <p class="script">lo que uso</p>
+    <h2>Herramientas</h2>
+    <p class="pj-desc">Lo que uso para diseñar y para programar.</p>
+  </header>
+  <div class="tg" data-reveal>
+    <p class="tg-h"><span>Diseño</span></p>
+    <ul class="tgrid">
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="FG" data-c="#A259FF" aria-hidden="true"></canvas><b>Figma</b><span>Interfaces, prototipos navegables y el diseño de cada web antes de programarla.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="AI" data-c="#FF9A00" aria-hidden="true"></canvas><b>Illustrator</b><span>Logotipos, isotipos, geometría y recursos gráficos de marca.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="PS" data-c="#31A8FF" aria-hidden="true"></canvas><b>Photoshop</b><span>Retoque, mockups de packaging y piezas para redes.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="ID" data-c="#FF3366" aria-hidden="true"></canvas><b>InDesign</b><span>Manuales de marca, cartas de restaurante y maquetación editorial.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="AF" data-c="#1BC6B4" aria-hidden="true"></canvas><b>Affinity</b><span>Diseño vectorial y edición de imagen para piezas de marca.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="CA" data-c="#00C4CC" aria-hidden="true"></canvas><b>Canva</b><span>Plantillas de redes que el cliente puede editar sin mí.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="CC" data-c="#DADADA" aria-hidden="true"></canvas><b>CapCut</b><span>Edición de video.</span></li>
+    </ul>
+  </div>
+  <div class="tg" data-reveal>
+    <p class="tg-h"><span>Web y desarrollo</span></p>
+    <ul class="tgrid">
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="HC" data-c="#E34F26" aria-hidden="true"></canvas><b>HTML y CSS</b><span>Webs a medida y responsive, sin plantillas. Este portfolio incluido.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="JS" data-c="#F7DF1E" aria-hidden="true"></canvas><b>JavaScript</b><span>Interacción y animación: el simulador de manicura, las historias, los paneles.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="SH" data-c="#95BF47" aria-hidden="true"></canvas><b>Shopify, Liquid</b><span>Temas escritos desde cero, como el de Nácar Estilismo.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="WP" data-c="#3E9CD6" aria-hidden="true"></canvas><b>WordPress</b><span>Webs que el cliente actualiza por su cuenta.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="PH" data-c="#8892BF" aria-hidden="true"></canvas><b>PHP</b><span>Formularios y lógica de servidor cuando la web lo necesita.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="FB" data-c="#FFCA28" aria-hidden="true"></canvas><b>Firebase</b><span>Bases de datos y paneles de administración, como el de Kronox.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="GT" data-c="#F05032" aria-hidden="true"></canvas><b>Git</b><span>Control de versiones y publicación en GitHub y Netlify.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="SQ" data-c="#F4F4F4" aria-hidden="true"></canvas><b>Square</b><span>Reservas, pagos y gift cards conectados a la web de Nails by MelyG.</span></li>
+    </ul>
+  </div>
+  <div class="tg" data-reveal>
+    <p class="tg-h"><span>Y también</span></p>
+    <ul class="tgrid">
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="CP" data-c="#9A6BFF" aria-hidden="true"></canvas><b>Copilot</b><span>Me ayuda a escribir y revisar código más rápido, sin perder el control.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="CL" data-c="#D97757" aria-hidden="true"></canvas><b>Claude</b><span>Asistente de código: me ayuda a programar y revisar.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="GP" data-c="#10A37F" aria-hidden="true"></canvas><b>ChatGPT</b><span>Para pensar ideas en voz alta.</span></li>
+      <li class="tl"><canvas class="tl-ic" width="16" height="16" data-tool="GE" data-c="#4C8DF6" aria-hidden="true"></canvas><b>Gemini</b><span>Otra opinión cuando la necesito.</span></li>
+    </ul>
+  </div>
+  <div class="tools-ask" data-reveal>
+    <p>¿Usan otra herramienta?<br>Pregúntame.</p>
+    <a class="btn" href="mailto:mariaurbanoeu@gmail.com?subject=Herramientas">Preguntar <i class="ic ic-out"></i></a>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ CONTACTO · mensaje desde el Paulagotchi ============ -->
+<footer class="ft" id="contacto" data-bg="olive" data-bg-sobrio="cherry" data-frame="Contacto">
+  <div class="credits g-only" id="credits">
+    <p class="cr-t">Fin del juego</p>
+    <div class="cr-roll"><p>Diseño · Paula Urbano</p><p>Código · Paula Urbano</p><p>Paulagotchi · Paula Urbano</p><p>Gracias por jugar</p></div>
+    <p class="cr-c">¿Continuar? <b id="crN">10</b></p>
+    <button class="btn" type="button" id="crGo">Continuar: escríbeme <i class="ic ic-down"></i></button>
+  </div>
+  <div class="ft-in">
+    <div>
+      <p class="script">¿hablamos?</p>
+      <h2 class="ft-h">Escríbeme</h2>
+      <a class="ft-mail" href="mailto:mariaurbanoeu@gmail.com">mariaurbanoeu@gmail.com</a>
+      <p class="ft-share"><button class="btn ghost" type="button" id="shareBtn">Compartir mi portfolio <i class="ic ic-out"></i></button><a class="btn ghost" href="Paula-Urbano.vcf" download>Guardar mi contacto <i class="ic ic-down"></i></a></p>
+      <p class="ft-links">
+        <a href="https://www.linkedin.com/in/paula-urbano-436619332" target="_blank" rel="noopener">LinkedIn <i class="ic ic-out"></i></a>
+        <a href="Paula-Urbano-CV.pdf" download>Descargar CV <i class="ic ic-down"></i></a>
+        <a href="Paula-Urbano-Portfolio.pdf" download>Portfolio en PDF <i class="ic ic-down"></i></a>
+      </p>
+    </div>
+    <form class="tp" id="msgForm" data-formspree="">
+      <div class="tp-dev"><img class="po-printer" src="img/impresora.webp" width="800" height="577" alt="" loading="lazy" decoding="async"><button class="tp-hw" type="submit" aria-label="Enviar el mensaje"></button></div>
+      <div class="tp-paper">
+        <p class="tp-to">para: paula</p>
+        <label class="tp-f"><span>tu nombre</span><input id="msgName" name="nombre" autocomplete="name" maxlength="80"></label>
+        <label class="tp-f"><span>tu correo</span><input id="msgMail" name="correo" type="email" autocomplete="email" maxlength="120"></label>
+        <label class="tp-f tp-m"><span>mensaje</span><textarea id="msgTxt" rows="6" maxlength="800" placeholder="hola paula, vi tu portfolio y…" required></textarea></label>
+        <p class="tp-cut" aria-hidden="true">corta aquí</p>
+        <div class="tp-foot"><p id="msgSay">o pulsa el botón<br>de la impresora</p><button class="tp-stamp" type="submit">enviar mensaje</button></div>
+        <p class="tp-note">Se abre tu correo con el mensaje escrito.</p>
+      </div>
+    </form>
+  </div>
+  <p class="ft-mode"><a class="link f-only" href="juego/">¿Quieres ver mi portfolio jugando?</a><button type="button" class="link g-only" id="modeSwap">Ver la versión sin juego</button></p>
+  <p class="ft-note"><span id="ftKb"></span>La diseñé y la programé yo.</p>
+</footer>
+
+<!-- mini Paulagotchi que acompaña al bajar -->
+<nav class="dock" id="dock" aria-label="Navegación rápida">
+  <a href="#proyectos" data-to="proyectos"><canvas width="9" height="9" data-dk="web" aria-hidden="true"></canvas><span>Webs</span></a>
+  <a href="#figma" data-to="figma"><canvas width="9" height="9" data-dk="pen" aria-hidden="true"></canvas><span>Figma</span></a>
+  <button type="button" class="dock-g" id="dockG" aria-label="Paulagotchi: jugar"><canvas id="dockCanvas" width="32" height="32" aria-hidden="true"></canvas></button>
+  <a href="#sobre" data-to="sobre"><canvas width="9" height="9" data-dk="me" aria-hidden="true"></canvas><span>Sobre mí</span></a>
+  <a href="#contacto" data-to="contacto"><canvas width="9" height="9" data-dk="mail" aria-hidden="true"></canvas><span>Escríbeme</span></a>
+</nav>
+
+<div class="tools-bar" id="toolsBar" role="toolbar" aria-label="Herramientas de diseño" hidden>
+  <button type="button" data-tool="move" aria-pressed="true" title="Mover (V)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v11l3-3 2 4 2-1-2-4h4z"/></svg><span>Mover</span><kbd>V</kbd></button>
+  <button type="button" data-tool="pick" aria-pressed="false" title="Cuentagotas (I)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 1.5l3.5 3.5-2 2-.8-.8-6.2 6.2H3v-2.5L9.2 3.7l-.7-.7z"/></svg><span>Copiar un color</span><kbd>I</kbd></button>
+  <button type="button" data-tool="text" aria-pressed="false" title="Texto (T)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v3h-1.5V3.5h-3.7V12.5H11V14H5v-1.5h2.2V3.5H3.5V5H2z"/></svg><span>Ver la letra</span><kbd>T</kbd></button>
+  <button type="button" data-tool="measure" aria-pressed="false" title="Medir (M)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6h14v4H1zM3.5 6v2M6 6v3M8.5 6v2M11 6v3M13.5 6v2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span>Medir</span><kbd>M</kbd></button>
+  <button type="button" data-tool="comment" aria-pressed="false" title="Comentar (C)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6 6 0 0 1 0 12H1.5V8A6.5 6.5 0 0 1 8 1.5z"/></svg><span>Comentarme</span><kbd>C</kbd></button>
+  <i class="tb-sep" aria-hidden="true"></i>
+  <button type="button" class="tb-desk" id="deskBtn" title="Mi escritorio (D)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.5h13v9h-13zM6 13.5h4M8 11.5v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>Mi escritorio</span><kbd>D</kbd></button>
+  <button type="button" class="tb-x" id="tbX" aria-label="Cerrar las herramientas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  <div class="tb-guide" id="tbGuide" hidden><canvas id="tbGuideCv" width="32" height="32" aria-hidden="true"></canvas><div><p id="tbGuideT" aria-live="polite"></p><p class="tb-g-act"><button type="button" id="tbGuideGo">Probar</button><button type="button" class="tb-g-skip" id="tbGuideX">Ahora no</button></p></div></div>
+</div>
+<button type="button" class="tb-open" id="tbOpen" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v11l3-3 2 4 2-1-2-4h4z"/></svg>Toca la web como en Figma<small>el programa con el que diseño</small></button>
+<div class="tool-chip" id="toolChip" aria-hidden="true"></div>
+<div class="tool-box" id="toolBox" aria-hidden="true"><b></b></div>
+<div class="tool-ref" id="toolRef" aria-hidden="true"></div>
+<div class="tool-lines" id="toolLines" aria-hidden="true"></div>
+<form class="tool-cmt" id="toolCmt" hidden><p><b>Paula</b> recibirá tu comentario</p><textarea rows="3" maxlength="500" placeholder="Escribe algo sobre esta parte…" required aria-label="Comentario"></textarea><div><button type="button" data-x>Cancelar</button><button type="submit">Enviar</button></div></form>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="enter" id="enter" role="dialog" aria-modal="true" aria-labelledby="enterName" hidden>
+  <div class="enter-bar">
+    <p class="enter-who"><canvas id="enterFace" width="32" height="32" aria-hidden="true"></canvas><span>Estás dentro de <b id="enterName"></b><small>una web hecha por Paula</small></span></p>
+    <p class="enter-mis" id="enterMis" hidden><span class="reto-n" id="enterRn"></span><span id="enterMt"></span></p>
+    <div class="enter-act"><button class="enter-done" id="enterDone" type="button" hidden>¡Hecho!</button><a id="enterOut" href="#" target="_blank" rel="noopener">Otra pestaña <i class="ic ic-out"></i></a><button id="enterX" type="button">Volver <kbd>Esc</kbd></button></div>
+  </div>
+  <div class="enter-load" id="enterLoad"><span></span>Cargando la web…</div>
+  <iframe id="enterFrame" title="Web en vivo"></iframe>
+  <div class="eg-pt" id="egPt" aria-hidden="true" hidden><i></i><b></b></div>
+  <div class="eg" id="eg" role="status" aria-live="polite" hidden><div class="eg-lcd"><canvas id="egCv" width="32" height="32" aria-hidden="true"></canvas><p><small id="egN">Paso 1</small><span id="egT"></span></p></div></div>
+</div>
+
+<div class="desk" id="desk" role="dialog" aria-modal="true" aria-label="El escritorio de Paula" hidden>
+  <div class="desk-menu"><span class="dm-logo"><canvas id="deskFace" width="32" height="32" aria-hidden="true"></canvas>Paula</span><span>Archivo</span><span>Editar</span><span>Ver</span><span class="dm-r"><span id="deskStatus"></span><span id="deskClock"></span><button type="button" id="deskX">Salir del escritorio <kbd>Esc</kbd></button></span></div>
+  <div class="desk-icons">
+    <button type="button" data-open="webs"><canvas width="9" height="9" data-px="web" aria-hidden="true"></canvas><span>Mis webs</span></button>
+    <button type="button" data-open="figma"><canvas width="9" height="9" data-px="pen" aria-hidden="true"></canvas><span>Figma</span></button>
+    <button type="button" data-open="gotchi"><canvas width="9" height="9" data-px="me" aria-hidden="true"></canvas><span>Paulagotchi</span></button>
+    <button type="button" data-open="notas"><canvas width="9" height="9" data-px="note" aria-hidden="true"></canvas><span>notas.txt</span></button>
+    <button type="button" data-open="correo"><canvas width="9" height="9" data-px="mail" aria-hidden="true"></canvas><span>Correo</span></button>
+    <a href="Paula-Urbano-CV.pdf" target="_blank" rel="noopener"><canvas width="9" height="9" data-px="doc" aria-hidden="true"></canvas><span>CV.pdf</span></a>
+    <button type="button" data-open="bugs"><canvas width="9" height="9" data-px="trash" aria-hidden="true"></canvas><span>Papelera</span></button>
+  </div>
+  <section class="win" data-win="webs" style="--x:6%;--y:9%;--w:min(46rem,56vw)">
+    <header class="win-t"><span class="win-d"><i data-x></i><i></i><i></i></span><b>Mis webs</b></header>
+    <div class="win-c dw-webs">
+      <nav class="dw-tabs"><button type="button" aria-pressed="true" data-v="0">Nails by MelyG</button><button type="button" aria-pressed="false" data-v="1">Kronox</button><button type="button" aria-pressed="false" data-v="2">Nácar</button><button type="button" aria-pressed="false" data-v="3">Entre Amigos</button></nav>
+      <div class="dw-view"><img data-v="0" src="img/nails-d.webp" alt="Nails by MelyG" class="on"><img data-v="1" data-src="img/kpanel-d.webp" alt="Panel de Kronox"><img data-v="2" data-src="img/nacar-d.webp" alt="Nácar Estilismo"><img data-v="3" data-src="img/ea-m.webp" alt="Entre Amigos" class="m"></div>
+      <p class="dw-go"><a href="#nails" data-goto="nails">Ver el caso</a></p>
+    </div>
+  </section>
+  <section class="win" data-win="gotchi" style="--x:58%;--y:11%;--w:17rem">
+    <header class="win-t"><span class="win-d"><i data-x></i><i></i><i></i></span><b>Paulagotchi</b></header>
+    <div class="win-c dw-g"><div class="dw-dev"><div class="dw-lcd"><canvas id="deskG" width="64" height="64" aria-hidden="true"></canvas><p id="deskGs"></p></div></div><button type="button" data-open="bugs">Jugar a los bugs</button></div>
+  </section>
+  <section class="win" data-win="notas" style="--x:61%;--y:52%;--w:20rem">
+    <header class="win-t"><span class="win-d"><i data-x></i><i></i><i></i></span><b>notas.txt</b></header>
+    <div class="win-c dw-notes"><p>3 cosas de mí</p><ol><li>No puedo caminar sobre césped.</li><li>Siempre pido la misma comida en los restaurantes.</li><li>Escucho todo tipo de música. Mi Spotify no tiene sentido.</li></ol><p>Disponible para empezar ya.</p></div>
+  </section>
+  <section class="win" data-win="figma" style="--x:14%;--y:24%;--w:min(40rem,50vw)" hidden>
+    <header class="win-t"><span class="win-d"><i data-x></i><i></i><i></i></span><b>Figma · Diseños de la uni</b></header>
+    <div class="win-c dw-fig"><img data-src="img/figma/dtr-producto.webp" alt="DTR, producto"><img data-src="img/figma/justo-hoy.webp" alt="Justo, hoy" style="object-position:top"><img data-src="img/figma/dtr-carrito.webp" alt="DTR, carrito"><img data-src="img/figma/justo-lista.webp" alt="Justo, lista"><p class="dw-go"><a href="#figma" data-goto="figma">Ver todos</a></p></div>
+  </section>
+  <section class="win" data-win="correo" style="--x:30%;--y:30%;--w:24rem" hidden>
+    <header class="win-t"><span class="win-d"><i data-x></i><i></i><i></i></span><b>Nuevo mensaje</b></header>
+    <form class="win-c dw-mail"><p><span>Para</span>mariaurbanoeu@gmail.com</p><textarea rows="6" maxlength="800" placeholder="Hola Paula, vi tu escritorio y…" required aria-label="Mensaje"></textarea><button type="submit">Enviar</button></form>
+  </section>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-p"><div class="sheet-h" aria-hidden="true"><i></i></div><p class="sheet-t" id="sheetT"></p><div class="sheet-c" id="sheetC"></div><button class="sheet-x" type="button" data-close>Cerrar</button></div>
+</div>
+
+<div class="gw" id="gw" role="dialog" aria-modal="true" aria-label="Modo juego: el mapa de Paula" hidden>
+  <div class="gw-top">
+    <p class="gw-me"><canvas id="gwFace" width="32" height="32" aria-hidden="true"></canvas><span><b id="gwStage">Paula estudiante</b><small id="gwProg">Nivel 1 de 6</small><span class="gw-pb" aria-hidden="true"><i id="gwPbF"></i></span></span></p>
+    <p class="gw-coins" aria-label="Monedas"><canvas class="coin-ic" width="8" height="8" aria-hidden="true"></canvas><span id="gwCoins">0/6</span></p>
+    <button class="gw-out gw-rs" id="gwRs" type="button" aria-label="Reiniciar la partida" hidden>Reiniciar</button>
+    <button class="gw-out" id="gwOut" type="button">Ver <span class="gw-hm">el </span>portfolio</button>
+  </div>
+  <div class="gw-world">
+    <div class="gw-map" id="gwMap">
+      <svg class="gw-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline id="gwPath" points=""/><polyline id="gwPathDone" points=""/></svg>
+      <span class="gw-g" id="gwG" aria-hidden="true"><canvas width="32" height="32"></canvas></span>
+    </div>
+    <div class="gw-box" id="gwMapBox"><p id="gwMapT" aria-live="polite"></p><div class="gl-act" id="gwMapAct"></div></div>
+  </div>
+  <div class="gw-lv" id="gwLv" hidden>
+    <div class="gl-top"><button class="gl-back" id="glBack" type="button"><span class="gl-ar" aria-hidden="true"></span>Mapa</button><p class="gl-n"><span id="glN">Nivel 1</span><b id="glT"></b><small id="glW"></small></p><span class="gl-dots" id="glDots" aria-hidden="true"></span></div>
+    <div class="gl-stage" id="glStage"></div>
+    <div class="gl-box"><canvas id="glFace" width="32" height="32" aria-hidden="true"></canvas><div class="gl-in"><p id="glTxt" aria-live="polite"></p><div class="gl-act" id="glAct"></div></div></div>
+  </div>
+  <div class="gw-win" id="gwWin" hidden>
+    <p class="gw-win-k" id="gwWinK">Nivel completado</p>
+    <canvas id="gwWinCv" width="32" height="32" aria-hidden="true"></canvas>
+    <p class="gw-win-c"><canvas class="coin-ic" width="8" height="8" aria-hidden="true"></canvas><span id="gwWinC">1 / 1</span></p>
+    <p class="gw-win-e" id="gwWinE" hidden></p>
+    <div class="gw-win-r" id="gwWinR" hidden><p class="gw-win-rk">Reseña desbloqueada</p><span class="rv-st" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p id="gwWinRq"></p><small id="gwWinRn"></small></div>
+    <button class="gl-b" id="gwWinGo" type="button"><span class="gl-cur" aria-hidden="true"></span>Volver al mapa</button>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+</div>
+<button class="gw-back" id="gwBack" type="button" hidden><span class="gl-ar r" aria-hidden="true"></span><span class="gw-hm">Volver al </span>mapa</button>
+<div class="ach-t" id="achT" role="status" aria-live="polite"><canvas width="9" height="9" data-px="star" aria-hidden="true"></canvas><span><small>¡Logro desbloqueado!</small><b id="achTt"></b></span></div>
+
+<button class="mini-g" id="miniG" type="button" aria-label="Jugar con el Paulagotchi"><canvas id="miniCanvas" width="32" height="32" aria-hidden="true"></canvas></button>
+
+<!-- minijuego -->
+<div class="game" id="game" role="dialog" aria-modal="true" aria-label="Minijuego: atrapa los bugs" hidden>
+  <div class="game-box">
+    <div class="game-top"><span>Atrapa los bugs</span><span id="gScore">0</span><span id="gTime">20</span><button type="button" id="gClose" aria-label="Cerrar">Salir</button></div>
+    <canvas id="gameCanvas" width="320" height="400"></canvas>
+    <div class="game-end" id="gEnd" hidden>
+      <p class="script">¡bien hecho!</p>
+      <p id="gEndTxt"></p>
+      <p><button class="btn" type="button" id="gAgain">Otra vez</button> <a class="btn ghost" href="#contacto" id="gTalk">Escríbeme</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- visor de manuales -->
+<div class="mv" id="mv" role="dialog" aria-modal="true" aria-label="Manual de marca" hidden>
+  <div class="mv-top"><b id="mvName"></b><span id="mvCount"></span><button type="button" id="mvClose">Cerrar</button></div>
+  <div class="mv-stage"><button type="button" class="mv-nav" id="mvPrev" aria-label="Página anterior"><i class="ic ic-left"></i></button><img id="mvImg" alt=""><button type="button" class="mv-nav" id="mvNext" aria-label="Página siguiente"><i class="ic ic-right"></i></button></div>
+</div>
+
+<script src="js/site.js?v=81" defer></script>
+</body>
+</html>

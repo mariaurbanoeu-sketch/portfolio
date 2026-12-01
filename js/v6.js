@@ -1,0 +1,501 @@
+/* Paula Urbano · web para reclutadores (v6): de Figma a la web */
+(function () {
+  'use strict';
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var T = window.T || function (s) { return s; };
+  var en = root.lang === 'en';
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  /* ---------- vídeos: los nuevos van en video/v6 con su portada al lado ---------- */
+  var V = 'video/v6/';
+  var OLD = { 'video/kpanel-m.mp4': 'img/kpanel-m.webp', 'video/kpanel-d.mp4': 'img/kpanel-d.webp', 'video/ea-m.mp4?v=2': 'img/ea-m.webp?v=2', 'video/nacar-m.mp4': 'img/nacar-m.webp', 'video/zk-m.mp4': 'img/zk-m.webp' };
+  var src = function (v) { return /^video\//.test(v) ? v : V + v + '.mp4'; };
+  var poster = function (v) { return OLD[v] || (/^video\//.test(v) ? '' : V + v + '.webp'); };
+  var vtag = function (v, auto) { return '<video muted playsinline loop preload="none"' + (poster(v) ? ' poster="' + poster(v) + '"' : '') + ' data-src="' + src(v) + '"' + (auto ? ' data-auto' : '') + '></video>'; };
+  var phone = function (v) { return '<div class="phone">' + vtag(v) + '</div>'; };
+
+  /* ---------- los proyectos ---------- */
+  var P = [
+    { id: 'nails', sec: 'webs', name: 'Nails by MelyG', kind: 'Web con reservas, probador y gift cards', year: '2026',
+      client: 'Mely G., Katy (Texas)', role: 'Diseño UX/UI y código', tools: 'Figma, HTML, CSS, JavaScript, GSAP, Square',
+      url: 'https://nailsbymelyg.com/', host: 'nailsbymelyg.com', live: 'https://nailsbymelyg.com/?vista=portfolio', shot: 'img/nails-d.webp',
+      desc: 'Estudio de manicura rusa en Katy, Texas. Las clientas se prueban colores y formas, reservan y regalan gift cards desde la web.',
+      lay: 'three', media: ['nails-portada-d', 'nails-portada-t', 'nails-portada-m'],
+      clips: [['nails-disena-d', 'Diseña tu manicura: color, forma y acabado antes de reservar.'], ['nails-fichas-d', 'Fichas del look: cada trabajo real se abre con todos sus detalles.'], ['nails-gift-d', 'Gift cards con nombre, mensaje y color, que se pagan con Square.']],
+      phones: ['nails-portada-m', 'nails-disena-m'], pb: '#EADBD8', lh: [97, 96, 92],
+      quote: ['Superó todas mis expectativas. Sin duda, un trabajo de 10/10.', 'Mely G., Nails by MelyG'],
+      steps: { pal: ['#6B2A3A', '#F3EBE8', '#C9A85C', '#2B1418'], tb: '#F3EBE8', tc: '#3D1119', fd: 'Nails Display', fs: 'Nails Sans', fn: ['Playfair Display', 'Jost'], btn: 'Reservar cita', hx: 0 } },
+    { id: 'kronox', sec: 'webs', name: 'Kronox', kind: 'Web y panel para que el cliente la gestione solo', year: '2026',
+      client: 'Kronox, Sevilla', role: 'UX/UI y código', tools: 'HTML, CSS, JavaScript, Firebase',
+      url: 'https://kronoxprod.netlify.app/', host: 'kronoxprod.netlify.app', live: 'https://kronoxprod.netlify.app/', shot: 'img/v6/kronox-inicio.webp',
+      desc: 'Director de videoclips en Sevilla: sus videos, reseñas y condiciones en un sitio, y un panel propio para actualizarlo sin depender de nadie.',
+      lay: 'kronox', media: ['kronox-portada-d', 'kronox-portada-t', 'video/kpanel-m.mp4'],
+      clips: [['video/kpanel-d.mp4', 'Su panel propio: Kronox actualiza la web sin depender de nadie.'], ['kronox-portada-t', 'La misma web en tablet, con los videoclips a mano.']],
+      phones: ['kronox-portada-m', 'video/kpanel-m.mp4'], pb: '#121214', lh: [100, 96, 100],
+      steps: { pal: ['#08080A', '#282828', '#9D9A94', '#F5F2EC'], tb: '#101011', tc: '#F5F2EC', fd: 'Kronox Display', fs: 'Archivo', fn: ['Cinzel', 'Archivo'], hx: 1 } },
+    { id: 'nacar', sec: 'webs', name: 'Nácar Estilismo', kind: 'Tienda online en seis idiomas, con Shopify', year: '2025',
+      client: 'Nácar Estilismo, Sevilla', role: 'UX/UI y tema de Shopify', tools: 'Shopify, Liquid',
+      url: 'https://zkzt1f-s1.myshopify.com/', host: 'Tienda de Nácar', live: 'demos/nacar.html', shot: 'img/nacar-d.webp',
+      desc: 'Tienda de ropa en Sevilla, con Shopify y en seis idiomas. La cesta se abre a un lado para que nadie pierda la página en la que estaba.',
+      lay: 'nacar', media: ['nacar-portada-d', 'nacar-portada-m'], tint: '#F2E8DF',
+      clips: [['nacar-cesta-d', 'La cesta se abre a un lado: nadie pierde la página en la que estaba.'], ['nacar-idioma-d', 'Seis idiomas desde el mismo menú.']],
+      phones: ['nacar-portada-m', 'video/nacar-m.mp4'], pb: '#F2E8DF',
+      steps: { pal: ['#4A3C30', '#A6907C', '#F2E8DF', '#FBF7F2'], tb: '#FBF7F2', tc: '#4A3C30', fd: 'Nacar Display', fs: 'Nacar Sans', fn: ['Fraunces', 'Manrope'], btn: 'Ver colección', hx: 2 } },
+    { id: 'cebritart', sec: 'webs', name: 'Cebritart', kind: 'Web de un ilustrador fallero', year: '2026',
+      client: 'Miguel Ruiz (@cebritart), València', role: 'Diseño y desarrollo', tools: 'HTML, CSS, JavaScript',
+      url: 'https://cebritart.com/', host: 'cebritart.com', live: 'https://cebritart.com/', shot: 'img/v6/cebritart-inicio.webp',
+      desc: 'Miguel Ruiz dibuja València a tinta y quiere ser artista fallero. Su web es su taller: la pared con sus láminas, el corcho con lo que se hizo viral, la capilla y una mesa para pintar sus dibujos.',
+      lay: 'three', media: ['cebritart-portada-d', 'cebritart-portada-t', 'cebritart-portada-m'],
+      clips: [['cebritart-nit-d', 'Se hace de noche en València y empiezan los fuegos.'], ['cebritart-capella-d', 'La capilla, con sus ilustraciones religiosas.']],
+      phones: ['cebritart-portada-m'], pb: '#E9E5DD' },
+    { id: 'amigos', sec: 'webs', name: 'Entre Amigos', kind: 'App web para repartir ayuda', year: '2025',
+      client: 'Para un grupo de amigos', role: 'Investigación, UX/UI y código', tools: 'HTML, CSS, JavaScript',
+      host: 'Entre Amigos', live: 'demos/entre-amigos.html', mobile: true, shot: 'img/ea-m.webp?v=2',
+      desc: 'App para organizar ayuda tras los terremotos en Venezuela. Ligera para que cargue rápido aunque la conexión sea mala.',
+      lay: 'amigos', media: ['amigos-portada-m', 'video/ea-m.mp4?v=2'], tint: '#0F1E3D' },
+    { id: 'zk', sec: 'webs', name: 'Zoguekidd', kind: 'Portfolio de videoclips', year: '2025',
+      client: 'Zoguekidd', role: 'Diseño y desarrollo', tools: 'HTML, CSS, JavaScript',
+      url: 'https://zoguekidd.netlify.app/', host: 'zoguekidd.netlify.app', live: 'https://zoguekidd.netlify.app/', shot: 'img/zk-d.webp',
+      desc: 'Portfolio de videoclips. Usa la misma base que la web de Kronox, con una estética totalmente distinta.',
+      lay: 'wide', media: ['zk-portada-d'], ar: '979/420', phones: ['video/zk-m.mp4'], pb: '#141414' },
+    { id: 'jairo', sec: 'webs', name: 'Jairo Azogue', kind: 'Portfolio de un editor de vídeo', year: '2025',
+      client: 'Jairo Azogue', role: 'Diseño y desarrollo',
+      url: 'https://jairoazogue.com/', host: 'jairoazogue.com', live: 'https://jairoazogue.com/', shot: 'img/jairo.webp',
+      desc: 'Director y editor de vídeo. Su trabajo ordenado por tipo de pieza y sus herramientas como si fueran su escritorio. Ya está en su propio dominio.',
+      lay: 'wide', media: ['jairo-portada-d'], ar: '979/440' },
+    { id: 'cata', sec: 'webs', name: 'Catalina Silva', kind: 'Portfolio de 3D y animación', year: '2025',
+      client: 'Catalina Silva', role: 'Diseño y desarrollo',
+      url: 'https://catalinasilva.netlify.app/', host: 'catalinasilva.netlify.app', live: 'https://catalinasilva.netlify.app/', shot: 'img/cata-d.webp',
+      desc: 'La hicimos para que pudiera pedir prácticas en estudios de 3D.',
+      lay: 'wide', media: ['cata-portada-d'], ar: '979/440',
+      quote: ['Siento que realmente me representa como persona.', 'Catalina Silva, 3D y animación'] },
+    { id: 'justo', sec: 'figma', name: 'Justo', kind: 'App diseñada en Figma', role: 'UX/UI y prototipo en Figma', tools: 'Figma',
+      figma: 'https://www.figma.com/design/9rGtyGbIO9ybLslENWOWLu/proyecto-1?node-id=75-1054', canvas: 'justo-figma',
+      desc: 'App para comer bien sin pasarte del presupuesto: te dice qué cocinar con lo que tienes en casa y te hace la lista por pasillos del súper.',
+      tall: ['justo-bienvenida', 'justo-hoy', 'justo-plato', 'justo-cocinar', 'justo-lista', 'justo-logros'] },
+    { id: 'chia', sec: 'figma', name: 'Chía', kind: 'App diseñada en Figma', role: 'UX/UI y prototipo en Figma', tools: 'Figma',
+      figma: 'https://www.figma.com/design/C6iQ2MRf1XWpKnOwZ7gpjN/chia-app', canvas: 'chia-figma',
+      desc: 'App para cuidar a tu perrita cumpliendo tus propios hábitos: agua, paseo, comida y estudio. Cada hábito da semillas para vestirla.',
+      tall: ['chia-login', 'chia-bienvenida', 'chia-inicio', 'chia-habitos', 'chia-paseito', 'chia-noche', 'chia-armario', 'chia-perfil'] },
+    { id: 'dtr', sec: 'figma', name: 'DTR', kind: 'Tienda online diseñada en Figma', role: 'UX/UI y prototipo en Figma', tools: 'Figma',
+      figma: 'https://www.figma.com/proto/O1BYlgEZKLjiQEM1RxontS/Web-Detroit?node-id=13-2&starting-point-node-id=534%3A1999', canvas: 'dtr-figma',
+      desc: 'Tienda online de una marca de ropa inventada: home, colecciones, producto, carrito, favoritos y login.',
+      clips: [['dtr-inicio', 'La home entera, de arriba abajo.']],
+      gal: ['img/figma/dtr-editorial.webp', 'img/figma/dtr-menu.webp', 'img/figma/dtr-hoodies.webp', 'img/figma/dtr-jersey.webp', 'img/figma/dtr-jeans.webp', 'img/figma/dtr-cesta.webp', 'img/figma/dtr-favoritos.webp', 'img/figma/dtr-checkout.webp', 'img/figma/dtr-buscar.webp', 'img/figma/dtr-perfil.webp'] },
+    { id: 'vora', sec: 'marca', name: 'Vora', kind: 'Identidad de marca', year: '2024', role: 'Naming, logo, carta, señalética y merch', tools: 'Illustrator, Photoshop',
+      cover: { pb: '#AB4729', logo: 'img/logos/vora.svg' },
+      desc: 'Beach club en El Saler. «Vora» significa orilla en valenciano: hice el nombre, el logo, la carta, la señalética y el merch.',
+      gal: ['img/v6/vora-entrada.webp', 'img/v6/vora-carta.webp', 'img/v6/vora-luz.webp', 'img/v6/vora-carta-abierta.webp', 'img/v6/vora-llevar.webp', 'img/v6/vora-bolsa.webp', 'img/v6/vora-mantel.webp'] },
+    { id: 'cafe', sec: 'marca', name: 'Café del Sur', kind: 'Identidad de marca', year: '2024', role: 'Rediseño de marca y packaging', tools: 'Illustrator, Photoshop',
+      cover: { pb: '#FBE9D6', logo: 'img/logos/cafe.svg' },
+      desc: 'Una marca de café con una imagen muy anticuada. La rediseñé para que pareciera un café de especialidad.',
+      gal: ['img/cafe-2.webp?v=2', 'img/cafe-1.webp?v=2', 'img/cafe-3.webp?v=2'] },
+    { id: 'nidoo', sec: 'marca', name: 'Nidoo', kind: 'Identidad de marca', year: '2024', role: 'Marca, personajes, papelería y logo animado', tools: 'Illustrator, After Effects',
+      cover: { pb: '#2D1B7F', logo: 'img/logos/nidoo.svg' },
+      desc: 'Un estudio de diseño digital: la marca, los personajes, la papelería y la web.',
+      clips: [['nidoo-logo', 'El logo, animado.']], gal: ['img/nidoo-2.webp?v=3', 'img/nidoo-1.webp?v=3', 'img/nidoo-3.webp?v=3', 'img/v6/nidoo-post.webp'] }
+  ];
+
+  /* ---------- texto que rueda ---------- */
+  var roll = function (el) {
+    if (el._rl) return; el._rl = 1;
+    var t = el.textContent, mk = function () { var s = document.createElement('span'); t.split('').forEach(function (c, i) { var x = document.createElement('i'); x.textContent = c; x.style.setProperty('--i', i); s.appendChild(x); }); return s; };
+    var w = document.createElement('span'); w.className = 'rl'; w.setAttribute('aria-hidden', 'true'); w.appendChild(mk()); w.appendChild(mk());
+    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', t.trim());
+    el.textContent = ''; el.appendChild(w);
+  };
+  if (!reduce) { $$('[data-roll]').forEach(roll); $$('.mail > span').forEach(roll); }
+
+  /* ---------- hora de Valencia ---------- */
+  var clocks = $$('#clock, .clock2');
+  var tick = function () { var s; try { s = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); } catch (e) { s = ''; } clocks.forEach(function (c) { c.textContent = s; }); };
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- scroll con inercia ---------- */
+  var lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new window.Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+    $$('a[href^="#"]').forEach(function (a) { a.addEventListener('click', function (e) { var id = a.getAttribute('href'); if (id.length < 2) return; var t = $(id); if (!t) return; e.preventDefault(); lenis.scrollTo(t, { offset: -10 }); }); });
+  }
+
+  /* ---------- carga: <h1>Hola</h1>, contador y elección ---------- */
+  var ld = $('#ld');
+  var startPage = function () { root.classList.remove('ld-on'); if (lenis) lenis.start(); };
+  if (root.classList.contains('ld-on') && ld) {
+    if (lenis) lenis.stop();
+    try { sessionStorage.setItem('ld', '1'); } catch (e) {}
+    var words = $$('.ld-word b'), num = $('#ldNum'), line = $('#ldLine'), wi = 0;
+    words[0].classList.add('on');
+    var cyc = setInterval(function () { words[wi].classList.remove('on'); words[wi].classList.add('out'); wi = (wi + 1) % words.length; words[wi].classList.remove('out'); words[wi].classList.add('on'); }, 650);
+    var col = function () { var d = document.createElement('span'); d.className = 'dg'; for (var k = 0; k < 10; k++) { var i = document.createElement('i'); i.textContent = k; d.appendChild(i); } return d; };
+    var cols = [col(), col(), col()]; cols.forEach(function (c) { num.appendChild(c); }); var pc = document.createElement('em'); pc.textContent = '%'; num.appendChild(pc);
+    var setN = function (n) { var s = ('00' + n).slice(-3); cols[0].style.display = n >= 100 ? '' : 'none'; s.split('').forEach(function (ch, i) { cols[i].style.transform = 'translateY(-' + (+ch) + 'em)'; }); line.style.transform = 'scaleX(' + n / 100 + ')'; };
+    var n = 0, loaded = document.readyState === 'complete'; addEventListener('load', function () { loaded = true; });
+    var D = reduce ? 200 : 2100, t0 = performance.now();
+    var pick = function () {
+      clearInterval(cyc);
+      var pk = $('#ldPick');
+      /* sin elección (el juego está oculto por ahora): entra directa */
+      if (!pk) { ld.classList.add('split', 'out'); startPage(); setTimeout(function () { ld.remove(); }, 900); return; }
+      ld.classList.add('split', 'picking'); pk.hidden = false; requestAnimationFrame(function () { pk.classList.add('in'); });
+      var opts = $$('.ld-o', pk), bar = $('#ldBar'), txt = $('#ldT'), left = 5000, last = 0, stopped = false;
+      var go = function (o) {
+        stopped = true; var k = o.dataset.go; try { localStorage.setItem('pref', k); } catch (e) {}
+        if (k === 'juego') return;
+        ld.classList.add('out'); startPage(); setTimeout(function () { ld.remove(); }, 900);
+      };
+      opts.forEach(function (o) {
+        o.addEventListener('click', function (e) { if (o.dataset.go === 'portfolio') e.preventDefault(); go(o); });
+        o.addEventListener('mouseenter', function () { opts.forEach(function (x) { x.classList.toggle('on', x === o); }); stopped = true; txt.textContent = ''; bar.style.transform = 'scaleX(0)'; });
+      });
+      opts[0].focus({ preventScroll: true });
+      addEventListener('keydown', function kd(e) { if (!root.classList.contains('ld-on')) { removeEventListener('keydown', kd); return; } if (e.key === 'Escape') go(opts[0]); else if (/Arrow|Tab/.test(e.key)) { stopped = true; txt.textContent = ''; } });
+      (function tk(t) {
+        if (stopped || !root.classList.contains('ld-on')) return;
+        if (last) left -= t - last; last = t;
+        bar.style.transform = 'scaleX(' + Math.max(0, 1 - left / 5000) + ')'; txt.textContent = T('Entrando al portfolio en') + ' ' + Math.max(1, Math.ceil(left / 1000));
+        if (left <= 0) { go(opts[0]); return; } requestAnimationFrame(tk);
+      })(0);
+    };
+    (function step(t) {
+      var target = Math.min(100, Math.round((t - t0) / D * 100)); if (!loaded && target > 90) target = 90;
+      if (target !== n) { n = target; setN(n); }
+      if (n < 100) requestAnimationFrame(step); else setTimeout(pick, 350);
+    })(t0);
+  } else if (ld) ld.remove();
+
+  /* ---------- cabecera ---------- */
+  var hd = $('#hd');
+  var onScroll = function () { hd.classList.toggle('solid', window.scrollY > 40); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- portada: lo diseño, lo programo, funciona ---------- */
+  var HXD = [
+    { fig: 'Nails by MelyG / Portada', img: 'img/nails-d.webp', url: 'nailsbymelyg.com', file: 'hero.html',
+      layers: ['Portada', 'Nav', 'Hero', 'Título', 'Botón', 'Foto', 'Gift card'], sel: [4, 27, 48, 32],
+      code: ['<section class="hero">', '  <h1>Uñas que <em>inspiran</em></h1>', '  <a class="btn" href="#cita">', '    Reservar cita', '  </a>', '</section>', '', '.hero h1 {', "  font-family: 'Nails Display';", '  font-size: clamp(3rem, 7vw, 6rem);', '  color: var(--vino);', '}'] },
+    { fig: 'Kronox / Inicio', img: 'img/v6/kronox-inicio.webp', url: 'kronoxprod.netlify.app', file: 'index.html',
+      layers: ['Inicio', 'Nav', 'Hero', 'Logo', 'Lema', 'Botones', 'Videoclips'], sel: [37, 27, 26, 18],
+      code: ['<section class="hero">', '  <img class="hero__logo"', '       src="kronox.svg" alt="Kronox">', '  <p class="hero__lema">', '    Director · Filmmaker · Op. cámara', '  </p>', '  <a class="btn" href="#reserva">', '    Reservar sesión', '  </a>', '</section>'] },
+    { fig: 'Nácar Estilismo / Inicio', img: 'img/nacar-d.webp', url: 'tienda de Nácar en Shopify', file: 'portada.liquid',
+      layers: ['Inicio', 'Cabecera', 'Portada', 'Título', 'Botón', 'Productos', 'Pie'], sel: [26, 34, 48, 24],
+      code: ['<h1 class="portada__t">', '  {{ section.settings.titulo }}', '</h1>', '<a class="btn"', '   href="{{ section.settings.enlace }}">', "  {{ 'general.ver_coleccion' | t }}", '</a>', '', '{% schema %}', '  { "name": "Portada", "settings": [ … ] }', '{% endschema %}'] }
+  ];
+  var hesc = function (c) { return c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&amp;'; };
+  var hl = function (line) {
+    if (/^\s*\/\//.test(line)) return '<span class="c-cm">' + line.replace(/[<>&]/g, hesc) + '</span>';
+    if (/^[.#\w][^<{]*\{\s*$/.test(line) || /^\}\s*$/.test(line)) return '<span class="c-fn">' + line.replace(/[<>&]/g, hesc) + '</span>';
+    return line.replace(/("[^"]*"|'[^']*')|(\{\{.*?\}\}|\{%.*?%\})|(<\/?[\w-]+|\/?>)|\b(const|await|async|function|new)\b|([<>&])/g, function (m, st, lq, tg, kw, ch) {
+      if (st) return '<span class="c-st">' + st.replace(/[<>&]/g, hesc) + '</span>';
+      if (lq) return '<span class="c-lq">' + lq.replace(/[<>&]/g, hesc) + '</span>';
+      if (tg) return '<span class="c-tg">' + tg.replace(/[<>&]/g, hesc) + '</span>';
+      if (kw) return '<span class="c-kw">' + kw + '</span>';
+      return hesc(ch);
+    });
+  };
+  (function () {
+    var stage = $('#hxStage'); if (!stage) return;
+    var hx = stage.parentNode, hero = $('#top'), started = false;
+    var DW = 5000, cur = -1, timers = [], vis = true, auto = true, first0 = false;
+    var picks = $$('.hx-pick button'), wins = $$('.hx-w', stage), sel = $('.hx-sel', stage), code = $('#hxCode');
+    var figI = $('#hxFigI'), webA = $('#hxWebI'), webB = $('#hxWebI2'), url = $('#hxUrl');
+    var layers = $$('.hx-layers li', stage), figT = $('#hxFigT'), codeT = $('#hxCodeT');
+    HXD.forEach(function (d) { var im = new Image(); im.src = d.img; });
+    var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+    var stop = function () { timers.forEach(clearTimeout); timers = []; };
+    var typeCode = function (lines, done) {
+      code.innerHTML = ''; var rows = lines.map(function () { var r = document.createElement('span'); r.className = 'hx-ln'; code.appendChild(r); return r; });
+      if (reduce) { rows.forEach(function (r, i) { r.innerHTML = hl(lines[i]) || ' '; }); if (done) done(); return; }
+      var li = 0, ci = 0;
+      (function step() {
+        if (li >= lines.length) { if (done) done(); return; }
+        var L = lines[li], r = rows[li]; r.classList.add('typing');
+        ci += 3 + (Math.random() * 3 | 0);
+        if (ci >= L.length) { r.innerHTML = hl(L) || ' '; r.classList.remove('typing'); li++; ci = 0; later(step, 35); }
+        else { r.textContent = L.slice(0, ci); later(step, 12); }
+      })();
+    };
+    var typeUrl = function (t) { t = T(t); if (reduce) { url.textContent = t; return; } var i = 0; url.textContent = ''; (function s() { i++; url.textContent = t.slice(0, i); if (i < t.length) later(s, 28); })(); };
+    var setSel = function (d) { ['--sl', '--st', '--sw', '--sh'].forEach(function (k, i) { sel.style.setProperty(k, d.sel[i] + '%'); }); };
+    var tabs = function (i) {
+      picks.forEach(function (b, k) { b.classList.remove('on', 'done'); b.setAttribute('aria-pressed', String(k === i)); if (k < i) b.classList.add('done'); });
+      void picks[i].offsetWidth; picks[i].style.setProperty('--dw', (cur < 0 || first0 ? DW + 1600 : DW) + 'ms'); picks[i].classList.add('on');
+      if (!auto) picks[i].classList.add('done');
+    };
+    var play = function (i, first) {
+      stop(); first0 = !!first; tabs(i); cur = i; var d = HXD[i];
+      figT.textContent = d.fig.split(' / ').map(function (x, k) { return k ? T(x) : x; }).join(' / '); codeT.textContent = d.file;
+      layers.forEach(function (li, k) { li.textContent = T(d.layers[k]); li.classList.toggle('on', k === 3); });
+      setSel(d);
+      if (first) {
+        figI.src = d.img; webA.src = d.img; url.textContent = '';
+        later(function () { wins[0].classList.add('in'); }, reduce ? 0 : 200);
+        later(function () { sel.classList.add('in'); }, reduce ? 0 : 900);
+        later(function () { wins[1].classList.add('in'); }, reduce ? 0 : 1000);
+        later(function () { typeCode(d.code, function () { wins[2].classList.add('in'); later(function () { typeUrl(d.url); }, 300); }); }, reduce ? 0 : 1300);
+      } else {
+        figI.classList.add('sw'); later(function () { figI.src = d.img; figI.classList.remove('sw'); }, 260);
+        code.classList.add('out');
+        later(function () {
+          code.classList.remove('out');
+          typeCode(d.code, function () {
+            webB.src = d.img; webB.classList.remove('wipe'); void webB.offsetWidth; webB.classList.add('wipe');
+            typeUrl(d.url); later(function () { webA.src = d.img; webB.classList.remove('wipe'); }, 950);
+          });
+        }, 280);
+      }
+      if (auto && !reduce) later(function next() { if (!vis || document.hidden) { later(next, 800); return; } play((cur + 1) % HXD.length); }, first ? DW + 1600 : DW);
+    };
+    picks.forEach(function (b, i) { b.addEventListener('click', function () { auto = false; if (!started) start(); play(i); }); });
+    /* el ratón inclina un poco el escenario; al bajar, las ventanas se separan */
+    var tx = 0, ty = 0, nx = 0, ny = 0, sp = 0, rf = 0;
+    var tk = function () {
+      rf = 0; nx += (tx - nx) * .08; ny += (ty - ny) * .08;
+      var r = hx.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight * .25 - r.top) / Math.max(1, r.height)));
+      sp += (p - sp) * .2;
+      hx.style.setProperty('--nx', nx.toFixed(4)); hx.style.setProperty('--ny', ny.toFixed(4)); hx.style.setProperty('--sp', sp.toFixed(4));
+      if (Math.abs(tx - nx) > .001 || Math.abs(ty - ny) > .001 || Math.abs(p - sp) > .001) rf = requestAnimationFrame(tk);
+    };
+    var kick = function () { if (!rf && !reduce) rf = requestAnimationFrame(tk); };
+    if (!reduce && fine) hx.addEventListener('pointermove', function (e) { var r = hx.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 2 - 1; ty = (e.clientY - r.top) / r.height * 2 - 1; kick(); });
+    hx.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
+    addEventListener('scroll', kick, { passive: true });
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: .1 }).observe(hx);
+    var start = function () { if (started) return; started = true; play(0, true); };
+    var ready = function () { if (!root.classList.contains('ld-on')) { start(); mo.disconnect(); } };
+    var mo = new MutationObserver(ready); mo.observe(root, { attributes: true, attributeFilter: ['class'] }); ready();
+  })();
+
+  /* ---------- los bloques: entran como boceto de Figma y se rellenan con el vídeo ---------- */
+  var box = function (label, tag, ar, inner, cls) {
+    return '<div class="bx"><p class="bx-l"><span>' + esc(label) + '</span>' + (tag ? '<b>' + esc(tag) + '</b>' : '') + '</p><div class="bx-f" style="--ar:' + ar + '"><div class="bx-v' + (cls ? ' ' + cls : '') + '"' + (inner.pb ? ' style="--pb:' + inner.pb + '"' : '') + '>' + inner.h + '</div></div></div>';
+  };
+  var lay = function (p) {
+    var n = T(p.name), m = p.media;
+    if (p.lay === 'three') return box(n + ' / ' + T('Escritorio'), '1440 px', '620/388', { h: vtag(m[0]) }) + box(T('Tablet'), '834 px', '834/1112', { h: vtag(m[1]) }) + box(T('Móvil'), '390 px', '390/844', { h: vtag(m[2]) });
+    if (p.lay === 'kronox') return box(n + ' / ' + T('Portada'), '1440 px', '979/420', { h: vtag(m[0]) }) + box(n + ' / ' + T('Tablet'), '834 px', '650/406', { h: vtag(m[1]) }) + box(n + ' / ' + T('Panel en el móvil'), '', '309/406', { h: phone(m[2]), pb: '#101011' }, 'tint');
+    if (p.lay === 'nacar') return box(n + ' / ' + T('Escritorio'), '1440 px', '740/462', { h: vtag(m[0]) }) + box(T('Móvil'), '390 px', '219/462', { h: phone(m[1]), pb: p.tint }, 'tint');
+    if (p.lay === 'amigos') return box(n + ' / ' + T('Móvil'), '390 px', '979/600', { h: phone(m[0]) + phone(m[1]), pb: p.tint }, 'duo');
+    return box(n + ' / ' + T('Portada'), '1440 px', p.ar || '979/420', { h: vtag(m[0]) });
+  };
+  var link = function (p) {
+    var a = '<button type="button" class="lnk" data-open="' + p.id + '">' + esc(T('Ver caso')) + '</button>';
+    if (p.url) a += '<a class="lnk ext" href="' + p.url + '" target="_blank" rel="noopener">' + esc(T('Visitar la web')) + ' ↗</a>';
+    return a;
+  };
+  var idx = function (id) { for (var k = 0; k < P.length; k++) if (P[k].id === id) return k; return -1; };
+  var webs = $('#pjWebs'), figs = $('#pjFigma'), brands = $('#pjMarca');
+  P.forEach(function (p, i) {
+    if (p.sec === 'webs') {
+      var a = document.createElement('article'); a.className = 'pj'; a.id = 'p-' + p.id;
+      a.innerHTML = '<div class="pj-m"><h3>' + esc(T(p.name)) + '</h3><p class="pj-k">' + esc(T(p.kind)) + '</p>' + (p.year ? '<p class="pj-y">' + p.year + '</p>' : '') + '<p class="pj-a">' + link(p) + '</p></div>' +
+        '<div class="pj-v lay-' + p.lay + '" data-open="' + p.id + '" role="link" tabindex="-1" aria-label="' + esc(T('Ver caso') + ': ' + T(p.name)) + '">' + lay(p) + '</div>';
+      webs.appendChild(a);
+    } else {
+      var c = document.createElement('article'); c.className = 'card'; c.id = 'p-' + p.id;
+      var inner = p.cover ? box(T(p.name) + ' / Logo', '', '4/3', { h: '<img src="' + p.cover.logo + '" alt="" loading="lazy">', pb: p.cover.pb }, 'logo')
+        : box(T(p.name) + ' / ' + T('Lienzo de Figma'), '', '1/1', { h: vtag(p.canvas) }, 'canvas');
+      c.innerHTML = '<div data-open="' + p.id + '">' + inner + '</div><h3>' + esc(T(p.name)) + '</h3><p>' + esc(T(p.kind)) + (p.year ? ', ' + p.year : '') + '</p>' + '<button type="button" class="lnk" data-open="' + p.id + '">' + esc(T('Ver caso')) + '</button>';
+      (p.sec === 'figma' ? figs : brands).appendChild(c);
+    }
+  });
+  /* ---------- logos animados: cada marca entra a su manera ----------
+     Vora: el sol amanece desde la orilla y las letras suben como una ola.
+     Café del Sur: la hoja brota y las letras caen como cuando se sirve el café.
+     Nidoo: las dos piezas del símbolo llegan de lados opuestos y anidan; las letras entran detrás. */
+  var NS = 'http://www.w3.org/2000/svg', svgCache = {};
+  var wrap = function (el, role, d) { var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'u r-' + role); g.style.setProperty('--d', Math.round(d)); el.parentNode.insertBefore(g, el); g.appendChild(el); return g; };
+  var setup = {
+    vora: function (svg) {
+      var sol = $('#sol', svg), vb = svg.viewBox.baseVal;
+      if (sol) {
+        var b = sol.getBBox(), cx = b.x + b.width / 2, cy = b.y + b.height, R = Math.hypot(b.width / 2, b.height) * 1.05;
+        var cp = document.createElementNS(NS, 'clipPath'); cp.id = 'vsun' + Math.random().toString(36).slice(2, 7);
+        var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('class', 'sun-c'); c.style.setProperty('--R', R + 'px');
+        cp.appendChild(c); svg.insertBefore(cp, svg.firstChild); sol.setAttribute('clip-path', 'url(#' + cp.id + ')');
+        sol.classList.add('sun'); sol.style.setProperty('--oy', (cy - vb.y) + 'px'); sol.style.setProperty('--ox', (cx - vb.x) + 'px');
+      }
+      $$('#nombre > path', svg).forEach(function (p, i) { wrap(p, 'wave', 520 + i * 90); });
+      $$('#lema > path', svg).forEach(function (p, i) { wrap(p, 'fade', 1000 + i * 45); });
+    },
+    nidoo: function (svg) {
+      var e = $('#s-ese > path', svg), c = $('#s-color', svg);
+      if (c) wrap(c, 'inl', 0); if (e) wrap(e, 'inr', 90);
+      $$('#letras > path', svg).forEach(function (p, i) { wrap(p, 'slide', 420 + i * 70); });
+    },
+    cafe: function (svg) {
+      var els = $$('path, use', svg).filter(function (el) { return !el.closest('defs, clipPath'); });
+      var boxes = els.map(function (el) { var r = el.getBoundingClientRect(); return { el: el, x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height }; });
+      var top = Math.min.apply(null, boxes.map(function (b) { return b.y; })), bot = Math.max.apply(null, boxes.map(function (b) { return b.y; }));
+      var left = Math.min.apply(null, boxes.map(function (b) { return b.x; })), right = Math.max.apply(null, boxes.map(function (b) { return b.x; }));
+      boxes.forEach(function (b) {
+        var ny = (b.y - top) / Math.max(1, bot - top), nx = (b.x - left) / Math.max(1, right - left);
+        if (ny < .18) wrap(b.el, 'leaf', 0); else wrap(b.el, 'pour', 260 + ny * 520 + nx * 260);
+      });
+    }
+  };
+  var inlineLogo = function (img) {
+    var u = img.getAttribute('src'); if (!/\.svg$/.test(u)) return;
+    var brand = (u.match(/([\w-]+)\.svg$/) || [])[1];
+    (svgCache[u] = svgCache[u] || fetch(u).then(function (r) { return r.text(); })).then(function (t) {
+      var w = document.createElement('div'); w.innerHTML = t; var svg = w.querySelector('svg'); if (!svg) return;
+      svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('class', 'lg lg-' + brand);
+      img.parentNode.replaceChild(svg, img);
+      /* se colocan primero para poder medir las piezas */
+      try { if (setup[brand]) setup[brand](svg); } catch (e) {}
+    }).catch(function () {});
+  };
+  var logos = function (scope) { $$('.bx-v.logo > img, .case-hero.logo > img, .case-next-m.logo > img', scope).forEach(inlineLogo); };
+  logos(document);
+
+  /* los vídeos solo se cargan cuando se ven, y se paran al salir */
+  var play = function (v) { if (!v || reduce) return; if (!v.src) v.src = v.dataset.src; var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); };
+  var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) play(v); else if (!v.paused) v.pause(); }); }, { rootMargin: '120px 0px' });
+  var watch = function (scope) { $$('video[data-src]', scope).forEach(function (v) { vio.observe(v); if (reduce && !v.src) { v.preload = 'metadata'; } }); };
+  watch(document);
+  /* boceto → vídeo, una sola vez por bloque, de izquierda a derecha */
+  var bio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return; bio.unobserve(e.target);
+      var bs = $$('.bx', e.target); bs.forEach(function (b, k) { setTimeout(function () { b.classList.add('on'); }, reduce ? 0 : 140 + k * 160); });
+    });
+  }, { threshold: .28 });
+  $$('.pj-v, .card > div').forEach(function (g) { bio.observe(g); });
+
+  /* ---------- el caso ---------- */
+  var sheet = $('#sheet'), body = $('#shBody'), lastFocus = null, liveCleanup = null, curCase = -1;
+  var live = function (p) {
+    var bx = document.createElement('div'); bx.className = 'live';
+    bx.innerHTML = '<p class="live-h"><b>' + esc(T('Pruébala tú')) + '</b><span>' + esc(T(p.mobile ? 'Úsala como en el móvil' : 'Estírala desde el tirador para verla en móvil')) + '</span></p>' +
+      '<div class="live-st"><div class="live-fr"><div class="live-bar"><i></i><i></i><i></i><span>' + esc(T(p.host)) + '</span></div><div class="live-vp"><img src="' + p.shot + '" alt=""><iframe title="' + esc(T(p.name)) + '" loading="lazy"></iframe></div></div>' +
+      (p.mobile ? '' : '<button type="button" class="live-handle" aria-label="' + esc(T('Estirar la web')) + '"><span class="live-px"></span></button>') + '</div>';
+    var st = $('.live-st', bx), fr = $('.live-fr', bx), vp = $('.live-vp', bx), ifr = $('iframe', bx), h = $('.live-handle', bx), px = $('.live-px', bx);
+    var Vw = p.mobile ? 390 : 1280, W = 0, k = 1, w = 0, H = 0;
+    var paint = function (nw) { w = nw; var v = Math.round(w / k); fr.style.width = w + 'px'; vp.style.height = H + 'px'; ifr.style.width = v + 'px'; ifr.style.height = (H / k) + 'px'; ifr.style.transform = 'scale(' + k + ')'; if (h) { h.style.left = (fr.offsetLeft + w) + 'px'; px.textContent = v + ' px'; } };
+    var fit = function () { W = st.clientWidth; if (p.mobile) { H = Math.min(680, innerHeight * .75); k = H / 844; paint(Vw * k); } else { k = W / Vw; H = W * .62; paint(W); } };
+    ifr.addEventListener('load', function () { if (ifr.getAttribute('src')) vp.classList.add('ok'); });
+    setTimeout(function () { ifr.src = p.live; fit(); }, 450);
+    requestAnimationFrame(fit); addEventListener('resize', fit);
+    if (h) {
+      var x0 = 0, w0 = 0;
+      h.addEventListener('pointerdown', function (e) { e.preventDefault(); h.setPointerCapture(e.pointerId); x0 = e.clientX; w0 = w; bx.classList.add('drag'); });
+      h.addEventListener('pointermove', function (e) { if (!h.hasPointerCapture(e.pointerId)) return; paint(Math.max(360 * k, Math.min(W, w0 + (e.clientX - x0) * 2))); });
+      var up = function () { bx.classList.remove('drag'); }; h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+      h.addEventListener('keydown', function (e) { var d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0; if (!d) return; e.preventDefault(); paint(Math.max(360 * k, Math.min(W, w + d * 60 * k))); });
+    }
+    liveCleanup = function () { removeEventListener('resize', fit); ifr.removeAttribute('src'); };
+    return bx;
+  };
+  var heroOf = function (p, el) {
+    el.className = 'case-hero'; el.removeAttribute('style');
+    if (p.cover) { el.classList.add('logo'); el.style.setProperty('--pb', p.cover.pb); el.innerHTML = '<img src="' + p.cover.logo + '" alt="">'; return; }
+    if (p.canvas) { el.classList.add('canvas'); el.innerHTML = vtag(p.canvas); return; }
+    if (p.lay === 'amigos') { el.classList.add('logo'); el.style.setProperty('--pb', p.tint); el.innerHTML = '<div class="phones" style="--pb:transparent;margin:0;padding:0;height:100%">' + phone(p.media[0]) + phone(p.media[1]) + '</div>'; return; }
+    el.innerHTML = vtag(p.media[0]);
+  };
+  var thumb = function (p) {
+    if (p.cover) return '<span class="case-next-m logo" style="--pb:' + p.cover.pb + '"><img src="' + p.cover.logo + '" alt=""></span>';
+    var v = p.canvas || p.media[0]; return '<span class="case-next-m"><img src="' + (poster(v) || p.shot) + '" alt=""></span>';
+  };
+  var openSheet = function (i) {
+    var p = P[i], first = sheet.hidden; curCase = i;
+    if (first && !reduce && !openSheet._go) { var wp = $('#wipe'); $('#wipeT').textContent = T(p.name); wp.classList.remove('go'); void wp.offsetWidth; wp.classList.add('go'); openSheet._go = true; setTimeout(function () { openSheet(i); openSheet._go = false; }, 540); return; }
+    if (first) lastFocus = document.activeElement;
+    if (liveCleanup) { liveCleanup(); liveCleanup = null; }
+    $('#shN').textContent = ('0' + (i + 1)).slice(-2) + ' / ' + P.length;
+    $('#shK').textContent = T(p.kind);
+    $('#shT').innerHTML = '<span>' + esc(T(p.name)) + '</span>';
+    heroOf(p, $('#shHero'));
+    var meta = [];
+    if (p.client) meta.push([T(p.sec === 'webs' ? 'Cliente' : 'Para'), T(p.client)]);
+    meta.push([T('Qué hice'), T(p.role)]);
+    if (p.year) meta.push([T('Año'), p.year]);
+    if (p.tools) meta.push([T('Herramientas'), p.tools]);
+    $('#shMeta').innerHTML = meta.map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('');
+    $('#shAct').innerHTML = p.url ? '<a class="btnw" href="' + p.url + '" target="_blank" rel="noopener">' + esc(T('Visitar la web')) + ' ↗</a>' : p.figma ? '<a class="btnw" href="' + p.figma + '" target="_blank" rel="noopener">' + esc(T('Abrir en Figma')) + ' ↗</a>' : '';
+    $('#shD').textContent = T(p.desc);
+    /* el cuerpo: vídeos de lo importante, del diseño a la web, móviles, resultado, la web en vivo, imágenes */
+    var h = '';
+    (p.clips || []).forEach(function (c, k) { h += '<figure class="clip' + (k % 2 ? ' r' : '') + (k === 2 ? ' full' : '') + '"><div class="clip-f">' + vtag(c[0]) + '</div><figcaption>' + esc(T(c[1])) + '</figcaption></figure>'; });
+    if (p.steps) {
+      var d0 = p.steps, hxd = HXD[d0.hx];
+      h += '<section class="cs"><h3 class="case-h3">' + esc(T('Del diseño a la web')) + '</h3><div class="cs-g">' +
+        '<div class="cs-s"><p>1 ' + esc(T('Lo diseño')) + '</p><div class="cs-c cs-tile" style="--tb:' + d0.tb + ';--tc:' + d0.tc + ";--fd:'" + d0.fd + "',serif;--fs:'" + d0.fs + "',sans-serif;--bt:" + d0.pal[0] + ';--btc:' + d0.tb + '"><div class="cs-sw">' + d0.pal.map(function (c) { return '<i style="--c:' + c + '"></i>'; }).join('') + '</div><div class="cs-ty"><b>Aa</b><span>' + esc(T('Títulos')) + ': ' + d0.fn[0] + '<br>' + esc(T('Texto')) + ': ' + d0.fn[1] + '</span></div>' + (d0.btn ? '<span class="cs-btn">' + esc(T(d0.btn)) + '</span>' : '<span></span>') + '</div></div>' +
+        '<div class="cs-s"><p>2 ' + esc(T('Lo programo')) + '</p><pre class="cs-c cs-code">' + hxd.code.map(function (l) { return '<span class="hx-ln">' + (hl(l) || ' ') + '</span>'; }).join('') + '</pre></div>' +
+        '<div class="cs-s"><p>3 ' + esc(T('Funciona')) + '</p><div class="cs-c cs-web"><div class="cs-wb"></div><img src="' + p.shot + '" alt="" loading="lazy"></div></div></div></section>';
+    }
+    if (p.phones) h += '<div class="phones" style="--pb:' + p.pb + '">' + p.phones.map(phone).join('') + '</div>';
+    if (p.lh || p.quote) {
+      h += '<div class="res">' + (p.lh ? '<div class="res-n">' + [T('Accesibilidad'), T('Buenas prácticas'), 'SEO'].map(function (l, k) { return '<div><b>' + p.lh[k] + '</b><span>' + esc(l) + '</span></div>'; }).join('') + '</div><p class="res-x">' + esc(T('Notas de Lighthouse en móvil.')) + '</p>' : '') +
+        (p.quote ? '<blockquote class="res-q">«' + esc(T(p.quote[0])) + '»<cite>' + esc(T(p.quote[1])) + '</cite></blockquote>' : '') + '</div>';
+    }
+    if (p.tall) h += '<div class="tall" style="--n:' + (p.tall.length >= 8 ? 4 : Math.min(3, p.tall.length)) + '">' + p.tall.map(function (x) { return '<img src="img/figma/' + x + '.webp" alt="" loading="lazy">'; }).join('') + '</div>';
+    if (p.gal) { var cl = ['g-a', 'g-b', 'g-c', 'g-d', 'g-e']; h += '<div class="gal">' + p.gal.map(function (x, k) { var c = cl[k % 5]; if (k === p.gal.length - 1 && (c === 'g-b' || c === 'g-d')) c = 'g-a'; return '<figure class="' + c + '"><img src="' + x + '" alt="" loading="lazy"></figure>'; }).join('') + '</div>'; }
+    body.innerHTML = h;
+    if (p.live) body.appendChild(live(p));
+    var nx = P[(i + 1) % P.length]; $('#shNextT').textContent = T(nx.name); $('#shNextM').outerHTML = thumb(nx).replace('<span class="case-next-m', '<span id="shNextM" class="case-next-m');
+    watch(sheet); logos(sheet);
+    var pane = $('.case-p', sheet);
+    if (first) { sheet.hidden = false; if (lenis) lenis.stop(); root.style.overflow = 'hidden'; pane.scrollTop = 0; requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('in'); }); }); setTimeout(function () { $('.case-x', sheet).focus({ preventScroll: true }); }, 80); }
+    else { sheet.classList.remove('in'); pane.scrollTop = 0; void sheet.offsetWidth; requestAnimationFrame(function () { sheet.classList.add('in'); }); }
+    try { history.replaceState(null, '', '#' + p.id); } catch (e) {}
+  };
+  $('#shNext').addEventListener('click', function () { openSheet((curCase + 1) % P.length); });
+  var closeSheet = function () {
+    if (sheet.hidden) return; sheet.classList.remove('in');
+    $$('video', sheet).forEach(function (v) { v.pause(); vio.unobserve(v); });
+    setTimeout(function () { sheet.hidden = true; if (liveCleanup) { liveCleanup(); liveCleanup = null; } body.innerHTML = ''; $('#shHero').innerHTML = ''; }, reduce ? 0 : 800);
+    root.style.overflow = ''; if (lenis) lenis.start();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+  $$('[data-close]', sheet).forEach(function (b) { b.addEventListener('click', closeSheet); });
+  addEventListener('keydown', function (e) {
+    if (sheet.hidden) return;
+    if (e.key === 'Escape') closeSheet();
+    if (e.key === 'Tab') { var f = $$('button,a[href],iframe', $('.case-p', sheet)).filter(function (x) { return x.offsetParent; }); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('a.ext')) return;
+    var o = e.target.closest('[data-open]'); if (!o || o.closest('#sheet')) return;
+    var i = idx(o.dataset.open); if (i >= 0) openSheet(i);
+  });
+  var fromHash = idx(location.hash.slice(1));
+  if (fromHash >= 0) setTimeout(function () { root.classList.remove('ld-on'); openSheet(fromHash); }, 300);
+
+  /* ---------- sobre mí: la frase se enfoca palabra a palabra ---------- */
+  var say = $('#say');
+  if (say) {
+    var ws = say.textContent.split(/\s+/); say.setAttribute('aria-label', say.textContent); say.textContent = '';
+    var spans = ws.map(function (w, i) { var s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.textContent = w; say.appendChild(s); if (i < ws.length - 1) say.appendChild(document.createTextNode(' ')); return s; });
+    var sayRun = function () { var r = say.getBoundingClientRect(), p = (innerHeight * .85 - r.top) / (r.height + innerHeight * .35); var k = Math.round(Math.max(0, Math.min(1, p)) * spans.length); spans.forEach(function (s, i) { s.classList.toggle('on', i < k); }); };
+    if (reduce) spans.forEach(function (s) { s.classList.add('on'); }); else { addEventListener('scroll', sayRun, { passive: true }); sayRun(); }
+  }
+  $$('.odo').forEach(function (o) {
+    var n = o.dataset.n; o.setAttribute('aria-label', n); o.textContent = '';
+    var ds = n.split('').map(function (ch, i) { var d = document.createElement('span'); d.className = 'dg'; d.setAttribute('aria-hidden', 'true'); for (var k = 0; k < 10; k++) { var x = document.createElement('i'); x.textContent = k; d.appendChild(x); } d.style.transitionDelay = (i * 120) + 'ms'; o.appendChild(d); return [d, +ch]; });
+    new IntersectionObserver(function (es, ob) { if (!es[0].isIntersecting) return; ob.disconnect(); ds.forEach(function (x) { x[0].style.transform = 'translateY(-' + x[1] + 'em)'; }); }, { threshold: .4 }).observe(o);
+  });
+  var rvs = $$('.sec-h, .about-ph, .about-txt, .stats, .talk-q, .mail, .talk-links, .card h3, .card p, .card .lnk');
+  rvs.forEach(function (e) { e.classList.add('rv'); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+  rvs.forEach(function (e) { io.observe(e); });
+
+  /* ---------- hablemos: el correo se copia ---------- */
+  var toast = $('#toast'), tT = null;
+  var note = function (m) { toast.textContent = m; toast.classList.add('on'); clearTimeout(tT); tT = setTimeout(function () { toast.classList.remove('on'); }, 2200); };
+  $('#mail').addEventListener('click', function () {
+    var m = 'mariaurbanoeu@gmail.com', ok = function () { note(T('¡Copiado! Ya lo tienes en el portapapeles')); $('#mailH').textContent = T('¡Copiado!'); setTimeout(function () { $('#mailH').textContent = T('Pulsa para copiarlo'); }, 2200); };
+    if (navigator.clipboard) navigator.clipboard.writeText(m).then(ok, function () { location.href = 'mailto:' + m; }); else location.href = 'mailto:' + m;
+  });
+
+  /* ---------- idioma ---------- */
+  $('#lang').textContent = en ? 'ES' : 'EN';
+  $('#lang').addEventListener('click', function () { var q = new URLSearchParams(location.search); q.set('lang', en ? 'es' : 'en'); q.set('directo', ''); location.search = q.toString(); });
+})();
