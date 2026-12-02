@@ -39,7 +39,7 @@
       steps: { pal: ['#08080A', '#282828', '#9D9A94', '#F5F2EC'], tb: '#101011', tc: '#F5F2EC', fd: 'Kronox Display', fs: 'Archivo', fn: ['Cinzel', 'Archivo'], hx: 1 } },
     { id: 'nacar', sec: 'webs', name: 'Nácar Estilismo', kind: 'Tienda online en seis idiomas, con Shopify', year: '2025',
       client: 'Nácar Estilismo, Sevilla', role: 'UX/UI y tema de Shopify', tools: 'Shopify, Liquid',
-      url: 'https://zkzt1f-s1.myshopify.com/', host: 'Tienda de Nácar', live: 'demos/nacar.html', shot: 'img/nacar-d.webp',
+      url: 'https://zkzt1f-s1.myshopify.com/', host: 'Tienda de Nácar', liveVid: 'nacar-tienda-d', shot: 'img/nacar-d.webp',
       desc: 'Tienda de ropa en Sevilla, con Shopify y en seis idiomas. La cesta se abre a un lado para que nadie pierda la página en la que estaba.',
       lay: 'nacar', media: ['nacar-portada-d', 'nacar-portada-m'], tint: '#F2E8DF',
       clips: [['nacar-cesta-d', 'La cesta se abre a un lado: nadie pierde la página en la que estaba.'], ['nacar-idioma-d', 'Seis idiomas desde el mismo menú.']],
@@ -75,7 +75,7 @@
       quote: ['Siento que realmente me representa como persona.', 'Catalina Silva, 3D y animación'] },
     { id: 'justo', sec: 'figma', name: 'Justo', kind: 'App diseñada en Figma', role: 'UX/UI y prototipo en Figma', tools: 'Figma',
       figma: 'https://www.figma.com/design/9rGtyGbIO9ybLslENWOWLu/proyecto-1?node-id=75-1054', canvas: 'justo-figma',
-      desc: 'App para comer bien sin pasarte del presupuesto: te dice qué cocinar con lo que tienes en casa y te hace la lista por pasillos del súper.',
+      desc: 'App para no desperdiciar comida: te da ideas de recetas con lo que ya tienes en casa y te hace la lista por pasillos del súper.',
       tall: ['justo-bienvenida', 'justo-hoy', 'justo-plato', 'justo-cocinar', 'justo-lista', 'justo-logros'] },
     { id: 'chia', sec: 'figma', name: 'Chía', kind: 'App diseñada en Figma', role: 'UX/UI y prototipo en Figma', tools: 'Figma',
       figma: 'https://www.figma.com/design/C6iQ2MRf1XWpKnOwZ7gpjN/chia-app', canvas: 'chia-figma',
@@ -102,6 +102,7 @@
 
 
   /* ---------- cada caso como problema y solución, con 2 o 3 decisiones de una línea ---------- */
+  var WF = { nails: 1, kronox: 1, nacar: 1, cebritart: 1, amigos: 1, zk: 1, jairo: 1, cata: 1 };
   var CASE = {
     nails: { reto: 'Que las clientas vieran su trabajo, eligieran su manicura y reservaran sin tener que escribirle.', sol: 'Web propia con probador de manicura, reservas, gift cards que se pagan con Square y versión en inglés.',
       dec: ['Probador antes de reservar: la clienta llega sabiendo color, forma y acabado.', 'Fichas del look con trabajos reales: convencen más que cualquier texto.', 'Español e inglés, porque su estudio está en Texas.'] },
@@ -109,17 +110,17 @@
       dec: ['Pega el enlace de YouTube y el título se coge solo.', 'Estética oscura de cine, para que manden sus vídeos.', 'Panel con pestañas sencillas que también se usa desde el móvil.'] },
     nacar: { reto: 'Vender ropa en seis idiomas desde una tienda sencilla de usar.', sol: 'Tema de Shopify propio en seis idiomas, con cesta lateral y cambio de idioma en el menú.',
       dec: ['La cesta se abre a un lado: nadie pierde la página en la que estaba.', 'El idioma se cambia desde el mismo menú.', 'Tonos tierra y mucha foto: la ropa es la protagonista.'] },
-    cebritart: { reto: 'Que un ilustrador fallero tuviera una web tan artesanal como sus dibujos.', sol: 'Una web que es su taller: la pared de láminas, el corcho de lo viral, la capilla y una mesa para pintar.',
-      dec: ['Cada sección es un rincón de un taller real.', 'Al bajar se hace de noche en València y llegan los fuegos.', 'En valenciano y en castellano.'] },
-    amigos: { reto: 'Organizar la ayuda tras los terremotos en Venezuela, con conexiones muy malas.', sol: 'App web ligera para pedir y ofrecer ayuda, donar o apuntarse como voluntario.',
-      dec: ['Cuatro botones grandes al entrar: necesito ayuda, quiero ayudar, soy local e inspección.', 'Ligera para que cargue aunque la conexión sea mala.'] },
+    cebritart: { reto: 'Que un ilustrador fallero tuviera una web tan artesanal como sus dibujos.', sol: 'Una web que es su taller, donde se puede jugar: colorear sus ilustraciones y dejarle una vela a la Virgen.',
+      dec: ['En la mesa de dibujo puedes colorear sus ilustraciones.', 'En la capilla puedes dejarle una vela a la Virgen.', 'Al bajar se hace de noche en València y llegan los fuegos.'] },
+    amigos: { reto: 'Organizar la ayuda tras los terremotos en Venezuela, con conexiones muy malas.', sol: 'App web ligera para publicar necesidades y coordinar acopio, locales, donantes y voluntarios.',
+      dec: ['Una pestaña por tarea: necesidades, venta, acopio y locales y donantes.', 'Cada necesidad se marca como comprada y recibida, con mapa y WhatsApp.', 'Ligera para que cargue aunque la conexión sea mala.'] },
     zk: { reto: 'Un portfolio de videoclips con identidad propia.', sol: 'Su web con sus trabajos y quién es, sobre la misma base que Kronox.',
       dec: ['Reutilicé la base de Kronox y cambié toda la estética.', 'Blanco y negro con un único color de acento.'] },
     jairo: { reto: 'Ordenar el trabajo de un editor de vídeo que hace de todo.', sol: 'Un portfolio en su propio dominio, con el trabajo por tipo de pieza y sus herramientas.',
       dec: ['El trabajo ordenado por tipo: videoclips, motion, 3D e identidad.', 'Sus herramientas presentadas como su escritorio.'] },
     cata: { reto: 'Conseguir prácticas en estudios de 3D.', sol: 'Un portfolio que, como dice ella, la representa como persona.',
       dec: ['Secciones por disciplina: animación, 3D, identidad y vídeo.', 'Su personaje acompaña toda la web.'] },
-    justo: { reto: 'Comer bien sin pasarte del presupuesto.', sol: 'Una app que te dice qué cocinar con lo que tienes y te hace la lista por pasillos del súper.' },
+    justo: { reto: 'Se tira mucha comida porque no sabes qué cocinar con lo que tienes en la nevera.', sol: 'Una app que te da ideas de recetas con lo que ya tienes en casa, para aprovecharlo antes de que se estropee.' },
     chia: { reto: 'Cumplir tus propios hábitos cuesta.', sol: 'Una app en la que cada hábito cumplido cuida a tu perrita.' },
     dtr: { reto: 'Diseñar una tienda online completa para una marca de ropa.', sol: 'Home, colecciones, producto, cesta, favoritos, checkout y login, todo prototipado en Figma.' },
     vora: { reto: 'Un beach club en El Saler sin nombre ni imagen.', sol: 'Nombre, logo, carta, señalética y merch.',
@@ -486,6 +487,7 @@
       h += '<div class="res">' + (p.lh ? '<div class="res-n">' + [T('Accesibilidad'), T('Buenas prácticas'), 'SEO'].map(function (l, k) { return '<div><b>' + p.lh[k] + '</b><span>' + esc(l) + '</span></div>'; }).join('') + '</div><p class="res-x">' + esc(T('Notas de Lighthouse en móvil.')) + '</p>' : '') +
         (p.quote ? '<blockquote class="res-q">«' + esc(T(p.quote[0])) + '»<cite>' + esc(T(p.quote[1])) + '</cite></blockquote>' : '') + '</div>';
     }
+    if (WF[p.id]) more += '<section class="wf"><h3 class="case-h3">' + esc(T('Wireframes')) + '</h3><p class="wf-x">' + esc(T(p.id === 'amigos' ? 'La estructura en el móvil, con las decisiones numeradas.' : 'La estructura en escritorio y en móvil, con las decisiones numeradas.')) + '</p><a class="wf-f" href="img/wf/' + p.id + '.webp" target="_blank" rel="noopener" aria-label="' + esc(T('Abrir los wireframes a tamaño completo')) + '"><img src="img/wf/' + p.id + '.webp" alt="' + esc(T('Wireframes de') + ' ' + T(p.name)) + '" loading="lazy"></a></section>';
     if (p.steps) {
       var d0 = p.steps, hxd = HXD[d0.hx];
       more += '<section class="cs"><h3 class="case-h3">' + esc(T('Del diseño a la web')) + '</h3><div class="cs-g">' +
@@ -500,6 +502,7 @@
     if (p.sec === 'webs') more += tall + gal; else h += tall + gal;
     body.innerHTML = h;
     if (p.live) body.appendChild(live(p));
+    else if (p.liveVid) { var lv = document.createElement('div'); lv.className = 'live'; lv.innerHTML = '<p class="live-h"><b>' + esc(T('La tienda en línea')) + '</b><span>' + esc(T('Shopify no deja verla dentro de otra web: aquí la recorro y puedes abrirla tú.')) + '</span></p><div class="live-st"><a class="live-fr" href="' + p.url + '" target="_blank" rel="noopener"><div class="live-bar"><i></i><i></i><i></i><span>zkzt1f-s1.myshopify.com ↗</span></div><div class="live-vp lv-v">' + vtag(p.liveVid, true) + '</div></a></div>'; body.appendChild(lv); }
     if (more) { var dt = document.createElement('details'); dt.className = 'proc'; dt.innerHTML = '<summary><span>' + esc(T('Ver proceso completo')) + '</span><i aria-hidden="true">+</i></summary><div class="proc-in">' + more + '</div>'; body.appendChild(dt); }
     var nx = P[(i + 1) % P.length]; $('#shNextT').textContent = T(nx.name); $('#shNextM').outerHTML = thumb(nx).replace('<span class="case-next-m', '<span id="shNextM" class="case-next-m');
     watch(sheet); logos(sheet);

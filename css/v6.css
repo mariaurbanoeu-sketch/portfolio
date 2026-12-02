@@ -608,3 +608,10 @@ html.ld-on .hero-h .ln>span,html.ld-on .hero-side{animation-play-state:paused}
   .proc summary{font-size:1.25rem}
 }
 @media(prefers-reduced-motion:reduce){.marca .bx-v{opacity:1;transform:none}.lg .r-wipe{clip-path:none}.case-in>*,.case-in>#shBody>*{opacity:1;transform:none}}
+.lv-v video{display:block;width:100%;height:auto}
+.live-fr[href]{display:block;flex:1 1 auto;width:100%;min-width:0;color:inherit;text-decoration:none}
+
+.wf .wf-x{margin:.25rem 0 1rem;opacity:.75}
+.wf-f{display:block;max-height:80vh;overflow:auto;border-radius:12px;background:#F8F6F5;outline-offset:3px;cursor:zoom-in}
+.wf-f img{display:block;width:100%;height:auto}
+.wf{margin-bottom:clamp(2.5rem,6vw,4.5rem)}
