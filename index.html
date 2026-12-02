@@ -22,10 +22,10 @@
 <meta property="og:url" content="https://paulaurbanog.com/">
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/v6.css?v=9">
-<script>(function(d){d.classList.add('js');try{var q=location.search.match(/[?&]lang=(en|es)/);if(q)localStorage.setItem('lang',q[1]);var L=localStorage.getItem('lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'es';if(!/^(es|ca|gl|eu)/i.test(L)){d.lang='en';d.classList.add('en','en-wait');setTimeout(function(){d.classList.remove('en-wait')},3000);document.write('<script src="js/en.js?v=31"><\/script>')}}catch(e){}try{var skip=/[?&]directo/.test(location.search)||sessionStorage.getItem('ld')||localStorage.getItem('pref')==='portfolio';if(!skip)d.classList.add('ld-on')}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="css/v6.css?v=11">
+<script>(function(d){d.classList.add('js');try{var q=location.search.match(/[?&]lang=(en|es)/);if(q)localStorage.setItem('lang',q[1]);var L=localStorage.getItem('lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'es';if(!/^(es|ca|gl|eu)/i.test(L)){d.lang='en';d.classList.add('en','en-wait');setTimeout(function(){d.classList.remove('en-wait')},3000);document.write('<script src="js/en.js?v=32"><\/script>')}}catch(e){}try{var skip=/[?&]directo/.test(location.search)||sessionStorage.getItem('ld')||localStorage.getItem('pref')==='portfolio';if(!skip)d.classList.add('ld-on')}catch(e){}})(document.documentElement)</script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/v6.js?v=10" defer></script>
+<script src="js/v6.js?v=11" defer></script>
 </head>
 <body>
 <a class="skip" href="#webs">Saltar al contenido</a>
@@ -145,15 +145,15 @@
     </header>
     <div class="case-hero" id="shHero"></div>
     <div class="case-in">
+      <div class="sum" id="shSum"></div>
       <div class="case-info"><dl class="case-meta" id="shMeta"></dl><p class="case-act" id="shAct"></p></div>
-      <p class="case-d" id="shD"></p>
       <div id="shBody"></div>
     </div>
     <button type="button" class="case-next" id="shNext"><span class="case-next-l">Siguiente proyecto</span><b id="shNextT"></b><span class="case-next-m" id="shNextM"></span></button>
   </article>
 </div>
 
-<div class="wipe" id="wipe" aria-hidden="true"><b id="wipeT"></b></div>
+<div class="bld" id="bld" aria-hidden="true"><div class="bld-tab"><i></i><i></i><i></i><span id="bldTab"></span></div><pre class="bld-code"><code id="bldCode"></code></pre></div>
 <p class="pjc" id="pjc" aria-hidden="true"><span id="pjcN">01</span> / <span id="pjcA">08</span><b id="pjcT"></b></p>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 </body>
