@@ -22,19 +22,18 @@
 <meta property="og:url" content="https://paulaurbanog.com/">
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/v6.css?v=6">
-<script>(function(d){d.classList.add('js');try{var q=location.search.match(/[?&]lang=(en|es)/);if(q)localStorage.setItem('lang',q[1]);var L=localStorage.getItem('lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'es';if(!/^(es|ca|gl|eu)/i.test(L)){d.lang='en';d.classList.add('en','en-wait');setTimeout(function(){d.classList.remove('en-wait')},3000);document.write('<script src="js/en.js?v=30"><\/script>')}}catch(e){}try{var skip=/[?&]directo/.test(location.search)||sessionStorage.getItem('ld')||localStorage.getItem('pref')==='portfolio';if(!skip)d.classList.add('ld-on')}catch(e){}})(document.documentElement)</script>
+<link rel="stylesheet" href="css/v6.css?v=9">
+<script>(function(d){d.classList.add('js');try{var q=location.search.match(/[?&]lang=(en|es)/);if(q)localStorage.setItem('lang',q[1]);var L=localStorage.getItem('lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'es';if(!/^(es|ca|gl|eu)/i.test(L)){d.lang='en';d.classList.add('en','en-wait');setTimeout(function(){d.classList.remove('en-wait')},3000);document.write('<script src="js/en.js?v=31"><\/script>')}}catch(e){}try{var skip=/[?&]directo/.test(location.search)||sessionStorage.getItem('ld')||localStorage.getItem('pref')==='portfolio';if(!skip)d.classList.add('ld-on')}catch(e){}})(document.documentElement)</script>
 <script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/v6.js?v=8" defer></script>
+<script src="js/v6.js?v=10" defer></script>
 </head>
 <body>
 <a class="skip" href="#webs">Saltar al contenido</a>
 
-<!-- carga: <h1>Hola</h1>, contador y elección -->
-<div class="ld" id="ld" aria-live="polite">
-  <div class="ld-hi" aria-hidden="true"><span class="ld-tag">&lt;h1&gt;</span><span class="ld-word"><b>Hola</b><b>Hello</b><b>Olá</b></span><span class="ld-tag">&lt;/h1&gt;</span></div>
-  <div class="ld-foot" aria-hidden="true"><span>Cargando</span><span class="ld-num" id="ldNum"></span></div>
-  <div class="ld-line"><i id="ldLine"></i></div>
+<!-- carga: el código que se convierte en la web -->
+<div class="ld" id="ld">
+  <pre class="ld-code" aria-hidden="true"><code id="ldCode"></code></pre>
+  <button type="button" class="ld-skip" id="ldSkip">Saltar</button>
 </div>
 
 <header class="hd" id="hd">
@@ -71,7 +70,7 @@
         <div class="hx-w hx-web">
           <p class="hx-step">Y funciona: el cliente la gestiona solo</p>
           <div class="hx-bar hx-bbar"><span class="hx-dots"><i></i><i></i><i></i></span><span class="hx-url" id="hxUrl">nailsbymelyg.com</span></div>
-          <div class="hx-site"><img id="hxWebI" src="img/nails-d.webp" alt="" width="1200" height="750" decoding="async"><img id="hxWebI2" src="img/nails-d.webp" alt="" width="1200" height="750" decoding="async"></div>
+          <div class="hx-site"><img id="hxWebI" src="img/nails-d.webp" alt="" width="1200" height="750" decoding="async"><img id="hxWebI2" src="img/nails-d.webp" alt="" width="1200" height="750" decoding="async"><i class="hx-prog" id="hxProg"><b></b></i></div>
         </div>
       </div>
       <div class="hx-pick" role="group" aria-label="Elige una web">
@@ -133,6 +132,7 @@
     <a href="https://www.instagram.com/pauhtml._/" target="_blank" rel="noopener" data-roll>Instagram @pauhtml._</a>
     <span class="talk-clock"><span>Valencia</span> <time data-nt class="clock2">--:--</time></span>
   </div>
+  <p class="talk-meta">Esta web en Lighthouse (escritorio): 100 en rendimiento, buenas prácticas y SEO. Carga en 0,2 s.</p>
 </footer>
 
 <!-- el caso, a pantalla completa -->
@@ -154,6 +154,7 @@
 </div>
 
 <div class="wipe" id="wipe" aria-hidden="true"><b id="wipeT"></b></div>
+<p class="pjc" id="pjc" aria-hidden="true"><span id="pjcN">01</span> / <span id="pjcA">08</span><b id="pjcT"></b></p>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 </body>
 </html>

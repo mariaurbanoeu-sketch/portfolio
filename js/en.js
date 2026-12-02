@@ -187,6 +187,7 @@
     'Plataformas': 'Platforms',
     'Descargar CV ↓': 'Download CV ↓',
     'IA': 'AI',
+    'Esta web en Lighthouse (escritorio): 100 en rendimiento, buenas prácticas y SEO. Carga en 0,2 s.': 'This website on Lighthouse (desktop): 100 for performance, best practices and SEO. Loads in 0.2 s.',
     'Trabajo reciente': 'Recent work',
     'Todo mi trabajo': 'All my work',
     'Paula Urbano, diseñadora y desarrolladora web': 'Paula Urbano, web designer and developer',
