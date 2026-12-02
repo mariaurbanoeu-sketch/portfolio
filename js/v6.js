@@ -140,7 +140,7 @@
     if (!el.getAttribute('aria-label') && /^(A|BUTTON)$/.test(el.tagName)) el.setAttribute('aria-label', t.trim());
     el.textContent = ''; el.appendChild(w);
   };
-  if (!reduce) { $$('[data-roll]').forEach(roll); $$('.mail > span').forEach(roll); }
+  if (!reduce) { $$('[data-roll]').forEach(roll);  }
 
   /* ---------- hora de Valencia ---------- */
   var clocks = $$('#clock, .clock2');
@@ -336,7 +336,10 @@
      Nidoo: las dos piezas del símbolo llegan de lados opuestos y anidan; las letras entran detrás. */
   var NS = 'http://www.w3.org/2000/svg', svgCache = {};
   var wrap = function (el, role, d) { var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'u r-' + role); g.style.setProperty('--d', Math.round(d)); el.parentNode.insertBefore(g, el); g.appendChild(el); return g; };
+  var bx = function (el) { try { return el.getBBox(); } catch (e) { return { x: 0, y: 0, width: 0, height: 0 }; } };
+  var group = function (parent, role, d) { var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'u r-' + role); g.style.setProperty('--d', d); while (parent.firstChild) g.appendChild(parent.firstChild); parent.appendChild(g); return g; };
   var setup = {
+    /* Vora: el sol sale de la orilla, las letras suben de izquierda a derecha y después aparece «Beach club» */
     vora: function (svg) {
       var sol = $('#sol', svg), vb = svg.viewBox.baseVal;
       if (sol) {
@@ -346,23 +349,22 @@
         cp.appendChild(c); svg.insertBefore(cp, svg.firstChild); sol.setAttribute('clip-path', 'url(#' + cp.id + ')');
         sol.classList.add('sun'); sol.style.setProperty('--oy', (cy - vb.y) + 'px'); sol.style.setProperty('--ox', (cx - vb.x) + 'px');
       }
-      $$('#nombre > path', svg).forEach(function (p, i) { wrap(p, 'wave', 520 + i * 90); });
-      var lm = $('#lema', svg); if (lm) { var gw = document.createElementNS(NS, 'g'); gw.setAttribute('class', 'u r-wipe'); gw.style.setProperty('--d', 1150); while (lm.firstChild) gw.appendChild(lm.firstChild); lm.appendChild(gw); }
+      $$('#nombre > path', svg).map(function (p) { return { p: p, x: bx(p).x }; }).sort(function (a, b) { return a.x - b.x; })
+        .forEach(function (o, i) { wrap(o.p, 'rise', 420 + i * 70); });
+      var lm = $('#lema', svg); if (lm) group(lm, 'rise', 900);
     },
+    /* Nidoo: las dos piezas del símbolo aparecen y encajan; después entra la palabra */
     nidoo: function (svg) {
       var e = $('#s-ese > path', svg), c = $('#s-color', svg);
-      if (c) wrap(c, 'inl', 0); if (e) wrap(e, 'inr', 90);
-      var lt = $('#letras', svg); if (lt) { var gl = document.createElementNS(NS, 'g'); gl.setAttribute('class', 'u r-wipe'); gl.style.setProperty('--d', 520); while (lt.firstChild) gl.appendChild(lt.firstChild); lt.appendChild(gl); }
+      if (c) wrap(c, 'pop', 0); if (e) wrap(e, 'pop', 140);
+      var lt = $('#letras', svg); if (lt) group(lt, 'rise', 420);
     },
+    /* Café del Sur: brota la hoja y después sube el nombre entero */
     cafe: function (svg) {
       var els = $$('path, use', svg).filter(function (el) { return !el.closest('defs, clipPath'); });
-      var boxes = els.map(function (el) { var r = el.getBoundingClientRect(); return { el: el, x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height }; });
+      var boxes = els.map(function (el) { var r = bx(el), m = el.getCTM && el.getCTM(); var cy = r.y + r.height / 2, y = m ? m.f + cy * m.d + (r.x + r.width / 2) * m.b : cy; return { el: el, y: y }; });
       var top = Math.min.apply(null, boxes.map(function (b) { return b.y; })), bot = Math.max.apply(null, boxes.map(function (b) { return b.y; }));
-      var left = Math.min.apply(null, boxes.map(function (b) { return b.x; })), right = Math.max.apply(null, boxes.map(function (b) { return b.x; }));
-      var leaf = boxes.filter(function (b) { return (b.y - top) / Math.max(1, bot - top) < .18; });
-      var txt = boxes.filter(function (b) { return leaf.indexOf(b) < 0; }).sort(function (a, b) { return Math.abs(a.y - b.y) > b.h * .5 ? a.y - b.y : a.x - b.x; });
-      leaf.forEach(function (b) { wrap(b.el, 'leaf', 0); });
-      txt.forEach(function (b, k) { wrap(b.el, 'pour', 320 + k * 42); });
+      boxes.forEach(function (b) { var leaf = (b.y - top) / Math.max(1, bot - top) < .18; wrap(b.el, leaf ? 'leaf' : 'rise', leaf ? 0 : 320); });
     }
   };
   var inlineLogo = function (img) {
@@ -382,6 +384,21 @@
 
   /* los vídeos solo se cargan cuando se ven, y se paran al salir */
   var play = function (v) { if (!v || reduce) return; if (!v.src) v.src = v.dataset.src; var pp = v.play(); if (pp && pp.catch) pp.catch(function () {}); };
+  /* escribe el código línea a línea, con cursor, y lo colorea al acabar cada línea */
+  var typeIn = function (pre) {
+    var LN = HXD[+pre.dataset.hx].code, rows = $$('.hx-ln', pre), li = 0, ci = 0;
+    (function step() {
+      if (!pre.isConnected) return;
+      if (li >= LN.length) { var cur = document.createElement('span'); cur.className = 'hx-ln typing'; pre.appendChild(cur); return; }
+      var L = LN[li], r = rows[li]; r.classList.add('typing');
+      if (ci === 0 && r.offsetTop + r.offsetHeight * 2 > pre.scrollTop + pre.clientHeight) pre.scrollTo({ top: r.offsetTop + r.offsetHeight * 2 - pre.clientHeight, behavior: 'smooth' });
+      ci += 1 + (Math.random() * 2 | 0);
+      if (ci >= L.length) { r.innerHTML = hl(L) || ' '; r.classList.toggle('typing', false); li++; ci = 0; setTimeout(step, li < LN.length && !LN[li].trim() ? 60 : 160); }
+      else { r.textContent = L.slice(0, ci); setTimeout(step, 24 + (Math.random() * 30 | 0)); }
+    })();
+  };
+  /* empieza solo si sigue a la vista un momento después (las imágenes de encima cargan tarde y lo empujan) */
+  var cio = new IntersectionObserver(function (es) { es.forEach(function (e) { var pre = e.target; if (!e.isIntersecting) return; setTimeout(function () { var r = pre.getBoundingClientRect(); if (pre.dataset.on || r.top > innerHeight * .75 || r.bottom < innerHeight * .2) return; pre.dataset.on = 1; cio.unobserve(pre); typeIn(pre); }, 450); }); }, { threshold: [.45, .8, 1] });
   var vio = new IntersectionObserver(function (es) { es.forEach(function (e) { var v = e.target; if (e.isIntersecting) play(v); else if (!v.paused) v.pause(); }); }, { rootMargin: '120px 0px' });
   var watch = function (scope) { $$('video[data-src]', scope).forEach(function (v) { vio.observe(v); if (reduce && !v.src) { v.preload = 'metadata'; } }); };
   watch(document);
@@ -493,7 +510,7 @@
       var d0 = p.steps, hxd = HXD[d0.hx];
       more += '<section class="cs"><h3 class="case-h3">' + esc(T('Del diseño a la web')) + '</h3><div class="cs-g">' +
         '<div class="cs-s"><p>1 ' + esc(T('Lo diseño')) + '</p><div class="cs-c cs-tile" style="--tb:' + d0.tb + ';--tc:' + d0.tc + ";--fd:'" + d0.fd + "',serif;--fs:'" + d0.fs + "',sans-serif;--bt:" + d0.pal[0] + ';--btc:' + d0.tb + '"><div class="cs-sw">' + d0.pal.map(function (c) { return '<i style="--c:' + c + '"></i>'; }).join('') + '</div><div class="cs-ty"><b>Aa</b><span>' + esc(T('Títulos')) + ': ' + d0.fn[0] + '<br>' + esc(T('Texto')) + ': ' + d0.fn[1] + '</span></div>' + (d0.btn ? '<span class="cs-btn">' + esc(T(d0.btn)) + '</span>' : '<span></span>') + '</div></div>' +
-        '<div class="cs-s"><p>2 ' + esc(T('Lo programo')) + '</p><pre class="cs-c cs-code">' + hxd.code.map(function (l) { return '<span class="hx-ln">' + (hl(l) || ' ') + '</span>'; }).join('') + '</pre></div>' +
+        '<div class="cs-s"><p>2 ' + esc(T('Lo programo')) + '</p><pre class="cs-c cs-code" data-hx="' + d0.hx + '">' + hxd.code.map(function (l) { return '<span class="hx-ln">' + (hl(l) || ' ') + '</span>'; }).join('') + '</pre></div>' +
         '<div class="cs-s"><p>3 ' + esc(T('Funciona')) + '</p><div class="cs-c cs-web"><div class="cs-wb"></div><img src="' + p.shot + '" alt="" loading="lazy"></div></div></div></section>';
     }
     if (p.phones) more += '<div class="phones" style="--pb:' + p.pb + '">' + p.phones.map(phone).join('') + '</div>';
@@ -505,6 +522,8 @@
     if (p.live) body.appendChild(live(p));
     else if (p.liveVid) { var lv = document.createElement('div'); lv.className = 'live'; lv.innerHTML = '<p class="live-h"><b>' + esc(T('La tienda en línea')) + '</b><span>' + esc(T('Shopify no deja verla dentro de otra web: aquí la recorro y puedes abrirla tú.')) + '</span></p><div class="live-st"><a class="live-fr" href="' + p.url + '" target="_blank" rel="noopener"><div class="live-bar"><i></i><i></i><i></i><span>zkzt1f-s1.myshopify.com ↗</span></div><div class="live-vp lv-v">' + vtag(p.liveVid, true) + '</div></a></div>'; body.appendChild(lv); }
     if (more) { var dt = document.createElement('details'); dt.className = 'proc'; dt.innerHTML = '<summary><span>' + esc(T('Ver proceso completo')) + '</span><i aria-hidden="true">+</i></summary><div class="proc-in">' + more + '</div>'; body.appendChild(dt); }
+    /* el código de «Lo programo» se escribe solo cuando llega a la vista */
+    if (!reduce) $$('.cs-code[data-hx]', body).forEach(function (pre) { $$('.hx-ln', pre).forEach(function (r) { r.innerHTML = ''; }); cio.observe(pre); });
     var nx = P[(i + 1) % P.length]; $('#shNextT').textContent = T(nx.name); $('#shNextM').outerHTML = thumb(nx).replace('<span class="case-next-m', '<span id="shNextM" class="case-next-m');
     watch(sheet); logos(sheet);
     var pane = $('.case-p', sheet);
