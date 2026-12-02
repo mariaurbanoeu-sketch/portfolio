@@ -615,3 +615,13 @@ html.ld-on .hero-h .ln>span,html.ld-on .hero-side{animation-play-state:paused}
 .wf-f{display:block;max-height:80vh;overflow:auto;border-radius:12px;background:#F8F6F5;outline-offset:3px;cursor:zoom-in}
 .wf-f img{display:block;width:100%;height:auto}
 .wf{margin-bottom:clamp(2.5rem,6vw,4.5rem)}
+
+.wf-nh,.wf-n{display:none}
+@media (max-width:700px){
+.wf-f{max-height:none;overflow:visible;cursor:default}
+.wf-f img{width:100%}
+.wf-nh{display:block;margin:.4rem 0 .6rem;font:600 1.15rem/1.2 var(--sans)}
+.wf-n{display:block;margin:0 0 1.6rem;padding:0;list-style:none;counter-reset:wn}
+.wf-n li{counter-increment:wn;position:relative;padding:.7rem 0 .7rem 2.4rem;border-top:1px solid var(--line);line-height:1.45}
+.wf-n li::before{content:counter(wn);position:absolute;left:0;top:.7rem;width:1.6rem;height:1.6rem;border-radius:50%;background:#5A2731;color:#fff;font:600 .8rem/1.6rem var(--sans);text-align:center}
+}
