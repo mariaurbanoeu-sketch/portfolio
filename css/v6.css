@@ -641,3 +641,15 @@ html.ld-on .hero-h .ln>span,html.ld-on .hero-side{animation-play-state:paused}
 
 .lg .r-rise{opacity:0;transform:translateY(24%);transform-box:fill-box}
 .lg .r-pop{opacity:0;transform:scale(.82);transform-box:fill-box;transform-origin:50% 50%;transition-duration:.8s,1.1s}
+
+/* web en vivo: quieta hasta que se pulsa */
+.live-vp iframe{pointer-events:none}
+.live.on .live-vp iframe{pointer-events:auto}
+.live-go{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:0 0 1.4rem;border:0;background:transparent;cursor:pointer}
+.live-go span{padding:.7rem 1.3rem;border-radius:2rem;background:var(--ink);color:#fff;font:600 .95rem/1 var(--sans);box-shadow:0 10px 30px -10px rgba(26,10,14,.5);transition:transform .3s var(--ease)}
+.live-go:hover span,.live-go:focus-visible span{transform:translateY(-3px)}
+.live.on .live-go{display:none}
+.live-x{position:absolute;top:.3rem;right:.5rem;z-index:3;display:none;padding:.4rem .9rem;border:0;border-radius:2rem;background:var(--ink);color:#fff;font:600 .75rem/1 var(--sans);cursor:pointer}
+.live.on .live-x{display:block}
+.live-bar span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.live.on .live-bar .live-x{position:static;flex:none;margin-left:.2rem}

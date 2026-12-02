@@ -289,6 +289,7 @@
     'Cada modelo 3D se puede ver en sólido o en wireframe.': 'Each 3D model can be viewed as solid or wireframe.',
     'Sus programas como su estuche: Blender, Cinema 4D, Animate, Procreate e Illustrator.': 'Her software as her pencil case: Blender, Cinema 4D, Animate, Procreate and Illustrator.',
     'Las decisiones': 'The decisions',
+    'Pulsa para usarla': 'Click to try it',
     'Trabajo reciente': 'Recent work',
     'Todo mi trabajo': 'All my work',
     'Paula Urbano, diseñadora y desarrolladora web': 'Paula Urbano, web designer and developer',

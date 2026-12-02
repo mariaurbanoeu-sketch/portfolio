@@ -417,7 +417,7 @@
     var bx = document.createElement('div'); bx.className = 'live';
     if (!p.mobile && matchMedia('(max-width:760px)').matches) p = Object.assign({}, p, { mobile: true });
     bx.innerHTML = '<p class="live-h"><b>' + esc(T('Pruébala tú')) + '</b><span>' + esc(T(p.mobile ? 'Úsala como en el móvil' : 'Estírala desde el tirador para verla en móvil')) + '</span></p>' +
-      '<div class="live-st"><div class="live-fr"><div class="live-bar"><i></i><i></i><i></i><span>' + esc(T(p.host)) + '</span></div><div class="live-vp"><img src="' + p.shot + '" alt=""><iframe title="' + esc(T(p.name)) + '" loading="lazy"></iframe></div></div>' +
+      '<div class="live-st"><div class="live-fr"><div class="live-bar"><i></i><i></i><i></i><span>' + esc(T(p.host)) + '</span></div><div class="live-vp"><img src="' + p.shot + '" alt=""><iframe title="' + esc(T(p.name)) + '" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe><button type="button" class="live-go"><span>' + esc(T('Pulsa para usarla')) + '</span></button><button type="button" class="live-x">' + esc(T('Salir')) + ' ✕</button></div></div>' +
       (p.mobile ? '' : '<button type="button" class="live-handle" aria-label="' + esc(T('Estirar la web')) + '"><span class="live-px"></span></button>') + '</div>';
     var st = $('.live-st', bx), fr = $('.live-fr', bx), vp = $('.live-vp', bx), ifr = $('iframe', bx), h = $('.live-handle', bx), px = $('.live-px', bx);
     var Vw = p.mobile ? 390 : 1280, W = 0, k = 1, w = 0, H = 0;
@@ -433,7 +433,15 @@
       var up = function () { bx.classList.remove('drag'); }; h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
       h.addEventListener('keydown', function (e) { var d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0; if (!d) return; e.preventDefault(); paint(Math.max(360 * k, Math.min(W, w + d * 60 * k))); });
     }
-    liveCleanup = function () { removeEventListener('resize', fit); ifr.removeAttribute('src'); };
+    /* la web incrustada no atrapa el scroll: se usa solo después de pulsar, y siempre hay una salida */
+    var go = $('.live-go', bx), xb = $('.live-x', bx); $('.live-bar', bx).appendChild(xb);
+    var off = function () { if (!bx.classList.contains('on')) return; bx.classList.remove('on'); document.removeEventListener('pointerdown', outside, true); document.removeEventListener('keydown', esc_); };
+    var outside = function (e) { if (!fr.contains(e.target)) off(); };
+    var esc_ = function (e) { if (e.key === 'Escape') { off(); go.focus(); } };
+    go.addEventListener('click', function () { bx.classList.add('on'); document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', esc_); });
+    xb.addEventListener('click', function () { off(); go.focus(); });
+    var lio = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) off(); }, { threshold: .25 }); lio.observe(fr);
+    liveCleanup = function () { off(); lio.disconnect(); removeEventListener('resize', fit); ifr.removeAttribute('src'); };
     return bx;
   };
   var heroOf = function (p, el) {
