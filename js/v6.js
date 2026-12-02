@@ -417,7 +417,7 @@
     var bx = document.createElement('div'); bx.className = 'live';
     if (!p.mobile && matchMedia('(max-width:760px)').matches) p = Object.assign({}, p, { mobile: true });
     bx.innerHTML = '<p class="live-h"><b>' + esc(T('Pruébala tú')) + '</b><span>' + esc(T(p.mobile ? 'Úsala como en el móvil' : 'Estírala desde el tirador para verla en móvil')) + '</span></p>' +
-      '<div class="live-st"><div class="live-fr"><div class="live-bar"><i></i><i></i><i></i><span>' + esc(T(p.host)) + '</span></div><div class="live-vp"><img src="' + p.shot + '" alt=""><iframe title="' + esc(T(p.name)) + '" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe><button type="button" class="live-go"><span>' + esc(T('Pulsa para usarla')) + '</span></button><button type="button" class="live-x">' + esc(T('Salir')) + ' ✕</button></div></div>' +
+      '<div class="live-st"><div class="live-fr"><div class="live-bar"><i></i><i></i><i></i><span>' + esc(T(p.host)) + '</span></div><div class="live-vp"><img src="' + p.shot + '" alt=""><iframe title="' + esc(T(p.name)) + '" loading="lazy" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe><button type="button" class="live-go"><span class="lg-c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.9-2.5L3.6 15a1.5 1.5 0 0 1 2.3-1.9L9 15.5"/></svg><b>' + esc(T('Entra y pruébala')) + '</b><small>' + esc(T(p.mobile ? 'Toca para navegar por la web real' : 'Haz clic para navegar por la web real')) + '</small></span></button><button type="button" class="live-x">' + esc(T('Salir')) + ' ✕</button></div></div>' +
       (p.mobile ? '' : '<button type="button" class="live-handle" aria-label="' + esc(T('Estirar la web')) + '"><span class="live-px"></span></button>') + '</div>';
     var st = $('.live-st', bx), fr = $('.live-fr', bx), vp = $('.live-vp', bx), ifr = $('iframe', bx), h = $('.live-handle', bx), px = $('.live-px', bx);
     var Vw = p.mobile ? 390 : 1280, W = 0, k = 1, w = 0, H = 0;
@@ -440,6 +440,8 @@
     var esc_ = function (e) { if (e.key === 'Escape') { off(); go.focus(); } };
     go.addEventListener('click', function () { bx.classList.add('on'); document.addEventListener('pointerdown', outside, true); document.addEventListener('keydown', esc_); });
     xb.addEventListener('click', function () { off(); go.focus(); });
+    /* si alguien intenta hacer scroll encima sin entrar, la invitación da un toque */
+    var nt; go.addEventListener('wheel', function () { go.classList.remove('nudge'); void go.offsetWidth; go.classList.add('nudge'); clearTimeout(nt); nt = setTimeout(function () { go.classList.remove('nudge'); }, 700); }, { passive: true });
     var lio = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) off(); }, { threshold: .25 }); lio.observe(fr);
     liveCleanup = function () { off(); lio.disconnect(); removeEventListener('resize', fit); ifr.removeAttribute('src'); };
     return bx;
