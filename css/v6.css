@@ -264,7 +264,9 @@ html.ld-on .hero-h .ln>span,html.ld-on .hero-side{animation-play-state:paused}
 .card p{margin:.35rem 0 0;color:var(--soft);font-size:.96rem}
 .card .lnk{margin-top:.9rem;display:inline-block}
 .figma,.marca{border-top:1px solid var(--line);margin:0 var(--gut);padding-left:0;padding-right:0}
-@media(max-width:900px){.row3{grid-template-columns:1fr}}
+#pjFigma{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1200px){#pjFigma{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.row3,#pjFigma{grid-template-columns:1fr}}
 
 /* ---------- sobre mí ---------- */
 .about{border-top:1px solid var(--line);margin:clamp(4rem,8vw,7rem) var(--gut) 0;padding:clamp(5rem,9vw,8rem) 0 clamp(5rem,9vw,8rem)}

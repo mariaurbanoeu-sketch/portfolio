@@ -73,6 +73,13 @@
       desc: 'La hicimos para que pudiera pedir prácticas en estudios de 3D.',
       lay: 'wide', media: ['cata-portada-d'], ar: '979/440',
       quote: ['Siento que realmente me representa como persona.', 'Catalina Silva, 3D y animación'] },
+    { id: 'cita', sec: 'figma', name: 'Cita previa sin ayuda', kind: 'App diseñada en Figma', year: '2026',
+      client: 'Personas mayores. Concepto personal, no oficial', role: 'Investigación, flujos, wireframes, diseño y prototipo', tools: 'Figma',
+      figma: 'https://www.figma.com/design/Aox8IAWurH3wWZhzninJ3l', canvas: 'cita-figma',
+      desc: 'Rediseño conceptual de la cita previa de GVA +Salut para que la gente mayor pida cita con el médico sola.',
+      tall: ['cita-bienvenida', 'cita-inicio', 'cita-quien', 'cita-cuando', 'cita-hora', 'cita-revisa', 'cita-cita', 'cita-mis-citas'],
+      clips: [['cita-arranque', 'Al abrir la app, el logo oficial entra y sube justo a su sitio en la bienvenida.']],
+      gal: ['img/figma/cita-portada.webp', 'img/figma/cita-flujo.webp', 'img/figma/cita-idiomas.webp'] },
     { id: 'justo', sec: 'figma', name: 'Justo', kind: 'App diseñada en Figma', role: 'UX/UI y prototipo en Figma', tools: 'Figma',
       figma: 'https://www.figma.com/design/9rGtyGbIO9ybLslENWOWLu/proyecto-1?node-id=75-1054', canvas: 'justo-figma',
       desc: 'App para no desperdiciar comida: te da ideas de recetas con lo que ya tienes en casa y te hace la lista por pasillos del súper.',
@@ -88,7 +95,7 @@
       gal: ['img/figma/dtr-editorial.webp', 'img/figma/dtr-menu.webp', 'img/figma/dtr-hoodies.webp', 'img/figma/dtr-jersey.webp', 'img/figma/dtr-jeans.webp', 'img/figma/dtr-cesta.webp', 'img/figma/dtr-favoritos.webp', 'img/figma/dtr-checkout.webp', 'img/figma/dtr-buscar.webp', 'img/figma/dtr-perfil.webp'] },
     { id: 'vora', sec: 'marca', name: 'Vora', kind: 'Identidad de marca', year: '2024', role: 'Naming, logo, carta, señalética y merch', tools: 'Illustrator, Photoshop',
       cover: { pb: '#AB4729', logo: 'img/logos/vora.svg' },
-      desc: 'Beach club en El Saler. «Vora» significa orilla en valenciano: hice el nombre, el logo, la carta, la señalética y el merch.',
+      desc: 'Beach club en El Saler. "Vora" significa orilla en valenciano: hice el nombre, el logo, la carta, la señalética y el merch.',
       gal: ['img/v6/vora-entrada.webp', 'img/v6/vora-carta.webp', 'img/v6/vora-luz.webp', 'img/v6/vora-carta-abierta.webp', 'img/v6/vora-llevar.webp', 'img/v6/vora-bolsa.webp', 'img/v6/vora-mantel.webp'] },
     { id: 'cafe', sec: 'marca', name: 'Café del Sur', kind: 'Identidad de marca', year: '2024', role: 'Rediseño de marca y packaging', tools: 'Illustrator, Photoshop',
       cover: { pb: '#FBE9D6', logo: 'img/logos/cafe.svg' },
@@ -103,7 +110,7 @@
 
   /* ---------- cada caso como problema y solución, con 2 o 3 decisiones de una línea ---------- */
   /* notas de cada wireframe, en el mismo orden que los números */
-  var WF = {"nails": ["Barra de temporada: cuenta las citas libres antes de Navidad para animar a reservar.", "«Reservar cita» siempre a la vista. Cambio ES / EN en el menú: el estudio está en Texas.", "Probador: la clienta elige color, forma y acabado antes de reservar y llega con el diseño decidido.", "Fichas del look con trabajos reales: cada una se abre con todos sus detalles.", "Gift cards con nombre, mensaje y color, que se pagan con Square.", "Cierre con una sola acción: reservar."], "kronox": ["Estética oscura de cine, para que mande el vídeo.", "Portada con su showreel a pantalla completa: el trabajo habla primero.", "Videoclips en 16:9. Los sube él desde su panel pegando el enlace de YouTube; el título se coge solo.", "Fotos, textos, tarifas y reseñas también se cambian desde el panel, incluso desde el móvil."], "nacar": ["Buscador, idioma, cuenta, favoritos y cesta siempre arriba. Seis idiomas desde el mismo menú.", "Novedades con favorito, nombre y precio en cada prenda.", "Garantías antes del pie: pago seguro, envío gratis y devoluciones."], "cebritart": ["En valenciano y en castellano: el cambio está en el menú.", "La web es su taller: cada sección es un rincón de un taller real.", "La pared de láminas, con filtros por serie.", "Al bajar se hace de noche en València y llegan los fuegos.", "En la capilla puedes encenderle una vela a la Virgen.", "En la mesa de dibujo eliges una de sus ilustraciones y la coloreas.", "Los encargos se piden rellenando un albarán, paso a paso."], "amigos": ["Ligera: carga aunque la conexión sea mala.", "Una pestaña por tarea: necesidades, venta, acopio y locales y donantes.", "Filtro por ubicación para ver lo que hay cerca.", "Lo primero que se ve: publicar y donar."], "zk": ["Misma base que Kronox con otra estética: blanco y negro y un solo color de acento.", "Sus trabajos lo primero, en cuadrícula de vídeo."], "jairo": ["CV y contacto desde la portada: pensado para quien contrata.", "Un proyecto destacado, con cómo está hecho.", "El trabajo ordenado por tipo: videoclips, motion, 3D e identidad.", "Sus herramientas presentadas como su escritorio."], "cata": ["Su personaje la acompaña por toda la web.", "Una sección por disciplina: animación, 3D, identidad, vídeo y web.", "Cada modelo 3D se puede ver en sólido o en wireframe.", "Sus programas como su estuche: Blender, Cinema 4D, Animate, Procreate e Illustrator."]};
+  var WF = {"nails": ["Barra de temporada: cuenta las citas libres antes de Navidad para animar a reservar.", "\"Reservar cita\" siempre a la vista. Cambio ES / EN en el menú: el estudio está en Texas.", "Probador: la clienta elige color, forma y acabado antes de reservar y llega con el diseño decidido.", "Fichas del look con trabajos reales: cada una se abre con todos sus detalles.", "Gift cards con nombre, mensaje y color, que se pagan con Square.", "Cierre con una sola acción: reservar."], "kronox": ["Estética oscura de cine, para que mande el vídeo.", "Portada con su showreel a pantalla completa: el trabajo habla primero.", "Videoclips en 16:9. Los sube él desde su panel pegando el enlace de YouTube; el título se coge solo.", "Fotos, textos, tarifas y reseñas también se cambian desde el panel, incluso desde el móvil."], "nacar": ["Buscador, idioma, cuenta, favoritos y cesta siempre arriba. Seis idiomas desde el mismo menú.", "Novedades con favorito, nombre y precio en cada prenda.", "Garantías antes del pie: pago seguro, envío gratis y devoluciones."], "cebritart": ["En valenciano y en castellano: el cambio está en el menú.", "La web es su taller: cada sección es un rincón de un taller real.", "La pared de láminas, con filtros por serie.", "Al bajar se hace de noche en València y llegan los fuegos.", "En la capilla puedes encenderle una vela a la Virgen.", "En la mesa de dibujo eliges una de sus ilustraciones y la coloreas.", "Los encargos se piden rellenando un albarán, paso a paso."], "amigos": ["Ligera: carga aunque la conexión sea mala.", "Una pestaña por tarea: necesidades, venta, acopio y locales y donantes.", "Filtro por ubicación para ver lo que hay cerca.", "Lo primero que se ve: publicar y donar."], "zk": ["Misma base que Kronox con otra estética: blanco y negro y un solo color de acento.", "Sus trabajos lo primero, en cuadrícula de vídeo."], "jairo": ["CV y contacto desde la portada: pensado para quien contrata.", "Un proyecto destacado, con cómo está hecho.", "El trabajo ordenado por tipo: videoclips, motion, 3D e identidad.", "Sus herramientas presentadas como su escritorio."], "cata": ["Su personaje la acompaña por toda la web.", "Una sección por disciplina: animación, 3D, identidad, vídeo y web.", "Cada modelo 3D se puede ver en sólido o en wireframe.", "Sus programas como su estuche: Blender, Cinema 4D, Animate, Procreate e Illustrator."]};
   var CASE = {
     nails: { reto: 'Que las clientas vieran su trabajo, eligieran su manicura y reservaran sin tener que escribirle.', sol: 'Web propia con probador de manicura, reservas, gift cards que se pagan con Square y versión en inglés.',
       dec: ['Probador antes de reservar: la clienta llega sabiendo color, forma y acabado.', 'Fichas del look con trabajos reales: convencen más que cualquier texto.', 'Español e inglés, porque su estudio está en Texas.'] },
@@ -121,11 +128,13 @@
       dec: ['El trabajo ordenado por tipo: videoclips, motion, 3D e identidad.', 'Sus herramientas presentadas como su escritorio.'] },
     cata: { reto: 'Conseguir prácticas en estudios de 3D.', sol: 'Un portfolio que, como dice ella, la representa como persona.',
       dec: ['Secciones por disciplina: animación, 3D, identidad y vídeo.', 'Su personaje acompaña toda la web.'] },
+    cita: { reto: 'Solo 3 de cada 10 personas de más de 65 años saben pedir cita médica por internet. Las demás acaban pidiéndosela a un hijo o a una nieta.', sol: 'Un rediseño de la cita previa de GVA +Salut: la primera vez pasas de 12 pasos a 8, y las siguientes a 6.',
+      dec: ['Entras escaneando la tarjeta sanitaria, sin SMS ni la fecha de emisión que casi nadie sabe.', 'Una pregunta por pantalla y, antes de confirmar, un resumen con "Cambiar" en cada dato.', 'Letra de 16 px como mínimo, botones grandes, colores que pasan WCAG y "Llamar al centro" en todas las pantallas.', 'En valenciano y en castellano, con el logo oficial sin tocar y el aviso de que es un concepto.'] },
     justo: { reto: 'Se tira mucha comida porque no sabes qué cocinar con lo que tienes en la nevera.', sol: 'Una app que te da ideas de recetas con lo que ya tienes en casa, para aprovecharlo antes de que se estropee.' },
     chia: { reto: 'Cumplir tus propios hábitos cuesta.', sol: 'Una app en la que cada hábito cumplido cuida a tu perrita.' },
     dtr: { reto: 'Diseñar una tienda online completa para una marca de ropa.', sol: 'Home, colecciones, producto, cesta, favoritos, checkout y login, todo prototipado en Figma.' },
     vora: { reto: 'Un beach club en El Saler sin nombre ni imagen.', sol: 'Nombre, logo, carta, señalética y merch.',
-      dec: ['«Vora» significa orilla en valenciano.', 'Colores de tierra y mar: teja, oliva y arena.'] },
+      dec: ['"Vora" significa orilla en valenciano.', 'Colores de tierra y mar: teja, oliva y arena.'] },
     cafe: { reto: 'Una marca de café con una imagen muy anticuada.', sol: 'Un rediseño para que parezca un café de especialidad, con su packaging.',
       dec: ['Rojo y crema: sus colores de siempre, más actuales.'] },
     nidoo: { reto: 'Dar identidad a un estudio de diseño digital.', sol: 'Marca, personajes, papelería, web y logo animado.',
@@ -339,7 +348,7 @@
   var bx = function (el) { try { return el.getBBox(); } catch (e) { return { x: 0, y: 0, width: 0, height: 0 }; } };
   var group = function (parent, role, d) { var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'u r-' + role); g.style.setProperty('--d', d); while (parent.firstChild) g.appendChild(parent.firstChild); parent.appendChild(g); return g; };
   var setup = {
-    /* Vora: el sol sale de la orilla, las letras suben de izquierda a derecha y después aparece «Beach club» */
+    /* Vora: el sol sale de la orilla, las letras suben de izquierda a derecha y después aparece \"Beach club\" */
     vora: function (svg) {
       var sol = $('#sol', svg), vb = svg.viewBox.baseVal;
       if (sol) {
@@ -513,7 +522,7 @@
     if (cz.dec) h += '<section class="dec"><h3 class="case-h3">' + esc(T('Decisiones')) + '</h3><ol>' + cz.dec.map(function (d) { return '<li>' + esc(T(d)) + '</li>'; }).join('') + '</ol></section>';
     if (p.lh || p.quote) {
       h += '<div class="res">' + (p.lh ? '<div class="res-n">' + [T('Accesibilidad'), T('Buenas prácticas'), 'SEO'].map(function (l, k) { return '<div><b>' + p.lh[k] + '</b><span>' + esc(l) + '</span></div>'; }).join('') + '</div><p class="res-x">' + esc(T('Notas de Lighthouse en móvil.')) + '</p>' : '') +
-        (p.quote ? '<blockquote class="res-q">«' + esc(T(p.quote[0])) + '»<cite>' + esc(T(p.quote[1])) + '</cite></blockquote>' : '') + '</div>';
+        (p.quote ? '<blockquote class="res-q">\"' + esc(T(p.quote[0])) + '\"<cite>' + esc(T(p.quote[1])) + '</cite></blockquote>' : '') + '</div>';
     }
     if (WF[p.id]) more += '<section class="wf"><h3 class="case-h3">' + esc(T('Wireframes')) + '</h3><p class="wf-x">' + esc(T(p.id === 'amigos' ? 'La estructura en el móvil, con las decisiones numeradas.' : 'La estructura en escritorio y en móvil, con las decisiones numeradas.')) + '</p><h4 class="wf-nh">' + esc(T('Las decisiones')) + '</h4><ol class="wf-n">' + WF[p.id].map(function (t) { return '<li>' + esc(T(t)) + '</li>'; }).join('') + '</ol><a class="wf-f" href="img/wf/' + p.id + '.webp" target="_blank" rel="noopener" aria-label="' + esc(T('Abrir los wireframes a tamaño completo')) + '"><picture><source media="(max-width: 700px)" srcset="img/wf/' + p.id + '-m.webp?v=2"><img src="img/wf/' + p.id + '.webp" alt="' + esc(T('Wireframes de') + ' ' + T(p.name)) + '" loading="lazy"></picture></a></section>';
     if (p.steps) {
@@ -532,7 +541,7 @@
     if (p.live) body.appendChild(live(p));
     else if (p.liveVid) { var lv = document.createElement('div'); lv.className = 'live'; lv.innerHTML = '<p class="live-h"><b>' + esc(T('La tienda en línea')) + '</b><span>' + esc(T('Shopify no deja verla dentro de otra web: aquí la recorro y puedes abrirla tú.')) + '</span></p><div class="live-st"><a class="live-fr" href="' + p.url + '" target="_blank" rel="noopener"><div class="live-bar"><i></i><i></i><i></i><span>zkzt1f-s1.myshopify.com ↗</span></div><div class="live-vp lv-v">' + vtag(p.liveVid, true) + '</div></a></div>'; body.appendChild(lv); }
     if (more) { var dt = document.createElement('details'); dt.className = 'proc'; dt.innerHTML = '<summary><span>' + esc(T('Ver proceso completo')) + '</span><i aria-hidden="true">+</i></summary><div class="proc-in">' + more + '</div>'; body.appendChild(dt); }
-    /* el código de «Lo programo» se escribe solo cuando llega a la vista */
+    /* el código de \"Lo programo\" se escribe solo cuando llega a la vista */
     if (!reduce) $$('.cs-code[data-hx]', body).forEach(function (pre) { $$('.hx-ln', pre).forEach(function (r) { r.innerHTML = ''; }); cio.observe(pre); });
     var nx = P[(i + 1) % P.length]; $('#shNextT').textContent = T(nx.name); $('#shNextM').outerHTML = thumb(nx).replace('<span class="case-next-m', '<span id="shNextM" class="case-next-m');
     watch(sheet); logos(sheet);

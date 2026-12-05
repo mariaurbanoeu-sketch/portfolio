@@ -1439,13 +1439,13 @@
 
   /* ======================= retos y "entrar en la web" ======================= */
   var ENTER = {
-    nails: { n: 'Nails by MelyG', u: 'https://nailsbymelyg.com/?vista=portfolio', r: 'https://nailsbymelyg.com/?vista=portfolio#estudio', m: 'Toca «Diseña tu manicura» y prueba colores, formas y acabados.' },
+    nails: { n: 'Nails by MelyG', u: 'https://nailsbymelyg.com/?vista=portfolio', r: 'https://nailsbymelyg.com/?vista=portfolio#estudio', m: 'Toca "Diseña tu manicura" y prueba colores, formas y acabados.' },
     kronoxweb: { n: 'Kronox', u: 'https://kronoxprod.netlify.app/' },
-    kronox: { n: 'el panel de Kronox', u: 'demos/kronox-panel.html', m: 'En «Vídeos», usa las flechas para cambiar el orden de sus videoclips.' },
+    kronox: { n: 'el panel de Kronox', u: 'demos/kronox-panel.html', m: 'En "Vídeos", usa las flechas para cambiar el orden de sus videoclips.' },
     nacar: { n: 'Nácar Estilismo', u: 'demos/nacar.html', m: 'Abre una prenda, añádela a la cesta y mira cómo se abre a un lado.' },
     jairo: { n: 'la web de Jairo Azogue', u: 'https://jairoazogue.com/', m: 'Mira cómo ordené su trabajo por tipo de pieza y abre el que más te guste.' },
     cata: { n: 'la web de Catalina Silva', u: 'https://catalinasilva.netlify.app/', m: 'Recorre su web como lo haría un estudio de 3D que busca a alguien en prácticas.' },
-    amigos: { n: 'Entre Amigos por Venezuela', u: 'demos/entre-amigos.html', m: 'Ve a «Necesidades» y publica una. Si un local cercano la tiene, sale el match.' }
+    amigos: { n: 'Entre Amigos por Venezuela', u: 'demos/entre-amigos.html', m: 'Ve a "Necesidades" y publica una. Si un local cercano la tiene, sale el match.' }
   };
   var RETOS = ['nails', 'kronox', 'nacar', 'amigos'], done = {};
   try { done = JSON.parse(localStorage.getItem('retos') || '{}'); } catch (e) {}
@@ -1481,12 +1481,12 @@
     kronox: [{ s: '#videoList button.ghost:not([disabled])', t: 'Toca una flecha ↑ para subir un videoclip.', c: 1 }],
     nacar: [
       { s: '.product-card', t: 'Toca una prenda para abrirla.', ok: function (d) { return egVis(d, '.prod-add-btn'); } },
-      { s: '.prod-add-btn', t: 'Ahora pulsa «Añadir a la cesta».', ok: function (d) { return ['cartHeaderCount', 'mobileTabCartBadge'].some(function (id) { var n = d.getElementById(id); return n && !n.hidden && +n.textContent > 0; }); } },
+      { s: '.prod-add-btn', t: 'Ahora pulsa "Añadir a la cesta".', ok: function (d) { return ['cartHeaderCount', 'mobileTabCartBadge'].some(function (id) { var n = d.getElementById(id); return n && !n.hidden && +n.textContent > 0; }); } },
       { s: '#cartHeaderBtn, .mobile-tab[data-mtab="cart"]', t: 'Abre la cesta: se abre a un lado, sin sacarte de la página.', c: 1 }],
     amigos: [
-      { s: '.welcome-btn--necesito', t: 'Toca «Necesito ayuda».', ok: function (d) { return !egVis(d, '#welcomeScreen'); } },
-      { s: '#tabNecesidades .btn-primary', t: 'Ahora «+ Publicar necesidad».', ok: function (d) { var m = d.getElementById('modalNuevaNecesidad'); return m && !m.classList.contains('hidden'); } },
-      { s: '#modalNuevaNecesidad button[type=submit]', t: 'Rellena categoría, descripción, cantidad, ciudad y un PIN de 4 números. Luego «Publicar».', ok: function (d) { var m = d.getElementById('modalNuevaNecesidad'); return m && m.classList.contains('hidden'); } }]
+      { s: '.welcome-btn--necesito', t: 'Toca "Necesito ayuda".', ok: function (d) { return !egVis(d, '#welcomeScreen'); } },
+      { s: '#tabNecesidades .btn-primary', t: 'Ahora "+ Publicar necesidad".', ok: function (d) { var m = d.getElementById('modalNuevaNecesidad'); return m && !m.classList.contains('hidden'); } },
+      { s: '#modalNuevaNecesidad button[type=submit]', t: 'Rellena categoría, descripción, cantidad, ciudad y un PIN de 4 números. Luego "Publicar".', ok: function (d) { var m = d.getElementById('modalNuevaNecesidad'); return m && m.classList.contains('hidden'); } }]
   };
   var eg = $('#eg'), egPt = $('#egPt'), egT = null, egSteps = null, egI = 0, egDoc = null, egClicked = false, egScrolled = -1;
   var egFace = function (mood) { var c = $('#egCv').getContext('2d'); c.clearRect(0, 0, 32, 32); drawSprite(c, 0, 0, 1, mood || 'happy'); };
@@ -1614,7 +1614,7 @@
     var tbOpen = $('#tbOpen'), guide = $('#tbGuide'), gT = $('#tbGuideT'), gGo = $('#tbGuideGo'), gStep = 0, gDone = false;
     try { gDone = !!localStorage.getItem('tbg'); } catch (e) {}
     tbOpen.hidden = false;
-    /* el aviso «Toca la web como en Figma» sale solo la primera vez en el modo rápido */
+    /* el aviso "Toca la web como en Figma" sale solo la primera vez en el modo rápido */
     try { if (localStorage.getItem('tbSeen')) root.classList.add('tb-seen'); } catch (e) {}
     if (!root.classList.contains('tb-seen')) {
       var tbT = setInterval(function () {
@@ -1714,7 +1714,7 @@
         if (ref && ref !== el) { measure(ref, el); outline(ref, refBox); } else lines.innerHTML = '';
         chip.innerHTML = '<span>' + (ref ? 'Distancias en px' : 'Haz clic para fijar un elemento') + '<small>' + (ref ? 'Esc para soltarlo' : 'y pasa por otro para medir') + '</small></span>'; chip.classList.add('show'); place(chip, pmx, pmy);
       } else if (tool === 'comment') {
-        chip.innerHTML = '<span>Clic para dejar un comentario<small>en «' + secName(el) + '»</small></span>'; chip.classList.add('show'); place(chip, pmx, pmy); tBox.style.display = 'none';
+        chip.innerHTML = '<span>Clic para dejar un comentario<small>en \"' + secName(el) + '\"</small></span>'; chip.classList.add('show'); place(chip, pmx, pmy); tBox.style.display = 'none';
       }
     };
     var raf = 0;
@@ -1738,7 +1738,7 @@
       e.preventDefault(); var txt = $('textarea', cform).value.trim(); if (!txt || !cmtAt) return;
       var dot = document.createElement('i'); dot.className = 'cmt-dot'; dot.style.left = cmtAt.x + 'px'; dot.style.top = cmtAt.y + 'px'; document.body.appendChild(dot);
       cform.hidden = true; toast('Abriendo tu correo…');
-      location.href = 'mailto:mariaurbanoeu@gmail.com?subject=' + encodeURIComponent(T('Comentario en tu portfolio: ') + cmtAt.sec) + '&body=' + encodeURIComponent(txt + '\n\n— Sobre: «' + cmtAt.sec + '»' + (cmtAt.what ? ' (' + cmtAt.what + ')' : ''));
+      location.href = 'mailto:mariaurbanoeu@gmail.com?subject=' + encodeURIComponent(T('Comentario en tu portfolio: ') + cmtAt.sec) + '&body=' + encodeURIComponent(txt + '\n\n— Sobre: \"' + cmtAt.sec + '\"' + (cmtAt.what ? ' (' + cmtAt.what + ')' : ''));
     });
     addEventListener('keydown', function (e) {
       var t = e.target; if (e.metaKey || e.ctrlKey || e.altKey || (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable))) return;
@@ -2068,7 +2068,7 @@
       if (back) back.hidden = !game();
     };
     addEventListener('resize', function () { if (!gw.hidden) { place(); moveG(gAt, true); } });
-    $('#gwOut').addEventListener('click', function () { closeWorld(); toastMsg('Para volver al juego, toca «Volver al mapa» abajo'); });
+    $('#gwOut').addEventListener('click', function () { closeWorld(); toastMsg('Para volver al juego, toca \"Volver al mapa\" abajo'); });
     if (back) back.addEventListener('click', function () { buzz(10); openWorld(); });
     $('#gwMapBox').addEventListener('click', function () { mapSay.skip(); });
 
@@ -2123,7 +2123,7 @@
         stg.className = 'gl-stage mis';
         $$('.gl-coin', stg).forEach(function (c) { c.remove(); });
         var m = ENTER[l.k] && ENTER[l.k].m, tp = l.t && (horiz() && l.d ? l.t.d : l.t.m);
-        if (tp) { var tg = document.createElement('span'); tg.className = 'gl-tg'; tg.style.left = tp[0] + '%'; tg.style.top = tp[1] + '%'; tg.innerHTML = '<i></i><b>Empieza aquí: «' + l.t.l + '»</b>'; ($('.gl-sc', stg) || $('.gl-ph', stg)).appendChild(tg); if (tp[0] > 60) tg.classList.add('r'); else if (tp[0] < 40) tg.classList.add('l'); }
+        if (tp) { var tg = document.createElement('span'); tg.className = 'gl-tg'; tg.style.left = tp[0] + '%'; tg.style.top = tp[1] + '%'; tg.innerHTML = '<i></i><b>Empieza aquí: \"' + l.t.l + '\"</b>'; ($('.gl-sc', stg) || $('.gl-ph', stg)).appendChild(tg); if (tp[0] > 60) tg.classList.add('r'); else if (tp[0] < 40) tg.classList.add('l'); }
         talk('Tu misión: ' + m + (tp ? ' Te marqué dónde empezar.' : ''), 'happy', function () {
           btn(go('Entrar en la web'), function () { openEnter(l.k, true); });
           btn('Saltar misión', function () { step++; run(); }, 'gl-b link');
