@@ -471,7 +471,30 @@
     var v = p.canvas || p.media[0]; return '<span class="case-next-m"><img src="' + (poster(v) || p.shot) + '" alt=""></span>';
   };
   /* ---------- al abrir un caso: su código se escribe y la página se construye ---------- */
+  /* en UX/UI no se escribe código: el caso se abre como un lienzo de Figma que se va dibujando */
+  var buildCanvas = function (p, done) {
+    var el = $('#fgb'), cv = $('#fgbCv'), ly = $('#fgbLy'), over = false, tm = [];
+    var phone = !!p.tall, imgs = phone ? p.tall.slice(0, 3).map(function (x) { return 'img/figma/' + x + '.webp'; }) : [p.gal[0]];
+    $('#fgbFile').textContent = T(p.name);
+    cv.className = 'fgb-cv' + (phone ? '' : ' wide'); cv.innerHTML = ''; ly.innerHTML = '';
+    imgs.forEach(function (src, k) {
+      var nm = (phone ? 'iPhone - ' : 'Desktop - ') + (k + 1);
+      var f = document.createElement('div'); f.className = 'fgb-f'; f.style.setProperty('--d', k);
+      f.innerHTML = '<span class="fgb-n">' + nm + '</span><div class="fgb-b"><img src="' + src + '" alt=""></div><span class="fgb-s">' + (phone ? '390 × 844' : '1440 × 1024') + '</span>';
+      cv.appendChild(f);
+      var li = document.createElement('li'); li.style.setProperty('--d', k); li.textContent = nm; ly.appendChild(li);
+    });
+    el.classList.remove('done', 'out'); el.classList.add('on');
+    var finish = function () {
+      if (over) return; over = true; tm.forEach(clearTimeout); el.removeEventListener('click', finish);
+      el.classList.add('done');
+      setTimeout(function () { done(); el.classList.add('out'); setTimeout(function () { el.classList.remove('on', 'done', 'out'); }, 700); }, 380);
+    };
+    el.addEventListener('click', finish);
+    tm.push(setTimeout(finish, phone ? 2300 : 1800));
+  };
   var buildCase = function (p, done) {
+    if (p.sec === 'figma') return buildCanvas(p, done);
     var bl = $('#bld'), code = $('#bldCode'), cz = CASE[p.id] || {}, tm = [], over = false;
     var cut = function (t, n) { t = T(t || ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
     var file = p.canvas || (p.media && p.media[0]) || p.id;

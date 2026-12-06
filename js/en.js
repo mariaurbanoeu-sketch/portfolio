@@ -102,6 +102,8 @@
     'Apps y tiendas que investigo y diseño en Figma': 'Apps and stores I research and design in Figma',
     'Diseño y programo webs': 'I design and build websites',
     'Diseño UX/UI': 'UX/UI design',
+    'Compartir': 'Share',
+    'Capas': 'Layers',
     'Kronox, Sevilla': 'Kronox, Seville',
     'Nácar Estilismo, Sevilla': 'Nácar Estilismo, Seville',
     'Investigación, UX/UI y código': 'Research, UX/UI and code',
