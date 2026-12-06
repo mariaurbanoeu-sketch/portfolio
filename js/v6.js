@@ -13,8 +13,9 @@
   /* ---------- vídeos: los nuevos van en video/v6 con su portada al lado ---------- */
   var V = 'video/v6/';
   var OLD = { 'video/kpanel-m.mp4': 'img/kpanel-m.webp', 'video/kpanel-d.mp4': 'img/kpanel-d.webp', 'video/ea-m.mp4?v=2': 'img/ea-m.webp?v=2', 'video/nacar-m.mp4': 'img/nacar-m.webp', 'video/zk-m.mp4': 'img/zk-m.webp' };
-  var src = function (v) { return /^video\//.test(v) ? v : V + v + '.mp4'; };
-  var poster = function (v) { return OLD[v] || (/^video\//.test(v) ? '' : V + v + '.webp'); };
+  var VQ = function (v) { return /^nails-/.test(v) ? '?v=2' : ''; };
+  var src = function (v) { return /^video\//.test(v) ? v : V + v + '.mp4' + VQ(v); };
+  var poster = function (v) { return OLD[v] || (/^video\//.test(v) ? '' : V + v + '.webp' + VQ(v)); };
   var vtag = function (v, auto) { return '<video muted playsinline loop preload="none"' + (poster(v) ? ' poster="' + poster(v) + '"' : '') + ' data-src="' + src(v) + '"' + (auto ? ' data-auto' : '') + '><track kind="captions" srclang="es" label="Sin sonido" src="video/v6/sin-sonido.vtt"></video>'; };
   var phone = function (v) { return '<div class="phone">' + vtag(v) + '</div>'; };
 
@@ -22,13 +23,13 @@
   var P = [
     { id: 'nails', sec: 'webs', name: 'Nails by MelyG', kind: 'Web con reservas, probador y gift cards', year: '2026',
       client: 'Mely G., Katy (Texas)', role: 'Diseño UX/UI y código', tools: 'Figma, HTML, CSS, JavaScript, GSAP, Square',
-      url: 'https://nailsbymelyg.com/', host: 'nailsbymelyg.com', live: 'https://nailsbymelyg.com/?vista=portfolio', shot: 'img/nails-d.webp',
+      url: 'https://nailsbymelyg.com/', host: 'nailsbymelyg.com', live: 'https://nailsbymelyg.com/?vista=portfolio', shot: 'img/nails-d.webp?v=2',
       desc: 'Estudio de manicura rusa en Katy, Texas. Las clientas se prueban colores y formas, reservan y regalan gift cards desde la web.',
       lay: 'three', media: ['nails-portada-d', 'nails-portada-t', 'nails-portada-m'],
       clips: [['nails-disena-d', 'Diseña tu manicura: color, forma y acabado antes de reservar.'], ['nails-fichas-d', 'Fichas del look: cada trabajo real se abre con todos sus detalles.'], ['nails-gift-d', 'Gift cards con nombre, mensaje y color, que se pagan con Square.']],
-      phones: ['nails-portada-m', 'nails-disena-m'], pb: '#EADBD8', lh: [97, 96, 92],
+      phones: ['nails-portada-m', 'nails-disena-m'], pb: '#EADBD8', lh: [100, 100, 100],
       quote: ['Superó todas mis expectativas. Sin duda, un trabajo de 10/10.', 'Mely G., Nails by MelyG'],
-      steps: { pal: ['#6B2A3A', '#F3EBE8', '#C9A85C', '#2B1418'], tb: '#F3EBE8', tc: '#3D1119', fd: 'Nails Display', fs: 'Nails Sans', fn: ['Playfair Display', 'Jost'], btn: 'Reservar cita', hx: 0 } },
+      steps: { pal: ['#54202E', '#8C3445', '#F5F0E9', '#D8C6AE', '#292321'], tb: '#F5F0E9', tc: '#54202E', fd: 'Nails Display', fs: 'Nails Sans', fn: ['Cormorant Garamond', 'DM Sans'], btn: 'Reservar cita', hx: 0 } },
     { id: 'kronox', sec: 'webs', name: 'Kronox', kind: 'Web y panel para que el cliente la gestione solo', year: '2026',
       client: 'Kronox, Sevilla', role: 'UX/UI y código', tools: 'HTML, CSS, JavaScript, Firebase',
       url: 'https://kronoxprod.netlify.app/', host: 'kronoxprod.netlify.app', live: 'https://kronoxprod.netlify.app/', shot: 'img/v6/kronox-inicio.webp',
@@ -205,9 +206,9 @@
 
   /* ---------- portada: lo diseño, lo programo, funciona ---------- */
   var HXD = [
-    { fig: 'Nails by MelyG / Portada', img: 'img/nails-d.webp', url: 'nailsbymelyg.com', file: 'hero.html',
+    { fig: 'Nails by MelyG / Portada', img: 'img/nails-d.webp?v=2', url: 'nailsbymelyg.com', file: 'hero.html',
       layers: ['Portada', 'Nav', 'Hero', 'Título', 'Botón', 'Foto', 'Gift card'], sel: [4, 27, 48, 32],
-      code: ['<section class="hero">', '  <h1>Uñas que <em>inspiran</em></h1>', '  <a class="btn" href="#cita">', '    Reservar cita', '  </a>', '</section>', '', '.hero h1 {', "  font-family: 'Nails Display';", '  font-size: clamp(3rem, 7vw, 6rem);', '  color: var(--vino);', '}'] },
+      code: ['<section class="hero">', '  <h1>Uñas que <em>inspiran</em></h1>', '  <a class="btn" href="reservar.html">', '    Reservar cita', '  </a>', '</section>', '', 'h1 {', '  font-family: var(--serif);', '  font-weight: 500;', '  color: var(--burgundy);', '}', '.hero h1 {', '  font-size: clamp(58px, 10.4vw, 156px);', '}'] },
     { fig: 'Kronox / Inicio', img: 'img/v6/kronox-inicio.webp', url: 'kronoxprod.netlify.app', file: 'index.html',
       layers: ['Inicio', 'Nav', 'Hero', 'Logo', 'Lema', 'Botones', 'Videoclips'], sel: [37, 27, 26, 18],
       code: ['<section class="hero">', '  <img class="hero__logo"', '       src="kronox.svg" alt="Kronox">', '  <p class="hero__lema">', '    Director · Filmmaker · Op. cámara', '  </p>', '  <a class="btn" href="#reserva">', '    Reservar sesión', '  </a>', '</section>'] },

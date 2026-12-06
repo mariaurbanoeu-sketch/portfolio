@@ -2,8 +2,8 @@
 @font-face{font-family:'Outfit';src:url(../fonts/outfit.woff2) format('woff2');font-weight:300 800;font-display:swap}
 @font-face{font-family:'Space Mono';src:url(../fonts/spacemono-400.woff2) format('woff2');font-weight:400;font-display:swap}
 /* las letras de cada cliente: solo se descargan si se abre su caso */
-@font-face{font-family:'Nails Display';src:url(../fonts/nails-display.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Nails Sans';src:url(../fonts/nails-sans.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Nails Display';src:url(../fonts/nails-display.woff2?v=2) format('woff2');font-display:swap}
+@font-face{font-family:'Nails Sans';src:url(../fonts/nails-sans.woff2?v=2) format('woff2');font-display:swap}
 @font-face{font-family:'Kronox Display';src:url(../fonts/kronox-display.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Archivo';src:url(../fonts/archivo.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Nacar Display';src:url(../fonts/nacar-display.woff2) format('woff2');font-display:swap}
@@ -696,3 +696,5 @@ html.ld-on .hero-h .ln>span,html.ld-on .hero-side{animation-play-state:paused}
 @keyframes lg-tap{0%,60%,100%{transform:none}70%{transform:translateY(3px) scale(.92)}80%{transform:none}}
 @keyframes lg-nudge{0%,100%{transform:none}25%{transform:scale(1.08)}50%{transform:scale(.97)}75%{transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.live-go svg,.live-go.nudge .lg-c{animation:none}}
+/* paletas de cinco colores en una sola fila */
+.cs-sw{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr}
