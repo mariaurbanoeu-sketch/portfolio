@@ -53,7 +53,7 @@
       lay: 'three', media: ['cebritart-portada-d', 'cebritart-portada-t', 'cebritart-portada-m'],
       clips: [['cebritart-nit-d', 'Se hace de noche en València y empiezan los fuegos.'], ['cebritart-capella-d', 'La capilla, con sus ilustraciones religiosas.']],
       phones: ['cebritart-portada-m'], pb: '#E9E5DD' },
-    { id: 'amigos', sec: 'webs', name: 'Entre Amigos', kind: 'App web para repartir ayuda', year: '2025',
+    { id: 'amigos', sec: 'webs', name: 'Entre Amigos', kind: 'App web para repartir ayuda', year: '2026',
       client: 'Para un grupo de amigos', role: 'Investigación, UX/UI y código', tools: 'HTML, CSS, JavaScript',
       host: 'Entre Amigos', live: 'demos/entre-amigos.html', mobile: true, shot: 'img/ea-m.webp?v=2',
       desc: 'App para organizar ayuda tras los terremotos en Venezuela. Ligera para que cargue rápido aunque la conexión sea mala.',
