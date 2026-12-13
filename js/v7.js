@@ -209,10 +209,10 @@ var BR = [
   { id: 'cafe', name: 'Café del Sur', pb: '#FBE9D6', logo: 'img/logos/cafe.svg', k: { es: 'Rediseño de marca y packaging de un café', en: 'Brand redesign and packaging for a coffee' },
     g: ['img/cafe-2.webp?v=2', 'img/cafe-1.webp?v=2', 'img/cafe-3.webp?v=2'] },
   { id: 'nidoo', name: 'Nidoo', pb: '#2D1B7F', logo: 'img/logos/nidoo.svg', k: { es: 'Estudio de diseño digital · marca, personajes y papelería', en: 'Digital design studio · brand, characters and stationery' },
-    g: ['img/nidoo-2.webp?v=3', 'img/nidoo-1.webp?v=3', 'img/nidoo-3.webp?v=3', 'img/v6/nidoo-post.webp'] }
+    g: ['img/nidoo-2.webp?v=3', 'img/nidoo-1.webp?v=3', 'img/nidoo-3.webp?v=3', { vid: 'video/v6/nidoo-logo.mp4' }] }
 ];
 $('#brands').innerHTML = BR.map(function (b) {
-  LB[b.id] = b.g.map(function (s) { return { src: s, t: b.name }; });
+  LB[b.id] = b.g.map(function (s) { return typeof s === 'string' ? { src: s, t: b.name, fit: 1 } : { vid: s.vid, t: b.name, fit: 1 }; });
   return '<button type="button" class="bt rv" data-lb="' + b.id + '" data-i="0"><span class="tl" style="--pb:' + b.pb + '"><img src="' + b.logo + '" alt="' + b.name + '"></span><b>' + b.name + ' · 2024</b><span>' + esc(L(b.k)) + '</span></button>';
 }).join('');
 
@@ -249,7 +249,10 @@ $('#brands').innerHTML = BR.map(function (b) {
   };
   /* misma superficie para los tres: ancho = raíz(área · proporción), con topes */
   var AREA = .085, TW = 1, TH = .75;
-  var tio2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); tio2.unobserve(e.target); } }); }, { threshold: .45 });
+  /* se anima cada vez que la baldosa entra en pantalla y otra vez al pasar el ratón */
+  var hide = function (tl) { tl.classList.add('off'); tl.classList.remove('on'); void tl.offsetWidth; tl.classList.remove('off'); };
+  var replay = function (tl) { hide(tl); requestAnimationFrame(function () { requestAnimationFrame(function () { tl.classList.add('on'); }); }); };
+  var tio2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio >= .45) { if (!e.target.classList.contains('on')) replay(e.target); } else if (!e.isIntersecting) hide(e.target); }); }, { threshold: [0, .45] });
   $$('#brands .tl').forEach(function (tl) {
     var img = tl.querySelector('img'), u = img.getAttribute('src'), brand = (u.match(/([\w-]+)\.svg$/) || [])[1];
     fetch(u).then(function (r) { return r.text(); }).then(function (t) {
@@ -261,6 +264,7 @@ $('#brands').innerHTML = BR.map(function (b) {
       tl.replaceChild(svg, img); tl.setAttribute('aria-label', img.alt);
       try { if (setup[brand]) setup[brand](svg); } catch (e) {}
       tio2.observe(tl);
+      if (!reduce) { var bt = tl.closest('.bt'), hv = 0; bt.addEventListener('mouseenter', function () { var n = Date.now(); if (n - hv > 1600) { hv = n; replay(tl); } }); }
     }).catch(function () { tl.classList.add('on'); });
   });
 })();
@@ -285,7 +289,10 @@ $$('.rv').forEach(function (e) { rio.observe(e); });
 var lb = $('#lb'), lbG = null, lbI = 0, lastF = null;
 function lbShow() {
   var it = LB[lbG][lbI];
-  $('#lbIn').innerHTML = '<img src="' + it.src + '" alt="' + esc(it.t) + '"' + (it.tall ? ' class="tall"' : '') + '>';
+  var cl = it.tall ? 'tall' : it.fit ? 'fit' : '';
+  $('#lbIn').className = 'lb-in' + (it.fit ? ' fit' : '');
+  $('#lbIn').innerHTML = it.vid ? '<video class="fit" src="' + it.vid + '" muted playsinline loop autoplay aria-label="' + esc(it.t) + '"></video>'
+    : '<img src="' + it.src + '" alt="' + esc(it.t) + '"' + (cl ? ' class="' + cl + '"' : '') + '>';
   $('#lbT').textContent = it.t; $('#lbN').textContent = LB[lbG].length > 1 ? (lbI + 1) + ' / ' + LB[lbG].length : '';
   $('#lbP').hidden = $('#lbNx').hidden = LB[lbG].length < 2; $('#lbIn').scrollTop = 0;
 }
