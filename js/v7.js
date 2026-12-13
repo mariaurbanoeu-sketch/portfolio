@@ -5,6 +5,7 @@ var $ = function (s, c) { return (c || document).querySelector(s); };
 var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
 var root = document.documentElement, EN = root.lang === 'en', LG = EN ? 'en' : 'es';
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var PAGE = document.body.dataset.page || ''; /* en las páginas de caso, el id del proyecto */
 var L = function (x) { return x && typeof x === 'object' && !Array.isArray(x) ? (x[LG] != null ? x[LG] : x.es) : x; };
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
@@ -22,6 +23,7 @@ var D = {
   pfLead: 'Interface design with a background in graphic design, and the code to take it to the web.',
   pfTxt: 'Final year of Multimedia and Digital Arts at the Universidad Católica de Valencia, expected to finish in June 2027. Since 2025, websites for real clients: design in Figma, front-end, and Shopify and WordPress themes.',
   tUx: 'Research, flows, wireframes, prototypes, accessibility (WCAG) and Figma', tCode: 'Code', tPlat: 'Platforms', tGraf: 'Graphic design', tLang: 'Languages', tLangV: 'Spanish (native), English (B2)',
+  allP: '← All projects',
   copy: 'Click to copy it', write: 'Write an email', dlCv: 'Download CV', close: 'Close'
 };
 var S = {
@@ -29,7 +31,11 @@ var S = {
   prob: { es: 'El problema', en: 'The problem' }, ins: { es: 'Lo que se descubrió', en: 'What the research found' }, sol: { es: 'La solución', en: 'The solution' },
   dec: { es: 'Decisiones de diseño', en: 'Design decisions' }, proc: { es: 'Proceso en Figma', en: 'Process in Figma' },
   figma: { es: 'Abrir en Figma ↗', en: 'Open in Figma ↗' }, site: { es: 'Ver la web ↗', en: 'Visit the site ↗' }, demo: { es: 'Probar la demo ↗', en: 'Try the demo ↗' },
-  copied: { es: 'Correo copiado', en: 'Email copied' }, screens: { es: 'Pantallas', en: 'Screens' }
+  copied: { es: 'Correo copiado', en: 'Email copied' }, screens: { es: 'Pantallas', en: 'Screens' },
+  see: { es: 'Ver caso', en: 'See the case' }, figBtn: { es: 'Ver en Figma ↗', en: 'View in Figma ↗' },
+  p1: { es: 'Problema', en: 'Problem' }, s1: { es: 'Solución', en: 'Solution' }, client: { es: 'Cliente', en: 'Client' },
+  rows: { es: 'Cada problema, su solución', en: 'Each problem, its solution' }, more: { es: 'Además', en: 'Also' },
+  prev: { es: 'Caso anterior', en: 'Previous case' }, next: { es: 'Siguiente caso', en: 'Next case' }, all: { es: 'Todos los proyectos', en: 'All projects' }
 };
 if (EN) {
   $$('[data-t]').forEach(function (e) { if (D[e.dataset.t]) e.textContent = D[e.dataset.t]; });
@@ -85,7 +91,9 @@ var CASES = [
     figma: 'https://www.figma.com/design/Aox8IAWurH3wWZhzninJ3l' }
 ];
 var LB = {}; /* grupos para el visor */
-var meta = function (m) { return '<dl class="meta">' + m.map(function (r) { return '<dt>' + L(S[r[0]]) + '</dt><dd>' + esc(L(r[1])) + '</dd>'; }).join('') + '</dl>'; };
+var TOOLK = { 'Figma': 'figma', 'Figma Plugin API': 'figma', 'HTML': 'html', 'CSS': 'css', 'JavaScript': 'js', 'Firebase': 'firebase', 'GSAP': 'gsap', 'Square': 'square', 'TypeScript': 'ts' };
+var tools = function (v) { return L(v).split(/,\s*/).map(function (t) { var k = TOOLK[t]; return '<span class="tl-i">' + (k ? '<img src="img/tools/' + k + '.svg" alt="" width="16" height="16">' : '') + esc(t) + '</span>'; }).join(''); };
+var meta = function (m) { return '<dl class="meta">' + m.map(function (r) { return '<dt>' + L(S[r[0]]) + '</dt><dd>' + (r[0] === 'tools' ? tools(r[1]) : esc(L(r[1]))) + '</dd>'; }).join('') + '</dl>'; };
 var phone = function (v) {
   return '<div class="phone"><div class="ph"><div class="scr"><video muted playsinline loop preload="none" poster="' + V + v + '.webp" data-src="' + V + v + '.mp4"></video></div></div></div>';
 };
@@ -94,11 +102,13 @@ function steps() {
   return '<div class="st" id="citaSt"><p class="dec-h">' + (EN ? 'Steps to book an appointment' : 'Pasos para pedir una cita') + '</p>' +
     row(12, EN ? 'Today, the first time' : 'Hoy, la primera vez', 0) + row(8, EN ? 'Redesign, the first time' : 'Rediseño, la primera vez', 1) + row(6, EN ? 'Redesign, every time after' : 'Rediseño, las siguientes', 2) + '</div>';
 }
-var html = CASES.map(function (c) {
+var CH = {}, HT = PAGE ? 'h1' : 'h3';
+var html = CASES.map(function (c) { return CH[c.id] = (function () {
   LB[c.id + '-p'] = c.proc.map(function (p) { return { src: PR + p[0] + '.webp?v=4', t: L(p[1]) }; });
   LB[c.id + '-s'] = c.scr.map(function (s) { return { src: FIG + s + '.webp?v=4', t: L(c.name), tall: 1 }; });
   return '<article class="case rv" id="' + c.id + '" style="--pb:' + c.pb + '">' +
-    '<div class="case-hd"><div><h3 class="big-t">' + esc(L(c.short || c.name)) + '</h3><p class="k">' + esc(L(c.kind)) + '</p></div>' + meta(c.meta) + '</div>' +
+    '<div class="case-hd"><div><' + HT + ' class="big-t">' + esc(L(c.short || c.name)) + '</' + HT + '><p class="k">' + esc(L(c.kind)) + '</p></div>' + meta(c.meta) + '</div>' +
+    (PAGE ? '<p class="tz-b"><a class="btn p" href="' + c.figma + '" target="_blank" rel="noopener">' + L(S.figBtn) + '</a></p>' : '') +
     '<div class="pr"><div class="big"><h4>' + L(S.prob) + '</h4><p>' + esc(L(c.prob)) + '</p></div><div><h4>' + L(S.ins) + '</h4><p>' + esc(L(c.ins)) + '</p></div><div><h4>' + L(S.sol) + '</h4><p>' + esc(L(c.sol)) + '</p></div></div>' +
     (c.steps ? steps() : '') + '<div class="mid">' + phone(c.vid) + '<div><p class="dec-h">' + L(S.dec) + '</p><ul class="dec">' + c.dec.map(function (d) { return '<li>' + esc(L(d)) + '</li>'; }).join('') + '</ul></div></div>' +
     '<div class="proc"><p class="proc-h">' + L(S.proc) + '</p><div class="proc-g">' + c.proc.map(function (p, i) {
@@ -108,7 +118,7 @@ var html = CASES.map(function (c) {
       return '<button type="button" data-lb="' + c.id + '-s" data-i="' + i + '"><img src="' + FIG + s + '.webp" alt="" loading="lazy" width="390" height="844"></button>';
     }).join('') + '</div><div class="gal-bar"><i></i></div></div></div>' +
     '<p class="case-ft"><a href="' + c.figma + '" target="_blank" rel="noopener">' + L(S.figma) + '</a></p></article>';
-}).join('');
+})(); }).join('');
 
 /* Claroscuro, con su prueba en vivo */
 LB['cc'] = [{ src: FIG + 'claroscuro-portada.jpg', t: 'Claroscuro' }, { src: FIG + 'claroscuro-antes.jpg', t: EN ? 'Before' : 'Antes' }, { src: FIG + 'claroscuro-despues.jpg', t: EN ? 'After' : 'Después' }];
@@ -139,7 +149,8 @@ html += '<article class="case rv" id="dtr"><div class="case-hd"><div><h3 class="
   '<div class="dtr-m"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>DTR · ' + (EN ? 'Figma prototype' : 'prototipo en Figma') + '</span></div><video muted playsinline loop preload="none" poster="' + V + 'dtr-inicio.webp" data-src="' + V + 'dtr-inicio.mp4"></video></div></div>' +
   '<div class="dtr-g">' + DG.slice(0, 8).map(function (g, i) { return '<button type="button" class="pcard" data-lb="dtr" data-i="' + i + '"><span class="im"><img src="' + FIG + g + '.webp" alt="" loading="lazy"></span></button>'; }).join('') + '</div>' +
   '<p class="case-ft"><button type="button" class="lnk" data-lb="dtr" data-i="0">' + (EN ? 'See all ' + DG.length + ' screens' : 'Ver las ' + DG.length + ' pantallas') + '</button><a href="https://www.figma.com/proto/O1BYlgEZKLjiQEM1RxontS/Web-Detroit?node-id=13-2&starting-point-node-id=534%3A1999" target="_blank" rel="noopener">' + (EN ? 'Open the prototype ↗' : 'Abrir el prototipo ↗') + '</a></p></article>';
-$('#cases').innerHTML = html;
+var XTRA = html.slice(CASES.map(function (c) { return CH[c.id]; }).join('').length); /* Claroscuro y DTR: se quedan como bloque en el inicio */
+var put = function (sel, h) { var e = $(sel); if (e) e.innerHTML = h; };
 
 /* ---------- desarrollo web ---------- */
 var WEBS = [
@@ -188,14 +199,14 @@ var STY = WEBS.filter(function (w) { return w.id === 'cebritart' || w.id === 'ja
 WEBS = WEBS.filter(function (w) { return STY.indexOf(w) < 0; });
 var SC = { cebritart: ['#F3EEE4', '#2E2721'], jairo: ['#141414', '#E9E8E4'] };
 function lhList(w) { return w.lh ? '<ul class="lh" aria-label="Lighthouse">' + w.lh.map(function (x) { return '<li><span class="ring" style="--p:' + x[0] / 100 + '"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17"/></svg><b>' + x[0] + '</b></span>' + L(x[1]) + '</li>'; }).join('') + '<li>Lighthouse, ' + (EN ? 'mobile' : 'móvil') + '</li></ul>' : ''; }
-$('#duo').innerHTML = STY.map(function (w) {
+put('#duo', STY.map(function (w) {
   return '<article class="du rv" id="' + w.id + '" style="--cb:' + SC[w.id][0] + ';--ci:' + SC[w.id][1] + '">' +
     '<div class="br"><div class="br-bar"><i></i><i></i><i></i><span>' + w.host + '</span></div><video muted playsinline loop preload="none" poster="' + V + w.vid + '.webp" data-src="' + V + w.vid + '.mp4"></video></div>' +
     '<h3>' + w.name + '</h3><p class="k">' + esc(L(w.kind)) + '</p><p class="d">' + esc(L(w.d)) + '</p>' + meta(w.meta) +
     '<ul class="dec">' + w.dec.map(function (d) { return '<li>' + esc(L(d)) + '</li>'; }).join('') + '</ul>' + lhList(w) +
     '<p class="case-ft"><a href="' + w.url + '" target="_blank" rel="noopener">' + L(S[w.link]) + '</a></p></article>';
-}).join('');
-$('#webs').innerHTML = WEBS.map(function (w) {
+}).join(''));
+var WFULL = function (w) {
   var m = w.mob ? '<div class="wp-m mob" style="--pb:' + w.pb + '">' + phone(w.vid).replace('class="phone"', 'class="phone" style="aspect-ratio:9/19.5"') + '</div>'
     : '<div class="wp-m"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>' + w.host + '</span></div><video muted playsinline loop preload="none" poster="' + V + w.vid + '.webp" data-src="' + V + w.vid + '.mp4"></video></div></div>';
   return '<article class="wp rv' + (w.alt ? ' alt' : '') + '" id="' + w.id + '">' + m + '<div><h3>' + w.name + '</h3><p class="k">' + esc(L(w.kind)) + '</p><p class="d">' + esc(L(w.d)) + '</p>' + meta(w.meta) +
@@ -203,7 +214,84 @@ $('#webs').innerHTML = WEBS.map(function (w) {
     (w.q ? '<blockquote class="q">"' + esc(L(w.q[0])) + '"<cite>' + w.q[1] + '</cite></blockquote>' : '') +
     lhList(w) +
     '<p class="case-ft"><a href="' + w.url + '" target="_blank" rel="noopener">' + L(S[w.link]) + '</a></p></div></article>';
-}).join('');
+};
+
+/* ---------- inicio corto: cada proyecto, un avance con su problema y su solución; el caso completo va en su propia página ---------- */
+var SLUG = { justo: 'justo', cita: 'cita-previa', nails: 'nails', kronox: 'kronox' }, ORDER = ['justo', 'cita', 'nails', 'kronox'];
+var TZ = {
+  justo: { p: { es: 'Fabi tira el queso y las verduras, y no quiere planificar la semana.', en: 'Fabi throws away cheese and vegetables, and does not want to plan the week.' },
+           s: { es: 'Al abrir, la app propone qué cocinar con lo que ya hay en casa, dentro del presupuesto.', en: 'On opening, the app suggests what to cook with what is already at home, within budget.' } },
+  cita: { p: { es: 'Solo 3 de cada 10 mayores de 65 piden cita por internet: hay 9 pasos antes de ver un hueco.', en: 'Only 3 in 10 people over 65 book online: there are 9 steps before you see a free slot.' },
+          s: { es: 'Se entra escaneando la tarjeta sanitaria: de 12 pasos a 8 la primera vez, y a 6 después.', en: 'You sign in by scanning your health card: from 12 steps to 8 the first time, and 6 after that.' } },
+  nails: { p: { es: 'Mely trabaja sola: le pedían cita por DM o WhatsApp y, mientras hacía uñas, podía perder citas.', en: 'Mely works alone: clients asked for appointments by DM or WhatsApp and, while doing nails, she could lose bookings.' },
+           s: { es: 'Las clientas eligen su diseño y reservan ellas mismas desde la web, con Square.', en: 'Clients choose their design and book by themselves on the website, with Square.' } },
+  kronox: { p: { es: 'Trabaja por su cuenta y negociaba el precio con cada cliente por WhatsApp.', en: 'He works on his own and negotiated the price with every client over WhatsApp.' },
+            s: { es: 'La web dice el precio y las condiciones de pago: solo le escriben quienes ya los aceptan.', en: 'The website states the price and payment terms: only people who accept them can message him.' } }
+};
+/* páginas de las webs: el problema, la solución y cada problema con el vídeo que lo resuelve */
+var CP = {
+  nails: {
+    prob: { es: 'Mely trabaja sola y es quien hace las uñas. Las clientas le escribían por DM o WhatsApp para que les agendara la cita en Square y, sin tiempo para contestar, podía perder citas.',
+            en: 'Mely works alone and does the nails herself. Clients messaged her by DM or WhatsApp to book them in Square and, with no time to answer, she could lose appointments.' },
+    sol: { es: 'Una web donde la clienta se prueba colores y formas, elige su diseño y reserva ella misma, sin escribirle.', en: 'A website where clients try colours and shapes, choose their design and book by themselves, without messaging her.' },
+    rows: [{ p: { es: 'Le pedían cita por DM o WhatsApp mientras ella estaba haciendo uñas.', en: 'Clients asked for appointments by DM or WhatsApp while she was doing nails.' },
+             s: { es: 'La clienta se prueba el diseño y reserva desde la web, con Square: llega sabiendo color, forma y acabado.', en: 'Clients try the design and book on the website, with Square: they arrive knowing the colour, shape and finish.' },
+             m: [{ v: V + 'nails-disena-d', host: 'nailsbymelyg.com' }] }],
+    more: [{ s: { es: 'Fichas del look con trabajos reales: convencen más que cualquier texto.', en: 'Look cards with real work: more convincing than any text.' }, m: [{ v: V + 'nails-fichas-d', host: 'nailsbymelyg.com' }] },
+           { s: { es: 'Gift cards con nombre, mensaje y color, que se pagan con Square.', en: 'Gift cards with name, message and colour, paid with Square.' }, m: [{ v: V + 'nails-gift-d', host: 'nailsbymelyg.com' }] }]
+  },
+  kronox: {
+    prob: { es: 'Kronox trabaja por su cuenta y tenía que negociar el precio y las condiciones con cada cliente por WhatsApp.', en: 'Kronox works on his own and had to negotiate the price and terms with every client over WhatsApp.' },
+    sol: { es: 'Una web que dice el precio y las condiciones de pago, a la que solo escribe quien ya los acepta, y un panel propio para actualizarla él mismo.', en: 'A website that states the price and payment terms, where only people who accept them can message him, and his own panel to update it himself.' },
+    rows: [{ p: { es: 'Negociaba el precio con cada cliente, uno a uno, por WhatsApp.', en: 'He negotiated the price with each client, one by one, over WhatsApp.' },
+             s: { es: 'Las tarifas están a la vista: precio cerrado, qué incluye cada videoclip y los extras.', en: 'The rates are in plain sight: a fixed price, what each music video includes and the extras.' },
+             m: [{ v: V + 'kronox-tarifas-d', host: 'kronoxprod.netlify.app' }] },
+           { p: { es: 'Le escribían antes de saber si podían pagarlo.', en: 'People messaged him before knowing whether they could afford it.' },
+             s: { es: 'Para escribirle hay que aceptar antes las condiciones: duración del rodaje, entrega, pago y cancelación.', en: 'To message him you first accept the terms: shoot length, delivery, payment and cancellation.' },
+             m: [{ v: V + 'kronox-condiciones-d', host: 'kronoxprod.netlify.app' }] },
+           { p: { es: 'Quería decidir él mismo qué subir, cambiar o actualizar en su web, sin depender de un tercero.', en: 'He wanted to decide himself what to upload, change or update on his website, without depending on anyone else.' },
+             s: { es: 'Un panel propio: pega el enlace de YouTube y el título se coge solo. También funciona desde el móvil.', en: 'His own panel: he pastes the YouTube link and the title fills in by itself. It also works on a phone.' },
+             m: [{ v: 'video/kpanel-d', host: 'Kronox · panel' }, { v: 'video/kpanel-m', mob: 1 }] }]
+  }
+};
+var vtag = function (v) { return '<video muted playsinline loop preload="none" poster="' + v + '.webp" data-src="' + v + '.mp4"></video>'; };
+var mediaHtml = function (m) { return m.map(function (x) { return x.mob ? '<div class="phone">' + '<div class="ph"><div class="scr">' + vtag(x.v) + '</div></div></div>' : '<div class="br"><div class="br-bar"><i></i><i></i><i></i><span>' + x.host + '</span></div>' + vtag(x.v) + '</div>'; }).join(''); };
+var nameOf = function (id) { var o = CASES.concat(WEBS).filter(function (x) { return x.id === id; })[0]; return L(o.short || o.name); };
+function teaser(o, web) {
+  var href = SLUG[o.id] + '/', z = TZ[o.id];
+  var med = web ? '<div class="br"><div class="br-bar"><i></i><i></i><i></i><span>' + o.host + '</span></div>' + vtag(V + o.vid) + '</div>' : phone(o.vid);
+  var ext = web ? '<a class="btn" href="' + o.url + '" target="_blank" rel="noopener">' + L(S[o.link]) + '</a>' : '<a class="btn" href="' + o.figma + '" target="_blank" rel="noopener">' + L(S.figBtn) + '</a>';
+  return '<article class="tz rv' + (web ? ' tz-w' : '') + '" id="' + o.id + '" style="--pb:' + (o.pb || 'transparent') + '">' +
+    '<a class="tz-m" href="' + href + '" tabindex="-1" aria-hidden="true">' + med + '</a>' +
+    '<div class="tz-t"><h3 class="tz-n"><a href="' + href + '">' + esc(L(o.short || o.name)) + '</a></h3><p class="k">' + esc(L(o.kind)) + '</p>' +
+    '<dl class="ps"><dt>' + L(S.p1) + '</dt><dd>' + esc(L(z.p)) + '</dd><dt>' + L(S.s1) + '</dt><dd>' + esc(L(z.s)) + '</dd></dl>' +
+    meta(o.meta) + lhList(o) +
+    '<p class="tz-b"><a class="btn p" href="' + href + '">' + L(S.see) + '</a>' + ext + '</p></div></article>';
+}
+function webCase(w) {
+  var c = CP[w.id];
+  var row = function (r, two) { return '<div class="pz-r' + (two ? ' two' : '') + '">' + (two ? '' : '<div><h4>' + L(S.p1) + '</h4><p>' + esc(L(r.p)) + '</p></div>') + '<div><h4>' + (two ? '' : L(S.s1)) + '</h4><p>' + esc(L(r.s)) + '</p></div><div class="pz-m">' + mediaHtml(r.m) + '</div></div>'; };
+  return '<article class="case wcase" id="' + w.id + '">' +
+    '<div class="case-hd"><div><h1 class="big-t">' + esc(w.name) + '</h1><p class="k">' + esc(L(w.kind)) + '</p></div>' + meta(w.meta) + '</div>' +
+    '<div class="cp-act">' + lhList(w) + '<p class="tz-b"><a class="btn p" href="' + w.url + '" target="_blank" rel="noopener">' + L(S[w.link]) + '</a></p></div>' +
+    '<div class="cp-v"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>' + w.host + '</span></div>' + vtag(V + w.vid) + '</div></div>' +
+    '<div class="pr"><div class="big"><h4>' + L(S.prob) + '</h4><p>' + esc(L(c.prob)) + '</p></div><div><h4>' + L(S.client) + '</h4><p>' + esc(L(w.d)) + '</p></div><div><h4>' + L(S.sol) + '</h4><p>' + esc(L(c.sol)) + '</p></div></div>' +
+    '<div class="pz"><p class="dec-h">' + L(S.rows) + '</p>' + c.rows.map(function (r) { return row(r); }).join('') + '</div>' +
+    (c.more ? '<div class="pz"><p class="dec-h">' + L(S.more) + '</p>' + c.more.map(function (r) { return row(r, 1); }).join('') + '</div>' : '') +
+    (w.q ? '<blockquote class="q">"' + esc(L(w.q[0])) + '"<cite>' + w.q[1] + '</cite></blockquote>' : '') +
+    '<p class="case-ft"><a href="' + w.url + '" target="_blank" rel="noopener">' + L(S[w.link]) + '</a></p></article>';
+}
+put('#cases', CASES.map(function (c) { return teaser(c, 0); }).join('') + XTRA);
+put('#webs', WEBS.map(function (w) { return TZ[w.id] ? teaser(w, 1) : WFULL(w); }).join(''));
+if (PAGE) {
+  var pc = CASES.filter(function (c) { return c.id === PAGE; })[0], pw = WEBS.filter(function (w) { return w.id === PAGE; })[0];
+  var pk = ORDER.indexOf(PAGE), pv = ORDER[(pk + ORDER.length - 1) % ORDER.length], nx = ORDER[(pk + 1) % ORDER.length];
+  put('#cp', (pc ? CH[PAGE] : webCase(pw)) +
+    '<nav class="nx" aria-label="' + (EN ? 'Cases' : 'Casos') + '"><a href="' + SLUG[pv] + '/"><small>' + L(S.prev) + '</small><b>← ' + esc(nameOf(pv)) + '</b></a>' +
+    '<a class="r" href="' + SLUG[nx] + '/"><small>' + L(S.next) + '</small><b>' + esc(nameOf(nx)) + ' →</b></a></nav>');
+  document.title = nameOf(PAGE) + ' · Paula Urbano';
+}
+
 
 /* ---------- marcas ---------- */
 var BR = [
@@ -214,10 +302,10 @@ var BR = [
   { id: 'nidoo', name: 'Nidoo', pb: '#2D1B7F', logo: 'img/logos/nidoo.svg', k: { es: 'Estudio de diseño digital · marca, personajes y papelería', en: 'Digital design studio · brand, characters and stationery' },
     g: ['img/nidoo-2.webp?v=3', 'img/nidoo-1.webp?v=3', 'img/nidoo-3.webp?v=3', { vid: 'video/v6/nidoo-logo.mp4' }] }
 ];
-$('#brands').innerHTML = BR.map(function (b) {
+put('#brands', BR.map(function (b) {
   LB[b.id] = b.g.map(function (s) { return typeof s === 'string' ? { src: s, t: b.name, fit: 1 } : { vid: s.vid, t: b.name, fit: 1 }; });
   return '<button type="button" class="bt rv" data-lb="' + b.id + '" data-i="0"><span class="tl" style="--pb:' + b.pb + '"><img src="' + b.logo + '" alt="' + b.name + '"></span><b>' + b.name + ' · 2024</b><span>' + esc(L(b.k)) + '</span></button>';
-}).join('');
+}).join(''));
 
 /* logos: se cargan en línea para animar sus piezas (la entrada de la web anterior) y se igualan por superficie, no por ancho */
 (function () {
@@ -282,7 +370,7 @@ var vio = new IntersectionObserver(function (es) {
     else if (!v.paused) v.pause();
   });
 }, { rootMargin: '120px' });
-$$('#cases video, #webs video, #duo video').forEach(function (v) { vio.observe(v); });
+$$('#cases video, #webs video, #duo video, #cp video').forEach(function (v) { vio.observe(v); });
 
 /* ---------- aparición ---------- */
 var rio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
@@ -364,6 +452,7 @@ $$('.mid .dec li').forEach(function (l) { dio.observe(l); });
 var tio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) document.body.dataset.th = e.target.dataset.th || ''; }); }, { rootMargin: '-50% 0px -50% 0px' });
 $$('#top, .sec-h, #estilo, #marcas, #perfil, #contacto').forEach(function (e) { e.dataset.th = ''; tio.observe(e); });
 ['justo', 'cita', 'claroscuro', 'dtr', 'nails', 'kronox', 'amigos'].forEach(function (id) { var e = document.getElementById(id); if (e) { e.dataset.th = id; tio.observe(e); } });
+if (PAGE) document.body.dataset.th = PAGE;
 
 /* scroll con inercia */
 if (!reduce && window.Lenis) {
@@ -432,7 +521,9 @@ var P = [
     font: ['Roboto', 'Roboto, system-ui, sans-serif'], sw: [['#0D4A9C', 'Azul'], ['#136135', 'Verde'], ['#F4F6FA', 'Fondo'], ['#FFFFFF', 'Tarjeta']],
     pc: [[35,70,.05,.36,'Logotipo'],[84,132,.05,.9,'Saludo'],[145,231,.05,.95,'Botón principal'],[249,269,.05,.5,'Título de sección'],[274,360,.05,.95,'Tarjeta de cita'],[369,412,.05,.95,'Fila de lista'],[412,456,.05,.95,'Fila de lista'],[489,522,.25,.75,'Enlace de llamada'],[524,542,.05,.9,'Nota legal']] }
 ];
-var hero = $('#top'), cur = 0, stg = $('#stg'), dev = $('#dev'), lay = $('#lay'), items = [], tm = [], auto, G = {}, phase = 0, hover = false, live = true;
+var hero = $('#top');
+if (hero) (function () {
+var cur = 0, stg = $('#stg'), dev = $('#dev'), lay = $('#lay'), items = [], tm = [], auto, G = {}, phase = 0, hover = false, live = true;
 var th = $('#th');
 P.forEach(function (p, j) {
   var b = document.createElement('button'); b.type = 'button';
@@ -548,10 +639,13 @@ addEventListener('keydown', function (e) {
   if (!live || lb.open || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === 'ArrowRight') go((cur + 1) % P.length); if (e.key === 'ArrowLeft') go((cur + P.length - 1) % P.length);
 });
+var rz, lw = innerWidth; addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(rz); rz = setTimeout(build, 250); });
+if (document.readyState === 'complete') build(); else addEventListener('load', build);
+})();
 /* textos por líneas: cada párrafo entra línea a línea con una máscara, como los títulos */
 (function () {
   if (reduce) return;
-  var SEL = '.sec-h p, .case-hd .k, .wp .k, .wp .d, .du .k, .du .d, .pf-txt, .cc p, .cc-note, .dec-h, .gal-h, .proc-h, .hero-sub';
+  var SEL = '.sec-h p, .case-hd .k, .wp .k, .wp .d, .tz .k, .pz-r p, .du .k, .du .d, .pf-txt, .cc p, .cc-note, .dec-h, .gal-h, .proc-h, .hero-sub';
   var els = $$(SEL).filter(function (e) { return !e.children.length && e.textContent.trim().length > 0; });
   var lio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); lio.unobserve(e.target); } }); }, { threshold: .2, rootMargin: '0px 0px -8% 0px' });
   var split = function (el) {
@@ -608,6 +702,4 @@ addEventListener('keydown', function (e) {
   });
 })();
 
-var rz, lw = innerWidth; addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(rz); rz = setTimeout(build, 250); });
-if (document.readyState === 'complete') build(); else addEventListener('load', build);
 })();
