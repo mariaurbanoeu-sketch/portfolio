@@ -699,4 +699,54 @@ if (document.readyState === 'complete') build(); else addEventListener('load', b
   });
 })();
 
+
+/* al abrir un caso (como en la web anterior): en las webs se escribe su código; en UX/UI se dibuja un lienzo de Figma */
+(function () {
+  var unhide = function () { document.documentElement.classList.remove('intro-on'); };
+  if (!PAGE || reduce) return unhide();
+  var pc = CASES.filter(function (c) { return c.id === PAGE; })[0], pw = WEBS.filter(function (w) { return w.id === PAGE; })[0];
+  var o = pc || pw; if (!o) return unhide();
+  var el = document.createElement('div'), tm = [], over = false, h1 = $('#cp .big-t');
+  if (h1) h1.classList.add('wait');
+  var finish = function () {
+    if (over) return; over = true; tm.forEach(clearTimeout); el.classList.add('done');
+    setTimeout(function () { unhide(); el.classList.add('out'); if (h1) { h1.classList.remove('wait', 'in'); requestAnimationFrame(function () { requestAnimationFrame(function () { h1.classList.add('in'); }); }); } setTimeout(function () { el.remove(); }, 700); }, 380);
+  };
+  el.addEventListener('click', finish);
+  if (pc) {
+    el.className = 'fgb on'; el.setAttribute('aria-hidden', 'true');
+    var imgs = pc.scr.slice(0, 3);
+    el.innerHTML = '<div class="fgb-top"><span class="fgb-lg"><i></i><i></i><i></i></span><span class="fgb-file">' + esc(L(pc.short || pc.name)) + '</span><span class="fgb-sh">' + (EN ? 'Share' : 'Compartir') + '</span></div>' +
+      '<div class="fgb-in"><aside class="fgb-side"><p>' + (EN ? 'Layers' : 'Capas') + '</p><ul>' + imgs.map(function (x, k) { return '<li style="--d:' + k + '">iPhone - ' + (k + 1) + '</li>'; }).join('') + '</ul></aside>' +
+      '<div class="fgb-cv">' + imgs.map(function (x, k) { return '<div class="fgb-f" style="--d:' + k + '"><span class="fgb-n">iPhone - ' + (k + 1) + '</span><div class="fgb-b"><img src="' + FIG + x + '.webp?v=4" alt=""></div><span class="fgb-s">390 × 844</span></div>'; }).join('') + '</div></div>';
+    document.body.appendChild(el);
+    tm.push(setTimeout(finish, 2300));
+    return;
+  }
+  var hesc = function (c) { return c === '<' ? '&lt;' : c === '>' ? '&gt;' : '&amp;'; };
+  var hl = function (line) {
+    return line.replace(/("[^"]*")|(<\/?[\w-]+|\/?>)|([<>&])/g, function (m, st, tg, ch) {
+      if (st) return '<span class="c-st">' + st.replace(/[<>&]/g, hesc) + '</span>';
+      if (tg) return '<span class="c-tg">' + tg.replace(/[<>&]/g, hesc) + '</span>';
+      return hesc(ch);
+    });
+  };
+  var cut = function (t, n) { t = L(t); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+  var z = TZ[pw.id] || {};
+  var Ls = ['<article class="caso" id="' + pw.id + '">', '  <h1>' + pw.name + '</h1>', '  <p class="problema">' + cut(z.p, 34) + '</p>', '  <p class="solucion">' + cut(z.s, 34) + '</p>', '  <video src="' + pw.vid + '.mp4" autoplay>', '</article>'];
+  el.className = 'bld on'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '<div class="bld-tab"><i></i><i></i><i></i><span>' + esc(pw.name) + ' · paulaurbanog.com</span></div><pre class="bld-code"><code></code></pre>';
+  document.body.appendChild(el);
+  var code = $('code', el), rows = Ls.map(function () { var r = document.createElement('span'); r.className = 'hx-ln'; code.appendChild(r); return r; });
+  var li = 0, ci = 0;
+  (function step() {
+    if (over) return;
+    if (li >= Ls.length) { tm.push(setTimeout(finish, 260)); return; }
+    var ln = Ls[li], r = rows[li]; r.classList.add('typing');
+    ci += 4 + (Math.random() * 4 | 0);
+    if (ci >= ln.length) { r.innerHTML = hl(ln) || ' '; r.classList.remove('typing'); li++; ci = 0; tm.push(setTimeout(step, 30)); }
+    else { r.textContent = ln.slice(0, ci); tm.push(setTimeout(step, 11)); }
+  })();
+  tm.push(setTimeout(finish, 2400));
+})();
 })();
