@@ -749,4 +749,75 @@ if (document.readyState === 'complete') build(); else addEventListener('load', b
   })();
   tm.push(setTimeout(finish, 2400));
 })();
+
+/* intro de la portada: un marco de Figma se dibuja con la portada dentro y crece hasta ser la web */
+(function () {
+  var R = document.documentElement;
+  if (!R.classList.contains('ix-on')) return;
+  var body = document.body, done = false, tm = [], raf = 0;
+  var end = function () { R.classList.remove('ix-on', 'ix-hold'); try { sessionStorage.setItem('ix', '1'); } catch (e) {} };
+  if (PAGE || reduce || !hero || scrollY > 40) return end();
+  if (lenis) lenis.stop();
+  var vw = innerWidth, vh = innerHeight, wide = vw > 820;
+  var TOP = 46, SIDE = wide ? 232 : 0;
+  var aw = vw - SIDE, ah = vh - TOP;
+  var s = Math.min(aw * (wide ? .74 : .84) / vw, ah * .7 / vh);
+  var fw = vw * s, fh = vh * s, fx = SIDE + (aw - fw) / 2, fy = TOP + (ah - fh) / 2 + 6;
+  var bh = Math.max(body.scrollHeight, vh), cut = bh - vh;
+  var ui = document.createElement('div'); ui.className = 'ix'; ui.setAttribute('aria-hidden', 'true');
+  var lays = EN ? ['Home', 'Header', 'Title', 'Screen'] : ['Portada', 'Cabecera', 'Título', 'Pantalla'];
+  ui.innerHTML =
+    '<div class="ix-top"><span class="ix-lg"><i></i><i></i><i></i></span><span class="ix-file">Portfolio <em>/</em> Paula Urbano</span><span class="ix-sh">' + (EN ? 'Share' : 'Compartir') + '</span></div>' +
+    (wide ? '<aside class="ix-side"><p>' + (EN ? 'Layers' : 'Capas') + '</p><ul>' + lays.map(function (t, k) { return '<li class="l' + k + '">' + t + '</li>'; }).join('') + '</ul></aside>' : '') +
+    '<div class="ix-fr" style="left:' + fx + 'px;top:' + fy + 'px"><span class="ix-n">' + lays[0] + '</span><span class="ix-wh"><b>0</b> × <b>0</b></span></div>' +
+    '<div class="ix-sel"></div>' +
+    '<svg class="ix-cur" viewBox="0 0 16 22" width="16" height="22"><path d="M1 1v17l4.6-4.4 3 7 3-1.3-3-6.9H15z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>' +
+    '<button type="button" class="ix-skip">' + (EN ? 'Skip' : 'Saltar') + '</button>';
+  R.appendChild(ui);
+  var fr = $('.ix-fr', ui), wh = $$('.ix-wh b', ui), cur = $('.ix-cur', ui), sel = $('.ix-sel', ui);
+  body.style.transformOrigin = '0 0';
+  body.style.transform = 'translate(' + fx + 'px,' + fy + 'px) scale(' + s + ')';
+  body.style.clipPath = 'inset(0 ' + vw + 'px ' + bh + 'px 0)';
+  R.classList.add('ix-ready');
+  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var later = function (f, ms) { tm.push(setTimeout(f, ms)); };
+  /* 1. el cursor arrastra y el marco se dibuja, con su medida contando */
+  var t0 = performance.now() + 120, D = 640;
+  (function draw(now) {
+    if (done) return;
+    var k = Math.max(0, Math.min(1, (now - t0) / D)), e = ease(k);
+    var w = fw * e, h = fh * e;
+    fr.style.width = w + 'px'; fr.style.height = h + 'px';
+    body.style.clipPath = 'inset(0 ' + (vw - vw * e) + 'px ' + (bh - vh * e) + 'px 0)';
+    wh[0].textContent = Math.round(vw * e); wh[1].textContent = Math.round(vh * e);
+    cur.style.transform = 'translate(' + (fx + w - 2) + 'px,' + (fy + h - 2) + 'px)';
+    if (k < 1) raf = requestAnimationFrame(draw);
+  })(performance.now());
+  later(function () { ui.classList.add('s1'); }, 60);
+  later(function () { ui.classList.add('s2'); R.classList.remove('ix-hold'); }, 900);
+  /* 2. el título se selecciona como una capa */
+  later(function () {
+    var h = $('#heroT'); if (!h) return; var r = h.getBoundingClientRect();
+    sel.style.cssText = 'left:' + (r.left - 4) + 'px;top:' + (r.top - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (r.height + 8) + 'px';
+    ui.classList.add('s3');
+  }, 1150);
+  /* 3. el marco crece hasta llenar la pantalla y ya es la web */
+  var grow = function () {
+    if (done) return; done = true; tm.forEach(clearTimeout); cancelAnimationFrame(raf);
+    R.classList.remove('ix-hold'); ui.classList.add('out');
+    var a = body.animate([
+      { transform: getComputedStyle(body).transform, clipPath: getComputedStyle(body).clipPath },
+      { transform: 'translate(0px,0px) scale(1)', clipPath: 'inset(0px 0px ' + cut + 'px 0px)' }
+    ], { duration: 700, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+    fr.animate([{ left: fr.style.left, top: fr.style.top, width: fr.offsetWidth + 'px', height: fr.offsetHeight + 'px', opacity: 1 }, { left: '0px', top: '0px', width: vw + 'px', height: vh + 'px', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' });
+    a.onfinish = function () {
+      body.style.transform = body.style.clipPath = body.style.transformOrigin = ''; a.cancel();
+      ui.remove(); end(); if (lenis) lenis.start();
+    };
+  };
+  later(grow, 1600);
+  $('.ix-skip', ui).addEventListener('click', grow);
+  ui.addEventListener('click', grow);
+  addEventListener('keydown', function k(e) { if (e.key === 'Escape' || e.key === 'Enter') { removeEventListener('keydown', k); grow(); } });
+})();
 })();
