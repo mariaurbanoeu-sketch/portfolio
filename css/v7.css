@@ -177,6 +177,7 @@ button{font:inherit;color:inherit}
 .du:nth-child(2){margin-top:clamp(0rem,8vw,7rem)}
 .du h3{margin:1.6rem 0 0;font:600 clamp(2.2rem,4vw,3.6rem)/1 var(--sans);letter-spacing:-.04em}
 .du .k{margin:.5rem 0 0;color:var(--soft)}
+.du .lh .ring b{color:var(--ci)}
 .du .d{margin:1.2rem 0 0;font-size:1.05rem;max-width:44ch}
 .du .meta{margin-top:1.2rem}
 .du .dec{margin-top:1.2rem}
@@ -289,7 +290,7 @@ button{font:inherit;color:inherit}
 .lh .ring .arc{stroke:#18B864;stroke-linecap:round;stroke-dasharray:106.8;stroke-dashoffset:106.8;transition:stroke-dashoffset 1.4s var(--ease)}
 .lh.in .ring .arc{stroke-dashoffset:calc(106.8 * (1 - var(--p,1)))}
 .lh .ring b{border:0;width:auto;height:auto;color:var(--ink);font-size:.8rem}
-.lh li:nth-child(2) .arc{transition-delay:.12s}.lh li:nth-child(3) .arc{transition-delay:.24s}
+.lh li:nth-child(2) .arc{transition-delay:.12s}.lh li:nth-child(3) .arc{transition-delay:.24s}.lh li:nth-child(4) .arc{transition-delay:.36s}
 
 /* Cita: de 12 pasos a 8 y a 6 */
 .st{margin:3rem 0 0;padding:clamp(1.4rem,3vw,2.2rem);border-radius:28px;background:var(--wash)}

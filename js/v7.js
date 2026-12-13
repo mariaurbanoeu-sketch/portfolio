@@ -151,7 +151,7 @@ var WEBS = [
           { es: 'Fichas del look con trabajos reales: convencen más que cualquier texto.', en: 'Look cards with real work: more convincing than any text.' },
           { es: 'Gift cards con nombre, mensaje y color, que se pagan con Square.', en: 'Gift cards with name, message and colour, paid with Square.' }],
     q: [{ es: 'Superó todas mis expectativas. Sin duda, un trabajo de 10/10.', en: 'It went beyond all my expectations. A 10/10 job, no doubt.' }, 'Mely G., Nails by MelyG'],
-    lh: [[100, { es: 'Accesibilidad', en: 'Accessibility' }], [100, { es: 'Buenas prácticas', en: 'Best practices' }], [100, 'SEO']] },
+    lh: [[99, { es: 'Rendimiento', en: 'Performance' }], [100, { es: 'Accesibilidad', en: 'Accessibility' }], [100, { es: 'Buenas prácticas', en: 'Best practices' }], [100, 'SEO']] },
   { id: 'kronox', name: 'Kronox', vid: 'kronox-portada-d', host: 'kronoxprod.netlify.app', url: 'https://kronoxprod.netlify.app/', link: 'site', alt: 1,
     kind: { es: 'Web y panel propio para que el cliente la actualice', en: 'Website and its own panel so the client can update it' },
     meta: [['client', 'Kronox, Sevilla'], ['year', '2026'], ['role', { es: 'UX/UI y código', en: 'UX/UI and code' }], ['tools', 'HTML, CSS, JavaScript, Firebase']],
@@ -166,13 +166,15 @@ var WEBS = [
     d: { es: 'Miguel Ruiz dibuja València a tinta y quiere ser artista fallero. Su web es su taller: la pared con sus láminas, el corcho con lo que se hizo viral, la capilla y una mesa para pintar sus dibujos.', en: 'Miguel Ruiz draws València in ink and wants to become a Fallas artist. His website is his studio: the wall with his prints, the corkboard with what went viral, the chapel and a table to paint his drawings.' },
     dec: [{ es: 'En la mesa de dibujo puedes colorear sus ilustraciones.', en: 'At the drawing table you can colour his illustrations.' },
           { es: 'En la capilla puedes dejarle una vela a la Virgen.', en: 'In the chapel you can light a candle to the Virgin.' },
-          { es: 'Al bajar se hace de noche en València y llegan los fuegos.', en: 'As you scroll, night falls on València and the fireworks arrive.' }] },
+          { es: 'Al bajar se hace de noche en València y llegan los fuegos.', en: 'As you scroll, night falls on València and the fireworks arrive.' }],
+    lh: [[96, { es: 'Accesibilidad', en: 'Accessibility' }], [96, { es: 'Buenas prácticas', en: 'Best practices' }], [100, 'SEO']] },
   { id: 'jairo', name: 'Jairo Azogue', vid: 'jairo-portada-d', host: 'jairoazogue.com', url: 'https://jairoazogue.com/', link: 'site', alt: 1,
     kind: { es: 'Portfolio de un editor de vídeo', en: 'Portfolio for a video editor' },
     meta: [['client', 'Jairo Azogue'], ['year', '2025'], ['role', { es: 'Diseño y desarrollo', en: 'Design and development' }]],
     d: { es: 'Director y editor de vídeo. Su trabajo ordenado por tipo de pieza y sus herramientas como si fueran su escritorio. Ya está en su propio dominio.', en: 'A video director and editor. His work sorted by type of piece, and his tools shown as if they were his desk. Now live on his own domain.' },
     dec: [{ es: 'El trabajo ordenado por tipo: videoclips, motion, 3D e identidad.', en: 'Work sorted by type: music videos, motion, 3D and identity.' },
-          { es: 'Sus herramientas presentadas como su escritorio.', en: 'His tools presented as his desk.' }] },
+          { es: 'Sus herramientas presentadas como su escritorio.', en: 'His tools presented as his desk.' }],
+    lh: [[93, { es: 'Rendimiento', en: 'Performance' }], [92, { es: 'Accesibilidad', en: 'Accessibility' }], [96, { es: 'Buenas prácticas', en: 'Best practices' }], [100, 'SEO']] },
   { id: 'amigos', name: 'Entre Amigos', vid: 'amigos-portada-m', mob: 1, url: 'demos/entre-amigos.html', link: 'demo', pb: '#0F1E3D',
     kind: { es: 'App web para coordinar ayuda, hecha en una semana', en: 'Web app to coordinate aid, built in one week' },
     meta: [['year', '2026'], ['role', { es: 'Diseño y código', en: 'Design and code' }], ['tools', 'HTML, CSS, JavaScript']],
@@ -185,11 +187,12 @@ var WEBS = [
 var STY = WEBS.filter(function (w) { return w.id === 'cebritart' || w.id === 'jairo'; });
 WEBS = WEBS.filter(function (w) { return STY.indexOf(w) < 0; });
 var SC = { cebritart: ['#F3EEE4', '#2E2721'], jairo: ['#141414', '#E9E8E4'] };
+function lhList(w) { return w.lh ? '<ul class="lh" aria-label="Lighthouse">' + w.lh.map(function (x) { return '<li><span class="ring" style="--p:' + x[0] / 100 + '"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17"/></svg><b>' + x[0] + '</b></span>' + L(x[1]) + '</li>'; }).join('') + '<li>Lighthouse, ' + (EN ? 'mobile' : 'móvil') + '</li></ul>' : ''; }
 $('#duo').innerHTML = STY.map(function (w) {
   return '<article class="du rv" id="' + w.id + '" style="--cb:' + SC[w.id][0] + ';--ci:' + SC[w.id][1] + '">' +
     '<div class="br"><div class="br-bar"><i></i><i></i><i></i><span>' + w.host + '</span></div><video muted playsinline loop preload="none" poster="' + V + w.vid + '.webp" data-src="' + V + w.vid + '.mp4"></video></div>' +
     '<h3>' + w.name + '</h3><p class="k">' + esc(L(w.kind)) + '</p><p class="d">' + esc(L(w.d)) + '</p>' + meta(w.meta) +
-    '<ul class="dec">' + w.dec.map(function (d) { return '<li>' + esc(L(d)) + '</li>'; }).join('') + '</ul>' +
+    '<ul class="dec">' + w.dec.map(function (d) { return '<li>' + esc(L(d)) + '</li>'; }).join('') + '</ul>' + lhList(w) +
     '<p class="case-ft"><a href="' + w.url + '" target="_blank" rel="noopener">' + L(S[w.link]) + '</a></p></article>';
 }).join('');
 $('#webs').innerHTML = WEBS.map(function (w) {
@@ -198,7 +201,7 @@ $('#webs').innerHTML = WEBS.map(function (w) {
   return '<article class="wp rv' + (w.alt ? ' alt' : '') + '" id="' + w.id + '">' + m + '<div><h3>' + w.name + '</h3><p class="k">' + esc(L(w.kind)) + '</p><p class="d">' + esc(L(w.d)) + '</p>' + meta(w.meta) +
     '<ul class="dec">' + w.dec.map(function (d) { return '<li>' + esc(L(d)) + '</li>'; }).join('') + '</ul>' +
     (w.q ? '<blockquote class="q">"' + esc(L(w.q[0])) + '"<cite>' + w.q[1] + '</cite></blockquote>' : '') +
-    (w.lh ? '<ul class="lh" aria-label="Lighthouse">' + w.lh.map(function (x) { return '<li><span class="ring" style="--p:' + x[0] / 100 + '"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle class="arc" cx="20" cy="20" r="17"/></svg><b>' + x[0] + '</b></span>' + L(x[1]) + '</li>'; }).join('') + '<li>Lighthouse, ' + (EN ? 'mobile' : 'móvil') + '</li></ul>' : '') +
+    lhList(w) +
     '<p class="case-ft"><a href="' + w.url + '" target="_blank" rel="noopener">' + L(S[w.link]) + '</a></p></div></article>';
 }).join('');
 
