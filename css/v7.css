@@ -466,3 +466,8 @@ body[data-page] .case{border-top:0;padding-top:0;margin-bottom:0}
   body[data-page] main{padding-top:6rem}
   .nx{flex-direction:column}.nx .r{text-align:left}
 }
+
+button.tz-m{border:0;font:inherit;color:inherit;cursor:zoom-in;width:100%}
+button.btn{background:transparent;color:inherit;font:inherit;font-weight:500;cursor:pointer}
+button.btn.p{background:var(--ink);color:var(--bg)}
+#dtr{--pb:transparent}

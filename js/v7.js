@@ -142,13 +142,14 @@ html += '<article class="case rv" id="claroscuro"><div class="case-hd"><div><h3 
 /* DTR: tienda online en Figma */
 var DG = ['dtr-home', 'dtr-coleccion', 'dtr-producto', 'dtr-editorial', 'dtr-menu', 'dtr-hoodies', 'dtr-jersey', 'dtr-jeans', 'dtr-cesta', 'dtr-favoritos', 'dtr-checkout', 'dtr-buscar', 'dtr-login', 'dtr-perfil'];
 LB['dtr'] = DG.map(function (g) { return { src: FIG + g + '.webp?v=4', t: 'DTR' }; });
-html += '<article class="case rv" id="dtr"><div class="case-hd"><div><h3 class="big-t">DTR</h3><p class="k">' + (EN ? 'Online shop for a clothing brand · designed in Figma' : 'Tienda online de una marca de ropa · diseñada en Figma') + '</p></div>' +
-  meta([['role', { es: 'UX/UI y prototipo en Figma', en: 'UX/UI and prototype in Figma' }], ['tools', 'Figma']]) + '</div>' +
-  '<div class="pr"><div class="big"><h4>' + (EN ? 'The brief' : 'El reto') + '</h4><p>' + (EN ? 'Design a complete online shop for an invented clothing brand.' : 'Diseñar una tienda online completa para una marca de ropa inventada.') + '</p></div>' +
-  '<div><h4>' + L(S.sol) + '</h4><p>' + (EN ? 'Home, collections, product, basket, favourites, checkout and login, all prototyped in Figma.' : 'Home, colecciones, producto, cesta, favoritos, checkout y login, todo prototipado en Figma.') + '</p></div><div></div></div>' +
-  '<div class="dtr-m"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>DTR · ' + (EN ? 'Figma prototype' : 'prototipo en Figma') + '</span></div><video muted playsinline loop preload="none" poster="' + V + 'dtr-inicio.webp" data-src="' + V + 'dtr-inicio.mp4"></video></div></div>' +
-  '<div class="dtr-g">' + DG.slice(0, 8).map(function (g, i) { return '<button type="button" class="pcard" data-lb="dtr" data-i="' + i + '"><span class="im"><img src="' + FIG + g + '.webp" alt="" loading="lazy"></span></button>'; }).join('') + '</div>' +
-  '<p class="case-ft"><button type="button" class="lnk" data-lb="dtr" data-i="0">' + (EN ? 'See all ' + DG.length + ' screens' : 'Ver las ' + DG.length + ' pantallas') + '</button><a href="https://www.figma.com/proto/O1BYlgEZKLjiQEM1RxontS/Web-Detroit?node-id=13-2&starting-point-node-id=534%3A1999" target="_blank" rel="noopener">' + (EN ? 'Open the prototype ↗' : 'Abrir el prototipo ↗') + '</a></p></article>';
+/* compacto: un avance como los demás, con las pantallas en el visor */
+html += '<article class="tz tz-w rv" id="dtr">' +
+  '<button type="button" class="tz-m" data-lb="dtr" data-i="0" aria-label="' + (EN ? 'See the ' + DG.length + ' screens' : 'Ver las ' + DG.length + ' pantallas') + '"><div class="br"><div class="br-bar"><i></i><i></i><i></i><span>DTR · ' + (EN ? 'Figma prototype' : 'prototipo en Figma') + '</span></div><video muted playsinline loop preload="none" poster="' + V + 'dtr-inicio.webp" data-src="' + V + 'dtr-inicio.mp4"></video></div></button>' +
+  '<div class="tz-t"><h3 class="tz-n">DTR</h3><p class="k">' + (EN ? 'Online shop for a clothing brand · designed in Figma' : 'Tienda online de una marca de ropa · diseñada en Figma') + '</p>' +
+  '<dl class="ps"><dt>' + (EN ? 'The brief' : 'El reto') + '</dt><dd>' + (EN ? 'Design a complete online shop for an invented clothing brand.' : 'Diseñar una tienda online completa para una marca de ropa inventada.') + '</dd>' +
+  '<dt>' + L(S.s1) + '</dt><dd>' + (EN ? 'Home, collections, product, basket, favourites, checkout and login, all prototyped in Figma.' : 'Home, colecciones, producto, cesta, favoritos, checkout y login, todo prototipado en Figma.') + '</dd></dl>' +
+  meta([['role', { es: 'UX/UI y prototipo en Figma', en: 'UX/UI and prototype in Figma' }], ['tools', 'Figma']]) +
+  '<p class="tz-b"><button type="button" class="btn p" data-lb="dtr" data-i="0">' + (EN ? 'See the ' + DG.length + ' screens' : 'Ver las ' + DG.length + ' pantallas') + '</button><a class="btn" href="https://www.figma.com/proto/O1BYlgEZKLjiQEM1RxontS/Web-Detroit?node-id=13-2&starting-point-node-id=534%3A1999" target="_blank" rel="noopener">' + (EN ? 'Open the prototype ↗' : 'Abrir el prototipo ↗') + '</a></p></div></article>';
 var XTRA = html.slice(CASES.map(function (c) { return CH[c.id]; }).join('').length); /* Claroscuro y DTR: se quedan como bloque en el inicio */
 var put = function (sel, h) { var e = $(sel); if (e) e.innerHTML = h; };
 
