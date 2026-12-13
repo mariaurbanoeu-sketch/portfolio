@@ -3,160 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Paula Urbano · Diseñadora y desarrolladora web</title>
-<meta name="description" content="Paula Urbano, diseñadora y desarrolladora web en Valencia. Diseño en Figma y programo a mano webs que mis clientes pueden gestionar solos.">
+<title>Paula Urbano · Diseño UX/UI y front-end</title>
+<meta name="description" content="Paula Urbano, diseño UX/UI y front-end en Valencia. Apps diseñadas en Figma con su investigación y webs programadas para clientes reales.">
 <meta name="theme-color" content="#FBF9F8">
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://paulaurbanog.com/">
-<link rel="alternate" hreflang="en" href="https://paulaurbanog.com/en/">
-<meta property="og:title" content="Paula Urbano · Diseñadora y desarrolladora web">
-<meta property="og:description" content="Diseño en Figma y programo a mano webs que mis clientes pueden gestionar solos. Valencia, España.">
+<meta property="og:title" content="Paula Urbano · Diseño UX/UI y front-end">
+<meta property="og:description" content="Apps diseñadas en Figma con su investigación y webs programadas para clientes reales. Valencia, España.">
 <meta property="og:image" content="https://paulaurbanog.com/og.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Paula Urbano, diseñadora y desarrolladora web.">
+<meta property="og:image:alt" content="Paula Urbano, diseño UX/UI y front-end.">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:url" content="https://paulaurbanog.com/">
 <meta property="og:type" content="website">
 <link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/v6.css?v=31">
-<script>(function(d){d.classList.add('js');try{var q=location.search.match(/[?&]lang=(en|es)/);if(q)localStorage.setItem('lang',q[1]);var L=localStorage.getItem('lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'es';if(!/^(es|ca|gl|eu)/i.test(L)){d.lang='en';d.classList.add('en','en-wait');setTimeout(function(){d.classList.remove('en-wait')},3000);document.write('<script src="js/en.js?v=41"><\/script>')}}catch(e){}try{var skip=/[?&]directo/.test(location.search)||sessionStorage.getItem('ld')||localStorage.getItem('pref')==='portfolio';if(!skip)d.classList.add('ld-on')}catch(e){}})(document.documentElement)</script>
-<script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/v6.js?v=27" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Roboto:wght@500&display=swap">
+<link rel="stylesheet" href="css/v7.css?v=7">
+<script>(function(d){try{var q=location.search.match(/[?&]lang=(en|es)/);if(q)localStorage.setItem('lang',q[1]);var L=localStorage.getItem('lang')||(navigator.languages&&navigator.languages[0])||navigator.language||'es';if(!/^(es|ca|gl|eu)/i.test(L)){d.lang='en'}}catch(e){}d.classList.add('js')})(document.documentElement)</script>
+<script src="js/vendor/lenis.min.js" defer></script><script src="js/v7.js?v=7" defer></script>
 </head>
 <body>
-<a class="skip" href="#webs">Saltar al contenido</a>
-
-<!-- carga: el código que se convierte en la web -->
-<div class="ld" id="ld">
-  <pre class="ld-code" aria-hidden="true"><code id="ldCode"></code></pre>
-  <button type="button" class="ld-skip" id="ldSkip">Saltar</button>
-</div>
+<a class="skip" href="#ux" data-t="skip">Saltar al contenido</a>
 
 <header class="hd" id="hd">
   <a class="hd-me" href="#top">Paula Urbano</a>
-  <nav class="hd-nav" aria-label="Secciones"><a href="#webs" data-roll>Webs</a><a href="#figma" data-roll>UX/UI</a><a href="#marca" data-roll>Marcas</a><a href="#sobre" data-roll>Sobre mí</a><a href="#hablemos" data-roll>Contacto</a></nav>
-  <p class="hd-r"><span class="hd-clk"><span>Valencia</span> <time id="clock" data-nt>--:--</time></span><button type="button" class="hd-lang" id="lang" data-nt>EN</button></p>
+  <nav class="hd-nav" aria-label="Secciones">
+    <a data-roll href="#ux">UX/UI</a>
+    <a data-roll href="#web" data-t="nWeb">Desarrollo web</a>
+    <a data-roll href="#perfil" data-t="nPerfil">Perfil</a>
+    <a data-roll href="#contacto" data-t="nContacto">Contacto</a>
+  </nav>
+  <div class="hd-r">
+    <a class="hd-cv" href="Paula-Urbano-CV.pdf" data-cv>CV</a>
+    <button type="button" class="hd-lang" id="lang" aria-label="English">EN</button>
+  </div>
 </header>
 
 <main id="main">
-  <!-- portada: lo diseño, lo programo, funciona -->
+  <!-- portada: una pantalla real se monta pieza a pieza -->
   <section class="hero" id="top" aria-labelledby="heroT">
-    <div class="hero-top">
-      <h1 class="hero-h" id="heroT"><span class="ln"><span style="--k:0">Diseño webs</span></span><span class="ln"><span style="--k:1">y después</span></span><span class="ln"><span style="--k:2">las programo.</span></span></h1>
-      <div class="hero-side">
-        <p class="hero-lead">Del Figma al código y del código a una web que el cliente gestiona solo. Todo hecho por mí.</p>
-        <p class="hero-av">Acepto nuevos proyectos</p>
-        <p class="hero-go"><a class="lnk" href="#webs">Diseño y programo webs</a><a class="lnk" href="#figma">Diseño UX/UI</a></p>
-      </div>
+    <div class="hero-t">
+      <h1 id="heroT"><span class="ln"><span style="--k:0" data-t="h1a">Diseño UX/UI</span></span><span class="ln"><span style="--k:1" data-t="h1b">y front-end</span></span></h1>
+      <p class="hero-sub" data-t="heroSub">Apps diseñadas en Figma, con su investigación, y webs programadas para clientes reales.</p>
+      <p class="btns"><a class="btn p" href="#ux" data-t="bProj">Ver proyectos</a><a class="btn" href="Paula-Urbano-CV.pdf" data-cv>CV</a></p>
+      <div class="pj"><p class="pj-l" data-t="onScreen">En pantalla</p><div class="th" id="th"></div><a class="cs" id="cs" href="#justo" data-t="seeCase">Ver el caso ↓</a></div>
     </div>
-    <div class="hx">
-      <div class="hx-stage" id="hxStage" aria-hidden="true">
-        <div class="hx-w hx-fig">
-          <p class="hx-step">Lo diseño en Figma</p>
-          <div class="hx-bar"><span class="hx-ttl" id="hxFigT">Nails by MelyG / Portada</span></div>
-          <div class="hx-fig-in">
-            <ul class="hx-layers"><li>Portada</li><li class="i1">Nav</li><li class="i1">Hero</li><li class="i2 on">Título</li><li class="i2">Botón</li><li class="i2">Foto</li><li class="i1">Pie</li></ul>
-            <div class="hx-canvas"><span class="hx-fname">Portada</span><div class="hx-frame"><img id="hxFigI" src="img/nails-d.webp?v=2" alt="" width="1200" height="750" decoding="async"><i class="hx-sel"><b></b><b></b><b></b><b></b></i></div></div>
-          </div>
-        </div>
-        <div class="hx-w hx-code">
-          <p class="hx-step">Lo programo</p>
-          <div class="hx-bar"><span class="hx-ttl" id="hxCodeT">hero.html</span></div>
-          <pre class="hx-pre"><code id="hxCode"></code></pre>
-        </div>
-        <div class="hx-w hx-web">
-          <p class="hx-step">Y funciona: el cliente la gestiona solo</p>
-          <div class="hx-bar hx-bbar"><span class="hx-dots"><i></i><i></i><i></i></span><span class="hx-url" id="hxUrl">nailsbymelyg.com</span></div>
-          <div class="hx-site"><img id="hxWebI" src="img/nails-d.webp?v=2" alt="" width="1200" height="750" decoding="async"><img id="hxWebI2" src="img/nails-d.webp?v=2" alt="" width="1200" height="750" decoding="async"><i class="hx-prog" id="hxProg"><b></b></i></div>
-        </div>
+    <div class="stg" id="stg" aria-hidden="true">
+      <div class="dev" id="dev">
+        <div class="shd" id="shd"></div>
+        <div class="ph"><div class="scr"><div class="base" id="base"></div><div class="full" id="full"></div><video id="vd" muted playsinline loop preload="none"></video></div></div>
       </div>
-      <div class="hx-pick" role="group" aria-label="Elige una web">
-        <button type="button" class="on" data-i="0"><span>Nails by MelyG</span><i></i></button>
-        <button type="button" data-i="1"><span>Kronox</span><i></i></button>
-        <button type="button" data-i="2"><span>Nácar Estilismo</span><i></i></button>
-      </div>
+      <div class="lay" id="lay"></div>
+      <div class="stp" id="stp"><span data-t="sColor">Color</span><i></i><span data-t="sType">Tipografía</span><i></i><span data-t="sComp">Componentes</span><i></i><span><span data-t="sScreen">Pantalla</span> <em id="pe"></em></span></div>
     </div>
   </section>
 
-  <!-- lo principal: webs reales -->
-  <section class="sec webs" id="webs" aria-labelledby="websT">
-    <div class="sec-h"><h2 id="websT">Webs</h2><p>Diseñadas y programadas por mí, de Figma al código</p></div>
-    <div id="pjWebs"></div>
+  <section class="sec" id="ux" aria-labelledby="uxT">
+    <div class="sec-h"><h2 id="uxT">UX/UI</h2><p data-t="uxSub">Del problema a la pantalla: investigación, flujos, wireframes y prototipo en Figma.</p></div>
+    <div id="cases"></div>
   </section>
 
-  <section class="sec figma" id="figma" aria-labelledby="figmaT">
-    <div class="sec-h sm"><h2 id="figmaT">UX/UI</h2><p>Apps y tiendas que investigo y diseño en Figma</p></div>
-    <div class="row3" id="pjFigma"></div>
+  <section class="sec" id="web" aria-labelledby="webT">
+    <div class="sec-h"><h2 id="webT" data-t="nWeb">Desarrollo web</h2><p data-t="webSub">Diseñadas en Figma y programadas en HTML, CSS y JavaScript.</p></div>
+    <div id="webs"></div>
   </section>
 
-  <section class="sec marca" id="marca" aria-labelledby="marcaT">
-    <div class="sec-h sm"><h2 id="marcaT">También hago marca</h2></div>
-    <div class="row3" id="pjMarca"></div>
+  <section class="sec" id="estilo" aria-labelledby="eT">
+    <div class="sec-h"><h2 id="eT" data-t="nEst">A su estilo</h2><p data-t="estSub">Webs para creativos: cada una se parece a la persona que la firma.</p></div>
+    <div class="duo" id="duo"></div>
   </section>
 
-  <section class="sec about" id="sobre" aria-labelledby="aboutT">
-    <div class="sec-h"><h2 id="aboutT">Sobre mí</h2></div>
-    <div class="about-g">
-      <figure class="about-ph"><img src="img/paula-bw.webp" alt="Paula Urbano" width="640" height="800" loading="lazy"></figure>
-      <div class="about-r">
-        <p class="about-say" id="say">Aprendí a programar porque quería que mis diseños salieran de Figma y funcionaran de verdad.</p>
-        <p class="about-txt">Estoy en el último año de Multimedia y Artes Digitales en la UCV y desde 2025 hago webs para clientes reales. Vivo en Valencia y hablo español e inglés.</p>
-        <dl class="about-tools">
-          <div><dt>Diseño</dt><dd>Figma, Illustrator, Photoshop, After Effects</dd></div>
-          <div><dt>Código</dt><dd>HTML, CSS, JavaScript, GSAP</dd></div>
-          <div><dt>Plataformas</dt><dd>Shopify, WordPress, Firebase</dd></div>
-          <div><dt>IA</dt><dd>Claude Code, ChatGPT, Gemini, Copilot, Krea</dd></div>
+  <section class="sec sec-m" id="marcas" aria-labelledby="mT">
+    <div class="sec-h sm"><h2 id="mT" data-t="nMarcas">Marcas</h2><p data-t="mSub">Identidad visual, de la base en diseño gráfico.</p></div>
+    <div class="brands" id="brands"></div>
+  </section>
+
+  <section class="sec perfil" id="perfil" aria-labelledby="pT">
+    <div class="sec-h"><h2 id="pT" data-t="nPerfil">Perfil</h2></div>
+    <div class="pf">
+      <figure class="pf-ph"><img src="img/paula-bw.webp" alt="Paula Urbano" width="640" height="800" loading="lazy"></figure>
+      <div class="pf-r">
+        <p class="pf-lead" id="say" data-t="pfLead">Diseño de interfaces con base en diseño gráfico, y el código para llevarlas a la web.</p>
+        <p class="pf-txt" data-t="pfTxt">Último curso de Multimedia y Artes Digitales en la Universidad Católica de Valencia, con fin previsto en junio de 2027. Desde 2025, webs para clientes reales: diseño en Figma, maquetación y temas de Shopify y WordPress.</p>
+        <dl class="pf-tools">
+          <div><dt>UX/UI</dt><dd data-t="tUx">Investigación, flujos, wireframes, prototipos, accesibilidad (WCAG) y Figma</dd></div>
+          <div><dt data-t="tCode">Código</dt><dd>HTML, CSS, JavaScript, GSAP, Git</dd></div>
+          <div><dt data-t="tPlat">Plataformas</dt><dd>Shopify, Liquid, WordPress, Firebase</dd></div>
+          <div><dt data-t="tGraf">Diseño gráfico</dt><dd>Illustrator, Photoshop, InDesign, After Effects</dd></div>
+          <div><dt data-t="tLang">Idiomas</dt><dd data-t="tLangV">Español nativo, inglés B2</dd></div>
         </dl>
-        <p class="about-links"><a class="btnw" href="Paula-Urbano-CV.pdf" download>Descargar CV ↓</a><a class="lnk ext" href="https://www.instagram.com/pauhtml._/" target="_blank" rel="noopener">Instagram ↗</a><a class="lnk ext" href="https://www.linkedin.com/in/paula-urbano-436619332" target="_blank" rel="noopener">LinkedIn ↗</a></p>
       </div>
     </div>
     <ul class="stats">
-      <li><span class="odo" data-n="7">7</span><span>webs en línea para clientes</span></li>
-      <li><span class="odo" data-n="2">2</span><span>idiomas: español e inglés</span></li>
-      <li><span class="odo" data-n="2025">2025</span><span>mis primeras webs para clientes</span></li>
+      <li><span class="odo" data-n="7">7</span><span data-t="st1">webs en línea para clientes</span></li>
+      <li><span class="odo" data-n="2">2</span><span data-t="st2">idiomas: español e inglés</span></li>
+      <li><span class="odo" data-n="2025">2025</span><span data-t="st3">primeras webs para clientes</span></li>
     </ul>
   </section>
 </main>
 
-<footer class="talk" id="hablemos" aria-labelledby="talkT">
-  <h2 class="talk-q" id="talkT">¿Tienes una web en mente?</h2>
-  <button type="button" class="mail" id="mail" data-nt aria-label="Copiar mi correo: mariaurbanoeu@gmail.com"><span class="mail-a">mariaurbanoeu</span><span class="mail-b">@gmail.com</span></button>
-  <p class="mail-h" id="mailH">Pulsa para copiarlo</p>
-  <div class="talk-links">
-    <a href="mailto:mariaurbanoeu@gmail.com" data-roll>Escribir un correo</a>
-    <a href="Paula-Urbano-CV.pdf" download data-roll>Descargar CV</a>
+<footer class="ft" id="contacto" aria-labelledby="cT">
+  <h2 id="cT" data-t="nContacto">Contacto</h2>
+  <button type="button" class="mail" id="mail" aria-label="Copiar el correo mariaurbanoeu@gmail.com"><span class="mail-a">mariaurbanoeu</span><span class="mail-b">@gmail.com</span></button>
+  <p class="mail-h" id="mailH" data-t="copy">Pulsa para copiarlo</p>
+  <div class="ft-links">
+    <a href="mailto:mariaurbanoeu@gmail.com" data-t="write" data-roll>Escribir un correo</a>
+    <a href="Paula-Urbano-CV.pdf" data-cv data-t="dlCv" data-roll>Descargar CV</a>
     <a href="https://www.linkedin.com/in/paula-urbano-436619332" target="_blank" rel="noopener" data-roll>LinkedIn</a>
     <a href="https://www.instagram.com/pauhtml._/" target="_blank" rel="noopener" data-roll>Instagram @pauhtml._</a>
-    <span class="talk-clock"><span>Valencia</span> <time data-nt class="clock2">--:--</time></span>
+    <span class="ft-clock">Valencia <time id="clock">--:--</time></span>
   </div>
-  <p class="talk-meta">Esta web en Lighthouse (escritorio): 100 en rendimiento, buenas prácticas y SEO. Carga en 0,2 s.</p>
 </footer>
 
-<!-- el caso, a pantalla completa -->
-<div class="case" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden>
-  <article class="case-p" data-lenis-prevent>
-    <header class="case-band">
-      <div class="case-bar"><button type="button" class="case-x" data-close><span>Cerrar</span> <i aria-hidden="true">✕</i></button><span class="case-n" id="shN" data-nt></span></div>
-      <p class="case-k" id="shK"></p>
-      <h2 class="case-t" id="shT"></h2>
-    </header>
-    <div class="case-hero" id="shHero"></div>
-    <div class="case-in">
-      <div class="sum" id="shSum"></div>
-      <div class="case-info"><dl class="case-meta" id="shMeta"></dl><p class="case-act" id="shAct"></p></div>
-      <div id="shBody"></div>
-    </div>
-    <button type="button" class="case-next" id="shNext"><span class="case-next-l">Siguiente proyecto</span><b id="shNextT"></b><span class="case-next-m" id="shNextM"></span></button>
-  </article>
-</div>
-
-<div class="fgb" id="fgb" aria-hidden="true"><div class="fgb-top"><span class="fgb-lg"><i></i><i></i><i></i></span><span class="fgb-file" id="fgbFile"></span><span class="fgb-sh">Compartir</span></div><div class="fgb-in"><aside class="fgb-side"><p>Capas</p><ul id="fgbLy"></ul></aside><div class="fgb-cv" id="fgbCv"></div></div></div>
-<div class="bld" id="bld" aria-hidden="true"><div class="bld-tab"><i></i><i></i><i></i><span id="bldTab"></span></div><pre class="bld-code"><code id="bldCode"></code></pre></div>
-<p class="pjc" id="pjc" aria-hidden="true"><span id="pjcN">01</span> / <span id="pjcA">08</span><b id="pjcT"></b></p>
+<dialog class="lb" id="lb" aria-label="Imagen ampliada">
+  <div class="lb-bar"><p class="lb-t" id="lbT"></p><span class="lb-n" id="lbN"></span><button type="button" class="lb-x" id="lbX" data-t="close">Cerrar</button></div>
+  <div class="lb-in" id="lbIn"></div>
+  <button type="button" class="lb-p" id="lbP" aria-label="Anterior">←</button><button type="button" class="lb-nx" id="lbNx" aria-label="Siguiente">→</button>
+</dialog>
 <p class="toast" id="toast" role="status" aria-live="polite"></p>
 </body>
 </html>
