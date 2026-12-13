@@ -556,12 +556,6 @@ html.ix-hold .hero *{animation-play-state:paused!important}
 .ix.out .ix-top{transform:translateY(-100%)}.ix.out .ix-side{transform:translateX(-100%)}
 .ix.out .ix-n,.ix.out .ix-sel,.ix.out .ix-skip,.ix.out .ix-cur{opacity:0;transition:opacity .2s}
 
-/* ---------- cristal líquido en los botones (como el de Apple: mismo color, borde con brillo) ---------- */
-.btn{position:relative;isolation:isolate;-webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);background:color-mix(in srgb,var(--bg) 22%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.08),0 8px 20px -12px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-.btn.p{background:color-mix(in srgb,var(--ink) 90%,transparent);border-color:color-mix(in srgb,var(--ink) 70%,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 1px rgba(0,0,0,.25),0 10px 24px -12px color-mix(in srgb,var(--ink) 70%,transparent)}
-.btn::before{content:"";position:absolute;inset:1px;z-index:-1;border-radius:inherit;background:radial-gradient(120% 90% at 28% 0%,rgba(255,255,255,.28),transparent 55%);opacity:.8;pointer-events:none;transition:opacity .25s}
-.btn:active{transform:scale(.96)}
-.btn:active::before{opacity:1}
 .cc-pic{display:none}
 
 /* ---------- móvil: inicio corto (unas 8 pantallas) ---------- */
