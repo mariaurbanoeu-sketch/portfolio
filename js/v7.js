@@ -17,7 +17,7 @@ var D = {
   sColor: 'Colour', sType: 'Type', sComp: 'Components', sScreen: 'Screen',
   uxSub: 'From the problem to the screen: research, flows, wireframes and prototype in Figma.',
   webSub: 'Designed in Figma and coded in HTML, CSS and JavaScript.',
-  nEst: 'In their style', estSub: 'Websites for creatives: each one looks like the person who signs it.',
+  nEst: 'For creatives', estSub: 'Made-to-measure portfolios: each one looks like the person who signs it.',
   mSub: 'Visual identity, from a background in graphic design.',
   st1: 'live websites for clients', st2: 'languages: Spanish and English', st3: 'first websites for clients',
   pfLead: 'Interface design with a background in graphic design, and the code to take it to the web.',
@@ -169,7 +169,7 @@ var WEBS = [
           { es: 'Panel con pestañas sencillas que también se usa desde el móvil.', en: 'A panel with simple tabs that also works on a phone.' }],
     lh: [[100, { es: 'Accesibilidad', en: 'Accessibility' }], [96, { es: 'Buenas prácticas', en: 'Best practices' }], [100, 'SEO']] },
   { id: 'cebritart', name: 'Cebritart', vid: 'cebritart-portada-d', host: 'cebritart.com', url: 'https://cebritart.com/', link: 'site',
-    kind: { es: 'Web de un ilustrador fallero', en: 'Website for a Fallas illustrator' },
+    kind: { es: 'Portfolio de un ilustrador fallero', en: 'Portfolio for a Fallas illustrator' },
     meta: [['client', 'Miguel Ruiz (@cebritart), València'], ['year', '2026'], ['role', { es: 'Diseño y desarrollo', en: 'Design and development' }], ['tools', 'HTML, CSS, JavaScript']],
     d: { es: 'Miguel Ruiz dibuja València a tinta y quiere ser artista fallero. Su web es su taller: la pared con sus láminas, el corcho con lo que se hizo viral, la capilla y una mesa para pintar sus dibujos.', en: 'Miguel Ruiz draws València in ink and wants to become a Fallas artist. His website is his studio: the wall with his prints, the corkboard with what went viral, the chapel and a table to paint his drawings.' },
     dec: [{ es: 'En la mesa de dibujo puedes colorear sus ilustraciones.', en: 'At the drawing table you can colour his illustrations.' },
@@ -835,7 +835,7 @@ if (document.readyState === 'complete') build(); else addEventListener('load', b
   });
   var on = function () { R.classList.toggle('mv', mq.matches); };
   on(); if (mq.addEventListener) mq.addEventListener('change', on);
-  /* carrusel de "A su estilo": puntos e inclinación según la posición */
+  /* carrusel de "Para creativos": puntos e inclinación según la posición */
   var duo = $('#duo');
   if (duo) {
     var dots = document.createElement('div'); dots.className = 'duo-dots'; dots.setAttribute('aria-hidden', 'true');
