@@ -122,23 +122,19 @@ var html = CASES.map(function (c) { return CH[c.id] = (function () {
 
 /* Claroscuro, con su prueba en vivo */
 LB['cc'] = [{ src: FIG + 'claroscuro-portada.jpg', t: 'Claroscuro' }, { src: FIG + 'claroscuro-antes.jpg', t: EN ? 'Before' : 'Antes' }, { src: FIG + 'claroscuro-despues.jpg', t: EN ? 'After' : 'Después' }];
-html += '<article class="case rv" id="claroscuro"><div class="case-hd"><div><h3 class="big-t">Claroscuro</h3><p class="k">' + (EN ? 'Figma plugin · design and code' : 'Plugin de Figma · diseño y código') + '</p></div>' +
-  meta([['year', '2026'], ['role', { es: 'Idea, diseño y código del plugin', en: 'Idea, design and code of the plugin' }], ['tools', 'Figma Plugin API, TypeScript']]) + '</div>' +
-  '<div class="pr"><div class="big"><h4>' + L(S.prob) + '</h4><p>' + (EN ? 'Contrast checkers tell you what fails, but not how to fix it.' : 'Los revisores de contraste te dicen qué falla, pero no cómo arreglarlo.') + '</p></div>' +
-  '<div><h4>' + L(S.sol) + '</h4><p>' + (EN ? 'A plugin that checks every text, suggests the closest colour that passes WCAG and applies it in one click.' : 'Un plugin que revisa todos los textos, propone el color más parecido que pasa WCAG y lo cambia con un clic.') + '</p></div>' +
-  '<div><h4>' + (EN ? 'Used in' : 'Usado en') + '</h4><p>' + (EN ? 'Doctor\'s appointments, unaided: on the home screen 3 of 14 texts failed, and now they all pass.' : 'Cita previa sin ayuda: en la pantalla de inicio fallaban 3 de 14 textos y ahora pasan todos.') + '</p></div></div>' +
-  '<div class="cc"><div><p class="dec-h">' + L(S.dec) + '</p><ul class="dec">' + [
-    EN ? 'It keeps the colour\'s hue: it only makes it lighter or darker, just enough.' : 'Mantiene el tono del color: solo lo aclara u oscurece lo justo.',
-    EN ? 'If the text cannot change any more, it suggests a new background.' : 'Si el texto no puede cambiar más, propone un fondo nuevo.',
-    EN ? 'If the colour comes from a style or a variable, it does not touch it: it tells you where to change it.' : 'Si el color viene de un estilo o una variable, no lo toca: te dice dónde cambiarlo.',
-    EN ? 'In Spanish and English, with what AA and AAA mean explained in the panel.' : 'En español y en inglés, con lo que significan AA y AAA explicado en el panel.'
-  ].map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
-  '<div class="proc-g" style="margin-top:2rem;grid-template-columns:repeat(3,1fr)">' + LB.cc.map(function (g, i) { return '<button type="button" class="pcard" data-lb="cc" data-i="' + i + '"><span class="im"><img src="' + g.src + '" alt="" loading="lazy"></span><b>' + esc(g.t) + '</b></button>'; }).join('') + '</div></div>' +
-  '<div class="cc-demo" id="cc"><h4>' + (EN ? 'Try the idea: pick two colours' : 'Prueba la idea: elige dos colores') + '</h4>' +
+/* compacto: la prueba en vivo hace de imagen; antes y después, en el visor */
+html += '<article class="tz rv" id="claroscuro">' +
+  '<div class="tz-m cc-m"><div class="cc-demo" id="cc"><h4>' + (EN ? 'Try the idea: pick two colours' : 'Prueba la idea: elige dos colores') + '</h4>' +
   '<div class="cc-prev" id="ccPrev"><b>' + (EN ? 'Book an appointment' : 'Pedir cita') + '</b><span>' + (EN ? 'With your GP or your nurse' : 'Con tu médico o tu enfermera') + '</span></div>' +
   '<div class="cc-ctl"><label><input type="color" id="ccF" value="#8a8f98"> ' + (EN ? 'Text' : 'Texto') + ' <code id="ccFv"></code></label><label><input type="color" id="ccB" value="#ffffff"> ' + (EN ? 'Background' : 'Fondo') + ' <code id="ccBv"></code></label></div>' +
   '<div class="cc-res"><span class="cc-ratio" id="ccR"></span><span class="cc-bd" id="ccAA">AA</span><span class="cc-bd" id="ccAAA">AAA</span><button type="button" class="cc-fix" id="ccFix">' + (EN ? 'Suggest a colour' : 'Proponer color') + '</button></div>' +
-  '<p class="cc-note">' + (EN ? 'Same approach as the plugin: keep the hue and change only the lightness, as little as possible, until it reaches 4.5:1.' : 'Misma idea que el plugin: mantener el tono y cambiar solo la luminosidad, lo mínimo, hasta llegar a 4,5:1.') + '</p></div></div></article>';
+  '<p class="cc-note">' + (EN ? 'Same approach as the plugin: keep the hue and change only the lightness, as little as possible, until it reaches 4.5:1.' : 'Misma idea que el plugin: mantener el tono y cambiar solo la luminosidad, lo mínimo, hasta llegar a 4,5:1.') + '</p></div></div>' +
+  '<div class="tz-t"><h3 class="tz-n">Claroscuro</h3><p class="k">' + (EN ? 'Figma plugin · design and code' : 'Plugin de Figma · diseño y código') + '</p>' +
+  '<dl class="ps"><dt>' + L(S.p1) + '</dt><dd>' + (EN ? 'Contrast checkers tell you what fails, but not how to fix it.' : 'Los revisores de contraste te dicen qué falla, pero no cómo arreglarlo.') + '</dd>' +
+  '<dt>' + L(S.s1) + '</dt><dd>' + (EN ? 'A plugin that checks every text, suggests the closest colour that passes WCAG and applies it in one click.' : 'Un plugin que revisa todos los textos, propone el color más parecido que pasa WCAG y lo cambia con un clic.') + '</dd>' +
+  '<dt>' + (EN ? 'Used in' : 'Usado en') + '</dt><dd>' + (EN ? 'Doctor\'s appointments: on the home screen 3 of 14 texts failed, and now they all pass.' : 'Cita previa: en la pantalla de inicio fallaban 3 de 14 textos y ahora pasan todos.') + '</dd></dl>' +
+  meta([['year', '2026'], ['role', { es: 'Idea, diseño y código del plugin', en: 'Idea, design and code of the plugin' }], ['tools', 'Figma Plugin API, TypeScript']]) +
+  '<p class="tz-b"><button type="button" class="btn p" data-lb="cc" data-i="1">' + (EN ? 'See before and after' : 'Ver antes y después') + '</button></p></div></article>';
 /* DTR: tienda online en Figma */
 var DG = ['dtr-home', 'dtr-coleccion', 'dtr-producto', 'dtr-editorial', 'dtr-menu', 'dtr-hoodies', 'dtr-jersey', 'dtr-jeans', 'dtr-cesta', 'dtr-favoritos', 'dtr-checkout', 'dtr-buscar', 'dtr-login', 'dtr-perfil'];
 LB['dtr'] = DG.map(function (g) { return { src: FIG + g + '.webp?v=4', t: 'DTR' }; });
