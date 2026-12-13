@@ -22,7 +22,7 @@ var D = {
   st1: 'live websites for clients', st2: 'languages: Spanish and English', st3: 'first websites for clients',
   pfLead: 'Interface design with a background in graphic design, and the code to take it to the web.',
   pfTxt: 'Final year of Multimedia and Digital Arts at the Universidad Católica de Valencia, expected to finish in June 2027. Since 2025, websites for real clients: design in Figma, front-end, and Shopify and WordPress themes.',
-  tUx: 'Research, flows, wireframes, prototypes, accessibility (WCAG) and Figma', tCode: 'Code', tPlat: 'Platforms', tGraf: 'Graphic design', tLang: 'Languages', tLangV: 'Spanish (native), English (B2)',
+  tUx: 'Research, flows, wireframes, prototypes, accessibility (WCAG) and Figma', tCode: 'Code', tPlat: 'Platforms', tGraf: 'Graphic design', tLang: 'Languages', tIA: 'AI', tLangV: 'Spanish (native), English (B2)',
   allP: '← All projects',
   copy: 'Click to copy it', write: 'Write an email', dlCv: 'Download CV', close: 'Close'
 };
@@ -124,7 +124,7 @@ var html = CASES.map(function (c) { return CH[c.id] = (function () {
 LB['cc'] = [{ src: FIG + 'claroscuro-portada.jpg', t: 'Claroscuro' }, { src: FIG + 'claroscuro-antes.jpg', t: EN ? 'Before' : 'Antes' }, { src: FIG + 'claroscuro-despues.jpg', t: EN ? 'After' : 'Después' }];
 /* compacto: la prueba en vivo hace de imagen; antes y después, en el visor */
 html += '<article class="tz rv" id="claroscuro">' +
-  '<div class="tz-m cc-m"><div class="cc-demo" id="cc"><h4>' + (EN ? 'Try the idea: pick two colours' : 'Prueba la idea: elige dos colores') + '</h4>' +
+  '<div class="tz-m cc-m"><img class="cc-pic" src="img/cc-demo-m.webp" alt="" loading="lazy"><div class="cc-demo" id="cc"><h4>' + (EN ? 'Try the idea: pick two colours' : 'Prueba la idea: elige dos colores') + '</h4>' +
   '<div class="cc-prev" id="ccPrev"><b>' + (EN ? 'Book an appointment' : 'Pedir cita') + '</b><span>' + (EN ? 'With your GP or your nurse' : 'Con tu médico o tu enfermera') + '</span></div>' +
   '<div class="cc-ctl"><label><input type="color" id="ccF" value="#8a8f98"> ' + (EN ? 'Text' : 'Texto') + ' <code id="ccFv"></code></label><label><input type="color" id="ccB" value="#ffffff"> ' + (EN ? 'Background' : 'Fondo') + ' <code id="ccBv"></code></label></div>' +
   '<div class="cc-res"><span class="cc-ratio" id="ccR"></span><span class="cc-bd" id="ccAA">AA</span><span class="cc-bd" id="ccAAA">AAA</span><button type="button" class="cc-fix" id="ccFix">' + (EN ? 'Suggest a colour' : 'Proponer color') + '</button></div>' +
@@ -819,5 +819,56 @@ if (document.readyState === 'complete') build(); else addEventListener('load', b
   $('.ix-skip', ui).addEventListener('click', grow);
   ui.addEventListener('click', grow);
   addEventListener('keydown', function k(e) { if (e.key === 'Escape' || e.key === 'Enter') { removeEventListener('keydown', k); grow(); } });
+})();
+
+/* ---------- móvil: movimiento (avances, parallax, carrusel, cabecera, marcas) ---------- */
+(function () {
+  var mq = matchMedia('(max-width:760px)');
+  if (reduce || PAGE) return;
+  var R = document.documentElement;
+  /* nombres de los avances: letra a letra, sin romper palabras */
+  $$('.tz-n a, .wp h3, .du h3').forEach(function (a) {
+    if (a.dataset.sp) return; a.dataset.sp = 1; var k = 0;
+    a.innerHTML = a.textContent.split(' ').map(function (w) {
+      return '<span class="mw">' + w.split('').map(function (c) { return '<span class="mc" style="--i:' + (k++) + '">' + esc(c) + '</span>'; }).join('') + '</span>';
+    }).join(' ');
+  });
+  var on = function () { R.classList.toggle('mv', mq.matches); };
+  on(); if (mq.addEventListener) mq.addEventListener('change', on);
+  /* carrusel de "A su estilo": puntos e inclinación según la posición */
+  var duo = $('#duo');
+  if (duo) {
+    var dots = document.createElement('div'); dots.className = 'duo-dots'; dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = $$('.du', duo).map(function () { return '<i></i>'; }).join('');
+    duo.parentNode.insertBefore(dots, duo.nextSibling);
+    var cards = $$('.du', duo), di = $$('i', dots);
+    var tilt = function () {
+      if (!mq.matches) { cards.forEach(function (c) { c.style.scale = c.style.rotate = ''; }); return; }
+      var mid = innerWidth / 2, best = 0, bd = 1e9;
+      cards.forEach(function (c, k) {
+        var r = c.getBoundingClientRect(), d = (r.left + r.width / 2 - mid) / r.width;
+        var a = Math.min(1, Math.abs(d));
+        c.style.scale = (1 - .08 * a).toFixed(3); c.style.rotate = (d * -2.5).toFixed(2) + 'deg';
+        if (Math.abs(d) < bd) { bd = Math.abs(d); best = k; }
+      });
+      di.forEach(function (x, k) { x.classList.toggle('on', k === best); });
+    };
+    duo.addEventListener('scroll', function () { requestAnimationFrame(tilt); }, { passive: true });
+    addEventListener('resize', tilt); tilt();
+  }
+  /* parallax suave de las imágenes y cabecera que se encoge al bajar */
+  var media = $$('.tz-m > *, .wp-m > *, .du .br'), lastY = scrollY, tick = false;
+  var frame = function () {
+    tick = false; if (!mq.matches) return;
+    var vh = innerHeight;
+    media.forEach(function (m) {
+      var r = m.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+      var d = (r.top + r.height / 2 - vh / 2) / vh;
+      m.style.translate = '0 ' + (d * -18).toFixed(1) + 'px';
+    });
+    var y = scrollY; hd.classList.toggle('sm', y > 120 && y > lastY); lastY = y;
+  };
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+  frame();
 })();
 })();
