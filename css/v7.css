@@ -384,3 +384,27 @@ html.lenis,html.lenis body{scroll-behavior:auto;height:auto}
 .dtr-g .im{aspect-ratio:4/3}
 .lnk{border:0;background:none;padding:0;font-weight:500;text-decoration:underline;cursor:zoom-in}
 @media (max-width:600px){.dtr-g{grid-template-columns:1fr 1fr}}
+
+/* textos por líneas */
+.ls .sl{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.ls .sl>span{display:block;transform:translateY(105%);transition:transform .95s var(--ease);transition-delay:calc(var(--l) * 90ms + 80ms)}
+.ls.in .sl>span{transform:none}
+/* detalles al pasar el ratón */
+.ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;padding-bottom:2px}
+.ul:hover{animation:ul .75s var(--ease)}
+@keyframes ul{0%{background-position:100% 100%;background-size:100% 1.5px}45%{background-position:100% 100%;background-size:0 1.5px}55%{background-position:0 100%;background-size:0 1.5px}100%{background-position:0 100%;background-size:100% 1.5px}}
+.ar{display:inline-block;transition:transform .45s var(--ease)}
+.ul:hover .ar-u{transform:translate(3px,-3px)}
+.ul:hover .ar-d{transform:translateY(4px)}
+.ul:hover .ar-r{transform:translateX(4px)}
+.mag{transform:translate(var(--mx,0px),var(--my,0px))!important;transition:transform .6s var(--ease),background .3s,color .3s,border-color .3s,opacity .2s}
+.mag.mv{transition:transform .15s linear,background .3s,color .3s,border-color .3s,opacity .2s}
+@media (hover:hover) and (pointer:fine){
+  .pcard,.bt{transition:transform .5s var(--ease)}
+  .pcard:hover,.js .proc-g.in .pcard:hover,.bt:hover,.js .bt.rv.in:hover{transform:translateY(-6px)}
+  .pcard:hover img{transform:scale(1.06) translate(calc(var(--px,0) * -8px),calc(var(--py,0) * -8px));transition:transform .4s var(--ease)}
+  .bt:hover .lgo{transform:scale(1.03) translate(calc(var(--px,0) * 6px),calc(var(--py,0) * 6px))}
+  .bt .tl{transition:box-shadow .5s var(--ease)}
+  .bt:hover .tl{box-shadow:0 22px 40px -24px rgba(0,0,0,.45)}
+}
+@media (prefers-reduced-motion:reduce){.ls .sl>span{transform:none}.mag{transform:none!important}}

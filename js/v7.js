@@ -545,6 +545,46 @@ addEventListener('keydown', function (e) {
   if (!live || lb.open || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === 'ArrowRight') go((cur + 1) % P.length); if (e.key === 'ArrowLeft') go((cur + P.length - 1) % P.length);
 });
+/* textos por líneas: cada párrafo entra línea a línea con una máscara, como los títulos */
+(function () {
+  if (reduce) return;
+  var SEL = '.sec-h p, .case-hd .k, .wp .k, .wp .d, .du .k, .du .d, .pf-txt, .cc p, .cc-note, .dec-h, .gal-h, .proc-h, .hero-sub';
+  var els = $$(SEL).filter(function (e) { return !e.children.length && e.textContent.trim().length > 0; });
+  var lio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); lio.unobserve(e.target); } }); }, { threshold: .2, rootMargin: '0px 0px -8% 0px' });
+  var split = function (el) {
+    var txt = el.dataset.txt || el.textContent; el.dataset.txt = txt;
+    el.innerHTML = txt.trim().split(/\s+/).map(function (w) { return '<span class="lw">' + esc(w) + '</span>'; }).join(' ');
+    var lines = [], top = null;
+    $$('.lw', el).forEach(function (w) { var t = w.offsetTop; if (top === null || Math.abs(t - top) > 3) { lines.push([]); top = t; } lines[lines.length - 1].push(w.textContent); });
+    el.innerHTML = lines.map(function (l, i) { return '<span class="sl"><span style="--l:' + i + '">' + esc(l.join(' ')) + '</span></span>'; }).join(' ');
+    el.setAttribute('aria-label', txt);
+  };
+  els.forEach(function (el) { el.classList.add('ls'); if (el.classList.contains('hero-sub')) el.classList.add('in'); split(el); if (!el.classList.contains('in')) lio.observe(el); });
+  var lw2 = innerWidth, rt;
+  addEventListener('resize', function () { if (innerWidth === lw2) return; lw2 = innerWidth; clearTimeout(rt); rt = setTimeout(function () { els.forEach(split); }, 200); });
+})();
+
+/* detalles al pasar el ratón (solo con ratón): botones que se acercan al cursor, subrayado que se dibuja, flechas que se mueven y tarjetas que siguen al cursor */
+(function () {
+  if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  $$('.case-ft a, .case-ft .lnk, a.cs').forEach(function (a) {
+    a.classList.add('ul');
+    var t = a.lastChild;
+    if (t && t.nodeType === 3) { var m = t.nodeValue.match(/^(.*?)\s*([↗↓→])\s*$/); if (m) { t.nodeValue = m[1] + ' '; var ar = document.createElement('span'); ar.className = 'ar ar-' + (m[2] === '↓' ? 'd' : m[2] === '→' ? 'r' : 'u'); ar.textContent = m[2]; a.appendChild(ar); } }
+  });
+  $$('.btn, .hd-cv, .hd-lang, .ft-links a, .lb-x').forEach(function (b) {
+    b.classList.add('mag');
+    b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(), dx = (e.clientX - r.left - r.width / 2) / r.width, dy = (e.clientY - r.top - r.height / 2) / r.height; b.style.setProperty('--mx', (dx * 10).toFixed(1) + 'px'); b.style.setProperty('--my', (dy * 8).toFixed(1) + 'px'); b.classList.add('mv'); });
+    b.addEventListener('pointerleave', function () { b.classList.remove('mv'); b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+  });
+  var cardSel = '.pcard, .bt, .scr-g button, .dtr-g .pcard';
+  document.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest(cardSel); if (!c) return;
+    var r = c.getBoundingClientRect(); c.style.setProperty('--px', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(2)); c.style.setProperty('--py', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(2));
+  }, { passive: true });
+  document.addEventListener('pointerout', function (e) { var c = e.target.closest && e.target.closest(cardSel); if (c && !c.contains(e.relatedTarget)) { c.style.setProperty('--px', 0); c.style.setProperty('--py', 0); } });
+})();
+
 /* perfil (como en la web anterior): las palabras se enfocan con el scroll, la foto se acerca y los números ruedan */
 (function () {
   var say = document.getElementById('say');
