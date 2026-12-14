@@ -21,7 +21,7 @@ var D = {
   mSub: 'Visual identity, from a background in graphic design.',
   st1: 'live websites for clients', st2: 'languages: Spanish and English', st3: 'first websites for clients',
   pfLead: 'Interface design with a background in graphic design, and the code to take it to the web.',
-  pfTxt: 'Final year of Multimedia and Digital Arts at the Universidad Católica de Valencia, expected to finish in June 2027. Since 2025, websites for real clients: design in Figma, front-end, and Shopify and WordPress themes.',
+  pfTxt: 'Final year of Multimedia and Digital Arts at the Universidad Católica de Valencia, expected to finish in June 2027. Since 2025, websites for real clients, 7 of them already live: design in Figma, front-end, and Shopify and WordPress themes.',
   tUx: 'Research, flows, wireframes, prototypes, accessibility (WCAG) and Figma', tCode: 'Code', tPlat: 'Platforms', tGraf: 'Graphic design', tLang: 'Languages', tIA: 'AI', tLangV: 'Spanish (native), English (B2)',
   allP: '← All projects',
   copy: 'Click to copy it', write: 'Write an email', dlCv: 'Download CV', close: 'Close'
@@ -280,12 +280,71 @@ function webCase(w) {
 }
 put('#cases', CASES.map(function (c) { return teaser(c, 0); }).join('') + XTRA);
 put('#webs', WEBS.map(function (w) { return TZ[w.id] ? teaser(w, 1) : WFULL(w); }).join(''));
+/* ---------- páginas de caso v8 (como el Figma «Caso · … »): un solo papel, filas con etiqueta a la izquierda ---------- */
+function case8(c, w, nx) {
+  var o = c || w, id = o.id, T = function (es, en) { return EN ? en : es; };
+  var LBL = { client: T('Cliente', 'Client'), year: T('Año', 'Year'), role: T('Rol', 'Role'), tools: T('Herramientas', 'Tools') };
+  var andY = function (v) { var a = L(v).split(/,\s*/); return a.length > 1 ? a.slice(0, -1).join(', ') + (EN ? ' and ' : ' y ') + a[a.length - 1] : a[0]; };
+  var spec = '<dl class="c8-f">' + o.meta.map(function (r) { return '<div><dt>' + LBL[r[0]] + '</dt><dd>' + esc(r[0] === 'tools' ? andY(r[1]) : L(r[1])) + '</dd></div>'; }).join('') + '</dl>';
+  var vid = function (v, cls) { return '<video class="' + (cls || '') + '" muted playsinline loop preload="none" poster="' + v + '.webp" data-src="' + v + '.mp4"></video>'; };
+  var row = function (lbl, body, cls, o2) { return '<section class="c8-r ' + (cls || '') + '" style="--o:' + (o2 || 0) + '"><h2 class="c8-l">' + lbl + '</h2>' + body + '</section>'; };
+  var rail = function (items, n, lbl) { return '<div class="c8-c c8-m"><div class="rail" data-n="' + n + '" tabindex="0" role="group" aria-label="' + esc(lbl) + '">' + items + '</div><p class="rail-c" aria-hidden="true"><span>' + T('Desliza', 'Swipe') + '</span><b><i>1</i> / ' + n + '</b></p></div>'; };
+  var KIND = { justo: { es: 'App para no tirar comida, diseñada en Figma', en: 'An app to stop wasting food, designed in Figma' } };
+  var NF = { justo: 1, kronox: 1, cita: 2, nails: 3 }[id] || 1;
+  var h = '<article class="c8 nf' + NF + '" id="' + id + '">';
+  if (c) {
+    h += '<header class="c8-hero"><div class="c8-hl"><h1 class="c8-n">' + esc(L(c.short || c.name)) + '</h1><p class="c8-k">' + esc(L(KIND[id] || c.kind)) + '</p>' + spec +
+      '<p class="c8-cta"><a class="c8-btn" href="' + c.figma + '" target="_blank" rel="noopener">' + T('Ver el prototipo en Figma ↗', 'See the prototype in Figma ↗') + '</a></p></div>' +
+      '<div class="c8-hm">' + phone(c.vid) + '</div></header>';
+    var P = {
+      justo: { q: { es: '“Siempre acabo tirando el queso y las verduras. No quiero planificar la semana, solo saber qué comprar hoy.”', en: '“I always end up throwing away the cheese and the vegetables. I do not want to plan the week, I just want to know what to buy today.”' },
+               by: { es: 'Fabi, 21 años, estudiante extranjera', en: 'Fabi, 21, an international student' } },
+      cita: { q: { es: 'Solo 3 de cada 10 personas de más de 65 años saben pedir cita por internet. En la app actual hay 9 pasos antes de ver un solo hueco libre.', en: 'Only 3 in 10 people over 65 can book an appointment online. The current app has 9 steps before showing a single free slot.' } }
+    }[id];
+    var INS = { cita: { es: 'Los datos que pide no los sabe casi nadie, como la fecha de emisión de la tarjeta, y el SMS obliga a salir de la app.', en: 'It asks for data almost nobody knows, such as the card\'s issue date, and the SMS forces you out of the app.' } }[id] || c.ins;
+    h += row(T('El problema', 'The problem'), '<div class="c8-c"><p class="c8-q">' + esc(L(P.q)) + '</p>' + (P.by ? '<p class="c8-by">' + esc(L(P.by)) + '</p>' : '') + '</div>', '', 1);
+    h += row(T('Lo que se descubrió', 'What I found'), '<div class="c8-c"><p class="c8-t">' + esc(L(INS)) + '</p></div>', '', 2);
+    if (c.steps) {
+      var ST = [['bienvenida', 'Bienvenida', 'Welcome'], ['tarjeta', 'Tarjeta', 'Card'], ['inicio', 'Inicio', 'Home'], ['quien', 'Con quién', 'Who with'], ['cuando', 'Cuándo', 'When'], ['hora', 'Hora', 'Time'], ['revisa', 'Revisa', 'Review'], ['cita', 'Cita', 'Booked']];
+      var nums = '<div class="nums" role="group" aria-label="' + T('Pasos para pedir cita: 12 hoy, 8 la primera vez, 6 después', 'Steps to book: 12 today, 8 the first time, 6 after that') + '">' +
+        '<span class="num was" style="--k:0" aria-hidden="true"><b>12</b><small>' + T('pasos en la app actual', 'steps in today\'s app') + '</small></span>' +
+        '<button type="button" class="num" style="--k:1" data-f="8" aria-pressed="true"><b>8</b><small>' + T('la primera vez', 'the first time') + '</small></button>' +
+        '<button type="button" class="num" style="--k:2" data-f="6" aria-pressed="false"><b>6</b><small>' + T('las siguientes', 'every time after') + '</small></button>' +
+        '<p class="nums-h">' + T('Pulsa 8 o 6: la tira enseña ese recorrido', 'Press 8 or 6: the strip shows that flow') + '</p></div>';
+      var items = ST.map(function (x, k) { return '<button type="button" class="r-i c8-st' + (k < 2 ? ' st1' : '') + '" data-lb="cita-s" data-i="' + k + '"><span class="c8-sl">' + T(x[1], x[2]) + '</span><img src="' + FIG + 'cita-' + x[0] + '.webp" alt="' + esc(T(x[1], x[2])) + '" loading="lazy" width="390" height="844"></button>'; }).join('');
+      h += row(T('La solución, paso a paso', 'The solution, step by step'), '<div class="c8-c">' + nums + '</div>' + rail(items, 8, T('Pasos de la cita', 'Booking steps')) +
+        '<p class="c8-c c8-note">' + T('Las siguientes veces ya te conoce: empiezas en Inicio y son 6 pasos.', 'After the first time it knows you: you start at Home and it takes 6 steps.') + '</p>', 'w c8-steps', 3);
+    } else h += row(T('La solución', 'The solution'), '<div class="c8-c"><p class="c8-t">' + esc(L(c.sol)) + '</p></div>', '', 3);
+    h += row(T('Decisiones de diseño', 'Design decisions'), '<ul class="c8-c c8-dec">' + c.dec.map(function (d) { return '<li>' + esc(L(d)) + '</li>'; }).join('') + '</ul>', '', 5);
+    h += row(T('Proceso en Figma', 'Process in Figma'), rail(c.proc.map(function (p, i) {
+      return '<button type="button" class="r-i c8-pc" data-lb="' + id + '-p" data-i="' + i + '"><img src="' + PR + p[0] + '-t.webp" alt="" loading="lazy"><b>' + esc(L(p[1])) + '</b><span>' + esc(L(p[2])) + '</span></button>'; }).join(''), c.proc.length, T('Proceso en Figma', 'Process in Figma')), 'w', 6);
+    if (!c.steps) h += row(T('Pantallas', 'Screens'), '<p class="c8-c c8-hint">' + T('Pulsa una para verla en grande', 'Click one to see it larger') + '</p>' + rail(c.scr.map(function (sc, i) {
+      return '<button type="button" class="r-i c8-sc" data-lb="' + id + '-s" data-i="' + i + '"><img src="' + FIG + sc + '.webp" alt="" loading="lazy" width="390" height="844"></button>'; }).join(''), c.scr.length, T('Pantallas', 'Screens')), 'w', 4);
+  } else {
+    var X = CP[id];
+    h += '<header class="c8-hero web"><div class="c8-hl"><h1 class="c8-n">' + esc(w.name) + '</h1><p class="c8-k">' + esc(L(w.kind)) + '</p>' + spec +
+      '<p class="c8-cta"><a class="c8-btn" href="' + w.url + '" target="_blank" rel="noopener">' + T('Ver la web ↗', 'Visit the website ↗') + '</a></p></div>' +
+      '<div class="c8-lh n' + w.lh.length + '"><p>' + T('Lighthouse, en móvil', 'Lighthouse, on mobile') + '</p><ul>' + w.lh.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + esc(L(x[1])) + '</span></li>'; }).join('') + '</ul></div></header>' +
+      '<div class="c8-cap" style="--o:1">' + vid(V + w.vid) + '</div>';
+    h += row(T('El problema', 'The problem'), '<div class="c8-c"><p class="c8-q s">' + esc(L(X.prob)) + '</p></div>', '', 2);
+    h += row(T('Cliente', 'Client'), '<div class="c8-c"><p class="c8-t r">' + esc(L(w.d)) + '</p></div>', '', 3);
+    h += row(T('La solución', 'The solution'), '<div class="c8-c"><p class="c8-t">' + esc(L(X.sol)) + '</p></div>', '', 4);
+    X.rows.forEach(function (r, k) {
+      h += '<section class="c8-r c8-pr" style="--o:' + (5 + k) + '"><div class="c8-pt"><h2 class="c8-l">' + T('Problema', 'Problem') + '</h2><p class="c8-p1">' + esc(L(r.p)) + '</p>' +
+        '<h3 class="c8-l">' + T('Solución', 'Solution') + '</h3><p class="c8-p2">' + esc(L(r.s)) + '</p></div><div class="c8-pm' + (r.m.length > 1 ? ' two' : '') + '">' +
+        r.m.map(function (m) { return vid(m.v, m.mob ? 'mob' : ''); }).join('') + '</div></section>';
+    });
+    if (X.more) h += row(T('Además', 'Also'), '<div class="c8-c c8-more">' + X.more.map(function (m) { return '<figure>' + vid(m.m[0].v) + '<figcaption>' + esc(L(m.s)) + '</figcaption></figure>'; }).join('') + '</div>', 'w', 9);
+    if (w.q) h += '<section class="c8-r c8-quote" style="--o:10"><blockquote><p>“' + esc(L(w.q[0])) + '”</p><cite>' + esc(w.q[1]) + '</cite></blockquote></section>';
+  }
+  h += '<nav class="c8-r c8-nx" style="--o:20" aria-label="' + T('Siguiente caso', 'Next case') + '"><p class="c8-l">' + T('Siguiente caso', 'Next case') + '</p><a href="' + SLUG[nx] + '/">' + esc(nameOf(nx)) + ' <span aria-hidden="true">→</span></a></nav>';
+  return h + '</article>';
+}
 if (PAGE) {
   var pc = CASES.filter(function (c) { return c.id === PAGE; })[0], pw = WEBS.filter(function (w) { return w.id === PAGE; })[0];
   var pk = ORDER.indexOf(PAGE), pv = ORDER[(pk + ORDER.length - 1) % ORDER.length], nx = ORDER[(pk + 1) % ORDER.length];
-  put('#cp', (pc ? CH[PAGE] : webCase(pw)) +
-    '<nav class="nx" aria-label="' + (EN ? 'Cases' : 'Casos') + '"><a href="' + SLUG[pv] + '/"><small>' + L(S.prev) + '</small><b>← ' + esc(nameOf(pv)) + '</b></a>' +
-    '<a class="r" href="' + SLUG[nx] + '/"><small>' + L(S.next) + '</small><b>' + esc(nameOf(nx)) + ' →</b></a></nav>');
+  root.classList.add('v8');
+  put('#cp', case8(pc, pw, nx));
   document.title = nameOf(PAGE) + ' · Paula Urbano';
 }
 
@@ -303,6 +362,105 @@ put('#brands', BR.map(function (b) {
   LB[b.id] = b.g.map(function (s) { return typeof s === 'string' ? { src: s, t: b.name, fit: 1 } : { vid: s.vid, t: b.name, fit: 1 }; });
   return '<button type="button" class="bt rv" data-lb="' + b.id + '" data-i="0"><span class="tl" style="--pb:' + b.pb + '"><img src="' + b.logo + '" alt="' + b.name + '"></span><b>' + b.name + ' · 2024</b><span>' + esc(L(b.k)) + '</span></button>';
 }).join(''));
+
+/* ---------- inicio v8: un proyecto = el problema + sus pantallas reales.
+   En escritorio, rejilla de 12 columnas; en móvil, cada proyecto cabe en una pantalla y sus pantallas se deslizan ---------- */
+if (!PAGE && $('#cases')) (function () {
+  var I = 'img/figma/';
+  /* r: [tipo, ruta, ancho, alto, dónde] · dónde: 'd' solo escritorio, 'm' solo móvil, nada = ambos */
+  var item = function (r) {
+    var cls = 'r-i' + (r[4] ? ' r-' + r[4] : '') + (r[2] > r[3] ? ' ls' : '') + (r[6] ? ' ' + r[6] : ''), st = ' style="aspect-ratio:' + r[2] + '/' + r[3] + '"';
+    if (r[0] === 'h') return '<figure class="' + cls + '"' + st + '>' + r[1] + '</figure>';
+    var m = r[0] === 'v' ? '<video muted playsinline loop preload="none" poster="' + r[1] + '.webp" data-src="' + r[1] + '.mp4" width="' + r[2] + '" height="' + r[3] + '"' + st + '></video>'
+      : '<img src="' + r[1] + '" alt="" loading="lazy" decoding="async" width="' + r[2] + '" height="' + r[3] + '"' + st + '>';
+    return '<figure class="' + cls + '">' + m + (r[5] ? '<figcaption>' + esc(L(r[5])) + '</figcaption>' : '') + '</figure>';
+  };
+  var rail = function (o) {
+    var n = o.r.filter(function (r) { return r[4] !== 'd'; }).length;
+    return '<div class="p8-m">' + (o.pre || '') + '<div class="rail" data-n="' + n + '" tabindex="0" role="group" aria-label="' + esc((EN ? 'Screens of ' : 'Pantallas de ') + L(o.n)) + '">' + o.r.map(item).join('') + '</div>' +
+      (n > 1 ? '<p class="rail-c" aria-hidden="true"><span>' + (EN ? 'Swipe' : 'Desliza') + '</span><b><i>1</i> / ' + n + '</b></p>' : '') + '</div>';
+  };
+  var spec = function (rows) { return '<dl class="p8-f">' + rows.map(function (r) { return '<div><dt>' + esc(L(r[0])) + '</dt><dd>' + esc(L(r[1])) + '</dd></div>'; }).join('') + '</dl>'; };
+  var lk = function (a, ext) { return '<a class="lk' + (ext ? ' lk2' : '') + '" href="' + a[0] + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(L(a[1])) + '</a>'; };
+  var proj = function (o) {
+    return '<article class="p8 ' + (o.c || '') + '" id="' + o.id + '">' +
+      '<header class="p8-h"><h3>' + (o.home ? '<a href="' + o.home + '">' + esc(L(o.n)) + '</a>' : esc(L(o.n))) + '</h3><p>' + esc(L(o.k)) + '</p></header>' +
+      (o.by ? '<blockquote class="p8-s"><p>' + esc(L(o.s)) + '</p><cite>' + esc(L(o.by)) + '</cite></blockquote>' : '<p class="p8-s">' + esc(L(o.s)) + '</p>') +
+      rail(o) +
+      '<div class="p8-b">' + (o.d ? '<p class="p8-d">' + esc(L(o.d)) + '</p>' : '') + (o.f ? spec(o.f) : '') + '</div>' +
+      '<p class="p8-l">' + o.l.map(function (a, i) { return lk(a, i > 0 || a[2]); }).join('') + '</p></article>';
+  };
+  var Y = { es: 'Año', en: 'Year' }, RO = { es: 'Rol', en: 'Role' }, TO = { es: 'Herramienta', en: 'Tool' }, HC = { es: 'Hecha con', en: 'Built with' };
+  var steps = '<div class="nums" role="group" aria-label="' + (EN ? 'Steps to book: 12 today, 8 the first time, 6 after that' : 'Pasos para pedir cita: 12 hoy, 8 la primera vez, 6 después') + '">' +
+    [['12', { es: 'pasos en la app actual', en: 'steps in today\'s app' }, 'x'], ['8', { es: 'la primera vez', en: 'the first time' }], ['6', { es: 'las siguientes', en: 'every time after' }]]
+      .map(function (n, i) { return n[2] ? '<span class="num was" style="--k:' + i + '" aria-hidden="true"><b>' + n[0] + '</b><small>' + esc(L(n[1])) + '</small></span>'
+        : '<button type="button" class="num" style="--k:' + i + '" data-f="' + n[0] + '" aria-pressed="' + (i === 1) + '"><b>' + n[0] + '</b><small>' + esc(L(n[1])) + '</small></button>'; }).join('') +
+    '<p class="nums-h">' + (EN ? 'Press 8 or 6 to see that flow' : 'Pulsa 8 o 6 para ver ese recorrido') + '</p></div>';
+  var UX = [
+    { id: 'justo', n: 'Justo', home: 'justo/', k: { es: 'App para no tirar comida, diseñada en Figma', en: 'An app to stop wasting food, designed in Figma' },
+      s: { es: '“Siempre acabo tirando el queso y las verduras.”', en: '“I always end up throwing away the cheese and the vegetables.”' }, by: { es: 'Fabi, 21 años, estudiante extranjera', en: 'Fabi, 21, an international student' },
+      d: TZ.justo.s, f: [[RO, { es: 'Investigación, UX/UI y prototipo', en: 'Research, UX/UI and prototype' }], [TO, 'Figma']],
+      r: [['i', I + 'justo-plato.webp', 390, 844], ['i', I + 'justo-cocinar.webp', 390, 844], ['i', I + 'justo-lista.webp', 390, 844, 'm'], ['i', I + 'justo-logros.webp', 390, 844, 'm']],
+      l: [['justo/', { es: 'Ver el caso de Justo', en: 'See the Justo case' }], [CASES[0].figma, { es: 'Prototipo en Figma', en: 'Prototype in Figma' }]] },
+    { id: 'cita', n: { es: 'Cita previa', en: 'Appointments' }, home: 'cita-previa/', c: 'rev', k: { es: 'Rediseño conceptual de GVA +Salut, diseñado en Figma', en: 'Concept redesign of GVA +Salut, designed in Figma' },
+      s: { es: 'Solo 3 de cada 10 mayores de 65 piden cita por internet.', en: 'Only 3 in 10 people over 65 book their appointments online.' },
+      d: { es: 'Se entra escaneando la tarjeta sanitaria, sin datos que nadie recuerda y sin SMS.', en: 'You sign in by scanning your health card, with no details nobody remembers and no SMS.' },
+      f: [[Y, '2026'], [RO, { es: 'Investigación, flujos, wireframes, diseño y prototipo', en: 'Research, flows, wireframes, design and prototype' }], [TO, 'Figma']], pre: steps,
+      r: [['bienvenida', 'Bienvenida', 'Welcome', 1], ['tarjeta', 'Tarjeta sanitaria', 'Health card', 1], ['inicio', 'Inicio', 'Home'], ['quien', 'Para quién', 'Who for'],
+        ['cuando', 'Cuándo', 'When'], ['hora', 'Hora', 'Time'], ['revisa', 'Revisa', 'Review'], ['cita', 'Cita pedida', 'Booked']]
+        .map(function (x) { return ['i', I + 'cita-' + x[0] + '.webp', 390, 844, '', { es: x[1], en: x[2] }, x[3] ? 'st1' : '']; }),
+      l: [['cita-previa/', { es: 'Ver el caso de Cita previa', en: 'See the Appointments case' }], [CASES[1].figma, { es: 'Prototipo en Figma', en: 'Prototype in Figma' }]] }
+  ];
+  var PAIR = [
+    { id: 'claroscuro', n: 'Claroscuro', c: 'sm', k: { es: 'Plugin de Figma, diseño y código', en: 'Figma plugin, design and code' },
+      s: { es: 'Cambia los textos que no pasan WCAG por el color más parecido que sí pasa.', en: 'It swaps every text that fails WCAG for the closest colour that passes.' },
+      r: [['h', '<div class="ccl" id="ccl"></div>', 1600, 1000, 'd'], ['i', I + 'claroscuro-portada.jpg', 1600, 1000, 'm']],
+      l: [['#', { es: 'Ver antes y después', en: 'See before and after' }]] },
+    { id: 'dtr', n: 'DTR', c: 'sm', k: { es: 'Tienda de ropa prototipada en Figma', en: 'A clothing shop prototyped in Figma' },
+      s: { es: 'De la home al checkout, en 14 pantallas.', en: 'From the home page to checkout, in 14 screens.' },
+      r: [['i', I + 'dtr-home.webp', 700, 1015], ['i', I + 'dtr-producto.webp', 700, 1015, 'm'], ['i', I + 'dtr-cesta.webp', 700, 1015, 'm'], ['i', I + 'dtr-checkout.webp', 700, 1015, 'm']],
+      l: [['#', { es: 'Ver las 14 pantallas', en: 'See the 14 screens' }], ['https://www.figma.com/proto/O1BYlgEZKLjiQEM1RxontS/Web-Detroit?node-id=13-2&starting-point-node-id=534%3A1999', { es: 'Prototipo en Figma', en: 'Prototype in Figma' }]] }
+  ];
+  var LH = 'Lighthouse';
+  var WB = [
+    { id: 'nails', n: 'Nails by MelyG', home: 'nails/', c: 'web', k: { es: 'Web con reservas para un estudio de uñas', en: 'A website with bookings for a nail studio' },
+      s: { es: 'Mely trabaja sola: le pedían cita por WhatsApp mientras hacía uñas, y podía perder citas.', en: 'Mely works alone: clients asked for appointments on WhatsApp while she was doing nails, and she could lose bookings.' },
+      d: { es: 'Las clientas se prueban el diseño y reservan ellas mismas desde la web, con Square.', en: 'Clients try on the design and book by themselves on the website, with Square.' },
+      f: [[LH, { es: '99 rendimiento, 100 accesibilidad, en móvil', en: '99 performance, 100 accessibility, on mobile' }], [Y, '2026']],
+      r: [['v', V + 'nails-scroll-d', 1280, 800, 'd'], ['v', V + 'nails-portada-m', 586, 1268, 'm'], ['v', V + 'nails-disena-m', 586, 1268, 'm']],
+      l: [['nails/', { es: 'Ver el caso', en: 'See the case' }], ['https://nailsbymelyg.com/', 'nailsbymelyg.com']] },
+    { id: 'kronox', n: 'Kronox', home: 'kronox/', c: 'web two', k: { es: 'Web y panel para un director de videoclips', en: 'Website and panel for a music video director' },
+      s: { es: 'Negociaba el precio con cada cliente por WhatsApp.', en: 'He negotiated the price with every client over WhatsApp.' },
+      d: TZ.kronox.s,
+      f: [[LH, { es: '100 accesibilidad, 100 SEO, en móvil', en: '100 accessibility, 100 SEO, on mobile' }], [HC, { es: 'HTML, CSS, JavaScript y Firebase', en: 'HTML, CSS, JavaScript and Firebase' }], [Y, '2026']],
+      r: [['v', V + 'kronox-portada-d', 1280, 800, 'd', { es: 'La web', en: 'The website' }], ['v', V + 'kronox-portada-m', 665, 1440, 'm'], ['i', 'img/kpanel-m.webp', 390, 844, '', { es: 'Su panel, desde el móvil', en: 'His panel, on his phone' }]],
+      l: [['kronox/', { es: 'Ver el caso', en: 'See the case' }], ['https://kronoxprod.netlify.app/', 'kronoxprod.netlify.app']] },
+    { id: 'amigos', n: 'Entre Amigos', c: 'web flow', k: { es: 'App web para coordinar ayuda, hecha en una semana', en: 'A web app to coordinate aid, built in one week' },
+      s: { es: 'Una semana para coordinar la ayuda tras los terremotos en Venezuela.', en: 'One week to coordinate aid after the earthquakes in Venezuela.' },
+      d: { es: 'Una app web ligera para publicar necesidades y coordinar acopio, locales, donantes y voluntarios. No llegó a publicarse porque otra iniciativa salió antes.', en: 'A light web app to post needs and coordinate collection, venues, donors and volunteers. It was never published because another initiative launched first.' },
+      f: [[Y, '2026'], [HC, 'HTML, CSS y JavaScript']],
+      r: [['v', V + 'amigos-portada-m', 665, 1440], ['i', 'img/ea/s1.webp', 390, 844], ['i', 'img/ea/s4.webp', 390, 844], ['i', 'img/ea/s5.webp', 390, 844]],
+      l: [['demos/entre-amigos.html', { es: 'Ver la demo', en: 'See the demo' }, 1]] }
+  ];
+  var CR = [
+    { id: 'cebritart', n: 'Cebritart', c: 'cr', k: { es: 'Portfolio de un ilustrador fallero', en: 'Portfolio for a Fallas illustrator' },
+      s: { es: 'Miguel Ruiz dibuja València a tinta y quiere ser artista fallero.', en: 'Miguel Ruiz draws València in ink and wants to become a Fallas artist.' },
+      d: { es: 'Su web es su taller: la pared con sus láminas, el corcho con lo que se hizo viral y una mesa para colorear sus dibujos.', en: 'His website is his studio: the wall with his prints, the corkboard with what went viral and a table to colour his drawings.' },
+      r: [['v', V + 'cebritart-portada-d', 1280, 800], ['v', V + 'cebritart-capella-d', 1280, 800, 'm'], ['v', V + 'cebritart-nit-d', 1280, 800, 'm']],
+      l: [['https://cebritart.com/', { es: 'Ver la web', en: 'Visit the site' }, 1]] },
+    { id: 'jairo', n: 'Jairo Azogue', c: 'cr', k: { es: 'Portfolio de un editor de vídeo', en: 'Portfolio for a video editor' },
+      s: { es: 'Jairo dirige y edita vídeo: videoclips, motion, 3D e identidad.', en: 'Jairo directs and edits video: music videos, motion, 3D and identity.' },
+      d: { es: 'Su trabajo ordenado por tipo de pieza, y sus herramientas como si fueran su escritorio.', en: 'His work sorted by type of piece, and his tools shown as if they were his desk.' },
+      r: [['v', V + 'jairo-portada-d', 1280, 800]],
+      l: [['https://jairoazogue.com/', { es: 'Ver la web', en: 'Visit the site' }, 1]] }
+  ];
+  put('#cases', UX.map(proj).join('') + '<div class="pair">' + PAIR.map(proj).join('') + '</div>');
+  put('#webs', WB.map(proj).join(''));
+  put('#duo', CR.map(proj).join(''));
+  /* Claroscuro y DTR abren el visor, como antes */
+  [['claroscuro', 'cc', 1], ['dtr', 'dtr', 0]].forEach(function (x) { $$('#' + x[0] + ' .p8-l .lk:not(.lk2)').forEach(function (a) { a.setAttribute('role', 'button'); a.dataset.lb = x[1]; a.dataset.i = x[2]; }); });
+  root.classList.add('v8');
+})();
 
 /* logos: se cargan en línea para animar sus piezas (la entrada de la web anterior) y se igualan por superficie, no por ancho */
 (function () {
@@ -386,6 +544,7 @@ function lbShow() {
 }
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-lb]'); if (!b) return;
+  if (b.tagName === 'A') e.preventDefault();
   lbG = b.dataset.lb; lbI = +b.dataset.i || 0; lastF = b; lbShow(); lb.showModal();
 });
 var mv = function (d) { lbI = (lbI + d + LB[lbG].length) % LB[lbG].length; lbShow(); };
@@ -448,7 +607,7 @@ $$('.mid .dec li').forEach(function (l) { dio.observe(l); });
 /* color: cada proyecto tiñe la página al llegar a él */
 var tio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) document.body.dataset.th = e.target.dataset.th || ''; }); }, { rootMargin: '-50% 0px -50% 0px' });
 $$('#top, .sec-h, #estilo, #marcas, #perfil, #contacto').forEach(function (e) { e.dataset.th = ''; tio.observe(e); });
-['justo', 'cita', 'claroscuro', 'dtr', 'nails', 'kronox', 'amigos'].forEach(function (id) { var e = document.getElementById(id); if (e) { e.dataset.th = id; tio.observe(e); } });
+(PAGE ? ['justo', 'cita', 'claroscuro', 'dtr', 'nails', 'kronox', 'amigos'] : []).forEach(function (id) { var e = document.getElementById(id); if (e) { e.dataset.th = id; tio.observe(e); } });
 if (PAGE) document.body.dataset.th = PAGE;
 
 /* scroll con inercia */
@@ -519,7 +678,128 @@ var P = [
     pc: [[35,70,.05,.36,'Logotipo'],[84,132,.05,.9,'Saludo'],[145,231,.05,.95,'Botón principal'],[249,269,.05,.5,'Título de sección'],[274,360,.05,.95,'Tarjeta de cita'],[369,412,.05,.95,'Fila de lista'],[412,456,.05,.95,'Fila de lista'],[489,522,.25,.75,'Enlace de llamada'],[524,542,.05,.9,'Nota legal']] }
 ];
 var hero = $('#top');
-if (hero) (function () {
+/* portada v8: del Figma a la web. A la izquierda del divisor, el lienzo real de Figma de Justo con sus capas reales;
+   a la derecha, la misma pantalla en la web. Al pasar por la pantalla (o tocarla) se marca su capa con su tamaño del archivo. */
+if (hero && root.classList.contains('v8')) (function () {
+  var stg = $('#stg'), W = 402, H = 874;
+  /* nombres, posiciones y tamaños reales del marco «10 hoy» del archivo de Justo */
+  var LY = [['10 hoy', 0, 0, 0, 402, 874], ['contenido', 1, 20, 62, 362, 794], ['título', 2, 20, 62, 362, 44], ['muñeco y mensaje', 2, 20, 122, 362, 96],
+    ['selector de comida', 2, 20, 234, 362, 52], ['atajos', 2, 20, 302, 362, 44], ['opciones', 2, 20, 362, 362, 378], ['plato elegido', 2, 0, 0, 0, 0, 1],
+    ['barra de estado', 1, 0, 0, 402, 54], ['pestañas', 1, 20, 790, 362, 64]];
+  var LEAF = LY.filter(function (l) { return l[1] === 2 && !l[6] || l[0] === 'barra de estado' || l[0] === 'pestañas'; });
+  stg.removeAttribute('aria-hidden'); stg.className = 'stg fwm';
+  stg.innerHTML = '<div class="fw" id="fw">' +
+    '<div class="fw-web"><div class="fw-ph"><div class="ph"><div class="scr"><img src="' + FIG + 'justo-hoy.webp?v=4" alt="' + (EN ? 'Justo, Today screen, coded' : 'Justo, pantalla Hoy, ya en la web') + '"></div></div></div></div>' +
+    '<div class="fw-fig"><img class="fw-cap" src="' + V + 'justo-figma.webp" alt="' + (EN ? 'Justo in Figma, Today frame selected' : 'Justo en Figma, con el marco Hoy seleccionado') + '">' +
+    '<div class="fw-lp" role="group" aria-label="' + (EN ? 'Layers' : 'Capas') + '"><p>' + (EN ? 'Layers' : 'Capas') + '</p>' + LY.map(function (l, k) {
+      return '<button type="button" data-k="' + k + '" data-l="' + l[1] + '"' + (l[6] ? ' class="off" disabled' : '') + '><i>' + (l[1] === 2 ? '▢' : '#') + '</i>' + l[0] + '</button>';
+    }).join('') + '<small>' + (EN ? 'Hover the screen to see its layers' : 'Pasa por la pantalla para ver sus capas') + '</small></div></div>' +
+    '<div class="fw-ins" aria-live="polite"><b></b></div>' +
+    '<div class="fw-dv" role="slider" tabindex="0" aria-label="' + (EN ? 'Move the divider between Figma and the web' : 'Mover el divisor entre Figma y la web') + '" aria-valuemin="0" aria-valuemax="100">' +
+    '<i><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 2 9l5 5M11 4l5 5-5 5"/></svg></i>' +
+    '<span class="a">' + (EN ? 'In Figma' : 'En Figma') + '</span><span class="b">' + (EN ? 'On the web' : 'En la web') + '</span></div></div>';
+  var fw = $('#fw'), fig = $('.fw-fig', fw), cap = $('.fw-cap', fw), ph = $('.fw-ph', fw), lp = $('.fw-lp', fw), ins = $('.fw-ins', fw), dv = $('.fw-dv', fw), G = {}, f = null, pin = -1;
+  function geom() {
+    var w = fw.clientWidth, h = fw.clientHeight, narrow = w < 640;
+    var SH = Math.min(h * (narrow ? .8 : .76), 640), SW = SH * W / H, b = Math.max(6, SW * .035);
+    var SX = Math.round((narrow ? w * .5 : (196 + w) / 2) - SW / 2), SY = Math.round((h - SH) / 2 - (narrow ? 14 : 18));
+    G = { w: w, h: h, SW: SW, SH: SH, SX: SX, SY: SY, k: SW / W, narrow: narrow };
+    ph.style.cssText = 'left:' + (SX - b) + 'px;top:' + (SY - b) + 'px;width:' + (SW + 2 * b) + 'px;height:' + (SH + 2 * b) + 'px;--b:' + b + 'px;--R:' + (SW * .14 + b) + 'px';
+    /* en la captura, el marco «Hoy» ocupa 294 × 640 px desde (604, 150) */
+    var s = SW / 294; cap.style.cssText = 'width:' + 1440 * s + 'px;left:' + (SX - 604 * s) + 'px;top:' + (SY - 150 * s) + 'px';
+    dv.querySelector('i').style.top = (SY + SH / 2 - 22) + 'px';
+    $$('span', dv).forEach(function (e) { e.style.top = (SY + SH + 26) + 'px'; });
+    if (f === null) f = (SX + SW * .46) / w;
+    set(f);
+    if (pin >= 0) show(pin);
+  }
+  function set(v) {
+    f = Math.max(0, Math.min(1, v)); var x = f * G.w;
+    fw.style.setProperty('--x', x + 'px');
+    dv.setAttribute('aria-valuenow', Math.round(f * 100));
+    dv.setAttribute('aria-valuetext', f > .98 ? (EN ? 'All Figma' : 'Todo Figma') : f < .02 ? (EN ? 'All web' : 'Todo web') : Math.round(f * 100) + '% Figma');
+  }
+  function show(k) {
+    $$('button', lp).forEach(function (e) { e.classList.toggle('on', +e.dataset.k === k); });
+    if (k < 0) { ins.classList.remove('on'); return; }
+    var l = LY[k], K = G.k;
+    ins.style.cssText = 'left:' + (G.SX + l[2] * K) + 'px;top:' + (G.SY + l[3] * K) + 'px;width:' + l[4] * K + 'px;height:' + l[5] * K + 'px';
+    $('b', ins).textContent = l[0] + ' · ' + l[4] + ' × ' + l[5];
+    ins.classList.add('on');
+  }
+  function at(e) {
+    var r = fw.getBoundingClientRect(), x = (e.clientX - r.left - G.SX) / G.k, y = (e.clientY - r.top - G.SY) / G.k;
+    if (x < 0 || y < 0 || x > W || y > H) return -1;
+    for (var i = 0; i < LEAF.length; i++) { var l = LEAF[i]; if (x >= l[2] && x <= l[2] + l[4] && y >= l[3] && y <= l[3] + l[5]) return LY.indexOf(l); }
+    return 0;
+  }
+  fw.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || drag || lp.contains(e.target) || pin >= 0) return; show(at(e)); });
+  fw.addEventListener('pointerleave', function () { if (pin < 0) show(-1); });
+  fw.addEventListener('click', function (e) { if (dv.contains(e.target) || lp.contains(e.target)) return; var k = at(e); pin = k === pin ? -1 : k; show(pin); });
+  $$('button', lp).forEach(function (bt) {
+    var k = +bt.dataset.k;
+    bt.addEventListener('pointerenter', function () { show(k); });
+    bt.addEventListener('focus', function () { show(k); });
+    bt.addEventListener('blur', function () { if (pin < 0) show(-1); });
+    bt.addEventListener('click', function () { pin = k === pin ? -1 : k; show(pin); });
+  });
+  var drag = false;
+  dv.addEventListener('pointerdown', function (e) { drag = true; fw.classList.remove('go'); dv.setPointerCapture(e.pointerId); show(pin); e.preventDefault(); });
+  dv.addEventListener('pointermove', function (e) { if (!drag) return; var r = fw.getBoundingClientRect(); set((e.clientX - r.left) / r.width); });
+  dv.addEventListener('pointerup', function () { drag = false; });
+  dv.addEventListener('pointercancel', function () { drag = false; });
+  dv.addEventListener('keydown', function (e) {
+    var d = { ArrowLeft: -.05, ArrowRight: .05, ArrowDown: -.05, ArrowUp: .05 }[e.key];
+    if (d) { fw.classList.add('go'); set(f + d); e.preventDefault(); }
+    if (e.key === 'Home' || e.key === 'End') { fw.classList.add('go'); set(e.key === 'Home' ? 0 : 1); e.preventDefault(); }
+  });
+  geom();
+  /* el divisor barre de «todo Figma» a su sitio */
+  var to = f, sweep = function (ms) { set(1); setTimeout(function () { fw.classList.add('go'); set(to); }, ms); };
+  /* intro (una vez por sesión): el lienzo real ocupa la pantalla y se encoge hasta su sitio en la portada.
+     Solo espera a las dos imágenes reales; si tardan más de 300 ms se ve una línea de carga. Se salta con clic, tecla o scroll. */
+  var IX = root.classList.contains('ix-on');
+  var endIx = function () { root.classList.remove('ix-on', 'ix-hold', 'ix-ready'); try { sessionStorage.setItem('ix', '1'); } catch (e) {} };
+  if (IX && !reduce && scrollY < 40 && !location.hash) intro(); else { if (IX) endIx(); if (!reduce) sweep(700); }
+  function intro() {
+    var L = typeof lenis !== 'undefined' && lenis, raf = 0, tms = [], over = false;
+    if (L) L.stop();
+    var fin = fw.getBoundingClientRect(), R0 = parseFloat(getComputedStyle(fw).borderTopLeftRadius) || 0;
+    var A = { x: 0, y: 0, w: innerWidth, h: innerHeight, r: 0 }, Z = { x: fin.left, y: fin.top, w: fin.width, h: fin.height, r: R0 };
+    var box = function (b) { fw.style.left = b.x + 'px'; fw.style.top = b.y + 'px'; fw.style.width = b.w + 'px'; fw.style.height = b.h + 'px'; fw.style.borderRadius = b.r + 'px'; geom(); };
+    var sk = document.createElement('button'); sk.type = 'button'; sk.className = 'fw-sk'; sk.textContent = EN ? 'Skip' : 'Saltar';
+    var ld = document.createElement('i'); ld.className = 'fw-ld'; ld.setAttribute('aria-hidden', 'true');
+    fw.appendChild(sk); fw.appendChild(ld);
+    f = 1; fw.classList.add('ix'); box(A); root.classList.add('ix-ready');
+    var stop = function (e) { if (over) return; over = true; tms.forEach(clearTimeout); cancelAnimationFrame(raf);
+      if (e && e.type === 'keydown' && e.key !== 'Tab') e.preventDefault(); /* la tecla que salta la intro no mueve la página */
+      ['keydown', 'wheel', 'touchmove'].forEach(function (ev) { removeEventListener(ev, stop); });
+      fw.classList.remove('ix', 'ld', 'sh'); fw.style.cssText = ''; sk.remove(); ld.remove(); f = to; geom(); endIx(); if (L) L.start(); };
+    sk.addEventListener('click', stop);
+    addEventListener('keydown', stop); ['wheel', 'touchmove'].forEach(function (ev) { addEventListener(ev, stop, { passive: true }); });
+    var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    var shrink = function () {
+      if (over) return; fw.classList.remove('ld'); fw.classList.add('sh');
+      var t0 = performance.now(), D = 1150, held = true;
+      (function step(now) {
+        if (over) return;
+        var k = Math.min(1, (now - t0) / D), e = ease(k);
+        if (held && k > .3) { held = false; root.classList.remove('ix-hold'); }
+        box({ x: A.x + (Z.x - A.x) * e, y: A.y + (Z.y - A.y) * e, w: A.w + (Z.w - A.w) * e, h: A.h + (Z.h - A.h) * e, r: A.r + (Z.r - A.r) * e });
+        if (k < 1) { raf = requestAnimationFrame(step); return; }
+        over = true; ['keydown', 'wheel', 'touchmove'].forEach(function (ev) { removeEventListener(ev, stop); });
+        fw.classList.remove('ix', 'sh'); fw.style.cssText = ''; sk.remove(); ld.remove(); geom(); endIx(); if (L) L.start(); sweep(250);
+      })(t0);
+    };
+    var imgs = [cap, $('.fw-web img', fw)], ok = function (i) { return i.complete && i.naturalWidth > 0; };
+    tms.push(setTimeout(function () { if (!imgs.every(ok)) fw.classList.add('ld'); }, 300));
+    tms.push(setTimeout(stop, 4500)); /* red muy lenta: se entra directo */
+    var wait = function () { if (over) return; if (imgs.every(ok)) tms.push(setTimeout(shrink, 650)); else tms.push(setTimeout(wait, 60)); };
+    wait();
+  }
+  var rz; if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(rz); rz = setTimeout(geom, 120); }).observe(fw);
+})();
+if (hero && !root.classList.contains('v8')) (function () {
 var cur = 0, stg = $('#stg'), dev = $('#dev'), lay = $('#lay'), items = [], tm = [], auto, G = {}, phase = 0, hover = false, live = true;
 var th = $('#th');
 P.forEach(function (p, j) {
@@ -561,7 +841,7 @@ function step(n) {
 function build() {
   tm.forEach(clearTimeout); tm = []; phase = 0;
   var p = P[cur], url = 'url(' + FIG + p.img + '.webp?v=4)';
-  hero.style.setProperty('--tint', p.tint); hd.style.setProperty('--tint', p.tint);
+  if (!root.classList.contains('v8')) { hero.style.setProperty('--tint', p.tint); hd.style.setProperty('--tint', p.tint); }
   [].forEach.call(th.children, function (b, j) { b.classList.toggle('on', j === cur); });
   $('#cs').href = '#' + p.id;
   $('#pe').textContent = '';
@@ -636,7 +916,9 @@ addEventListener('keydown', function (e) {
   if (!live || lb.open || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === 'ArrowRight') go((cur + 1) % P.length); if (e.key === 'ArrowLeft') go((cur + P.length - 1) % P.length);
 });
-var rz, lw = innerWidth; addEventListener('resize', function () { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(rz); rz = setTimeout(build, 250); });
+/* si el escenario cambia de tamaño (barra del móvil, fuentes, giro), las piezas se recolocan */
+var rz, fit = function () { if (Math.abs(stg.clientWidth - G.w) < 2 && Math.abs(stg.clientHeight - G.h) < 2) return; clearTimeout(rz); rz = setTimeout(build, 250); };
+if (window.ResizeObserver) new ResizeObserver(fit).observe(stg); else addEventListener('resize', fit);
 if (document.readyState === 'complete') build(); else addEventListener('load', build);
 })();
 /* textos por líneas: cada párrafo entra línea a línea con una máscara, como los títulos */
@@ -703,7 +985,7 @@ if (document.readyState === 'complete') build(); else addEventListener('load', b
 /* al abrir un caso (como en la web anterior): en las webs se escribe su código; en UX/UI se dibuja un lienzo de Figma */
 (function () {
   var unhide = function () { document.documentElement.classList.remove('intro-on'); };
-  if (!PAGE || reduce) return unhide();
+  if (!PAGE || reduce || root.classList.contains('v8')) return unhide();
   var pc = CASES.filter(function (c) { return c.id === PAGE; })[0], pw = WEBS.filter(function (w) { return w.id === PAGE; })[0];
   var o = pc || pw; if (!o) return unhide();
   var el = document.createElement('div'), tm = [], over = false, h1 = $('#cp .big-t');
@@ -753,7 +1035,7 @@ if (document.readyState === 'complete') build(); else addEventListener('load', b
 /* intro de la portada: un marco de Figma se dibuja con la portada dentro y crece hasta ser la web */
 (function () {
   var R = document.documentElement;
-  if (!R.classList.contains('ix-on')) return;
+  if (!R.classList.contains('ix-on') || R.classList.contains('v8')) return;
   var body = document.body, done = false, tm = [], raf = 0;
   var end = function () { R.classList.remove('ix-on', 'ix-hold'); try { sessionStorage.setItem('ix', '1'); } catch (e) {} };
   if (PAGE || reduce || !hero || scrollY > 40) return end();
@@ -837,7 +1119,7 @@ if (document.readyState === 'complete') build(); else addEventListener('load', b
   on(); if (mq.addEventListener) mq.addEventListener('change', on);
   /* carrusel de "Para creativos": puntos e inclinación según la posición */
   var duo = $('#duo');
-  if (duo) {
+  if (duo && !R.classList.contains('v8')) {
     var dots = document.createElement('div'); dots.className = 'duo-dots'; dots.setAttribute('aria-hidden', 'true');
     dots.innerHTML = $$('.du', duo).map(function () { return '<i></i>'; }).join('');
     duo.parentNode.insertBefore(dots, duo.nextSibling);
@@ -870,5 +1152,119 @@ if (document.readyState === 'complete') build(); else addEventListener('load', b
   };
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
   frame();
+})();
+
+/* ---------- v8: movimiento con intención ----------
+   1. Cita previa: el 12 se tacha y aparecen el 8 y el 6 (el rediseño quita pasos).
+   2. Tiras de pantallas (móvil): contador al deslizar y un amago de desliz la primera vez, para enseñar el gesto.
+   3. Escritorio: la segunda pantalla de cada par se asienta con el scroll. */
+(function () {
+  if (!root.classList.contains('v8')) return;
+  var mq = matchMedia('(max-width:760px)');
+  /* 1 */
+  var nums = $('.nums');
+  if (nums) { if (reduce) nums.classList.add('in'); else new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { nums.classList.add('in'); o.disconnect(); } }, { threshold: .5 }).observe(nums); }
+  /* 2 */
+  $$('.rail').forEach(function (r) {
+    var c = r.parentNode.querySelector('.rail-c'), num = c && c.querySelector('i'), touched = false;
+    var its = function () { return $$('.r-i', r).filter(function (x) { return x.offsetParent !== null; }); };
+    var upd = function () {
+      if (!num) return; var x = r.scrollLeft, best = 0, bd = 1e9;
+      its().forEach(function (it, k) { var d = Math.abs(it.offsetLeft - r.firstElementChild.offsetLeft - x); if (d < bd) { bd = d; best = k; } });
+      if (r.scrollLeft + r.clientWidth >= r.scrollWidth - 4) best = its().length - 1;
+      if (num.textContent !== String(best + 1)) { num.textContent = best + 1; c.classList.remove('tk'); void c.offsetWidth; c.classList.add('tk'); }
+      c.classList.toggle('moved', x > 8);
+    };
+    r.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true });
+    ['pointerdown', 'touchstart', 'wheel', 'keydown'].forEach(function (ev) { r.addEventListener(ev, function () { touched = true; }, { passive: true }); });
+    r.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault();
+      var w = (its()[0] || r).getBoundingClientRect().width + 12; r.scrollBy({ left: e.key === 'ArrowRight' ? w : -w, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    if (!reduce && r.dataset.n > 1) new IntersectionObserver(function (es, o) {
+      if (!es[0].isIntersecting || !mq.matches) return; o.disconnect();
+      setTimeout(function () { if (touched || r.scrollLeft > 4) return; r.classList.add('hint'); setTimeout(function () { r.classList.remove('hint'); }, 1300); }, 500);
+    }, { threshold: .8 }).observe(r);
+  });
+})();
+
+/* ---------- v8: Cita previa, el 8 y el 6 filtran la tira de pasos ----------
+   8 = primera vez (con bienvenida y tarjeta); 6 = las siguientes (empieza en Inicio). Las pantallas se recolocan con FLIP. */
+(function () {
+  if (!root.classList.contains('v8')) return;
+  var box = $('#cita'), nums = box && $('.nums', box); if (!nums) return;
+  var rail = $('.rail', box), c = $('.rail-c', box);
+  function pick(n) {
+    var bs = $$('button.num', nums); if (bs.every(function (b) { return b.getAttribute('aria-pressed') === String(b.dataset.f === n); })) return;
+    bs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === n); });
+    var its = $$('.r-i', rail), first = its.map(function (e) { return e.getBoundingClientRect(); });
+    rail.classList.toggle('six', n === '6'); rail.dataset.n = n;
+    if (c) { c.querySelector('b').innerHTML = '<i>1</i> / ' + n; }
+    rail.scrollLeft = 0;
+    if (reduce) return;
+    its.forEach(function (e, k) {
+      if (e.offsetParent === null) return;
+      var r = e.getBoundingClientRect(), a = first[k], fresh = !a.width;
+      if (fresh) { e.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.16,1,.3,1)', delay: 60 * k }); return; }
+      var dx = a.left - r.left, dy = a.top - r.top, s = a.width / r.width;
+      e.animate([{ transformOrigin: '0 0', transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')' }, { transformOrigin: '0 0', transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
+    });
+  }
+  nums.addEventListener('click', function (e) { var b = e.target.closest('button.num'); if (b) pick(b.dataset.f); });
+})();
+
+/* ---------- v8: Claroscuro en vivo ----------
+   Contraste con la fórmula de WCAG 2.x. «Proponer color» mantiene el tono y la saturación del texto
+   y mueve solo la luminosidad, lo mínimo para llegar a 4,5:1. */
+(function () {
+  var el = $('#ccl'); if (!el) return;
+  var T = EN ? { k: 'Try it: pick two colours', h: 'Choose the day and time', c: 'Sample text from the Appointments app', fg: 'Text', bg: 'Background', fail: 'Fails AA', ok: 'Passes AA', need: 'Needs 4.5:1', go: 'Suggest a colour', back: 'Try again', hint: 'Keeps the hue and changes the lightness as little as possible.', pass: 'It already passes: try another text colour.', no: 'No colour with this hue reaches 4.5:1 on this background.', dk: 'Same hue, just darker', lt: 'Same hue, just lighter' }
+    : { k: 'Pruébalo: elige dos colores', h: 'Elige el día y la hora', c: 'Texto de ejemplo de la app de Cita previa', fg: 'Texto', bg: 'Fondo', fail: 'No pasa AA', ok: 'Pasa AA', need: 'Hace falta 4,5:1', go: 'Proponer color', back: 'Volver a probar', hint: 'Mantiene el tono y cambia la luminosidad lo mínimo.', pass: 'Ya pasa: prueba con otro color de texto.', no: 'Con este tono no hay color que llegue a 4,5:1 sobre este fondo.', dk: 'Mismo tono, solo más oscuro', lt: 'Mismo tono, solo más claro' };
+  var st = { fg: '#9AA3AE', bg: '#FFFFFF' }, orig = null;
+  var row = function (id, lab) { return '<label class="ccl-r"><input type="color" data-c="' + id + '" aria-label="' + lab + '"><span>' + lab + '</span><input type="text" data-h="' + id + '" spellcheck="false" maxlength="7" aria-label="' + lab + ', hex"></label>'; };
+  el.innerHTML = '<p class="ccl-k">' + T.k + '</p><div class="ccl-s"><b>' + T.h + '</b><span>' + T.c + '</span></div>' +
+    '<div class="ccl-g"><div class="ccl-in">' + row('fg', T.fg) + row('bg', T.bg) + '</div>' +
+    '<div class="ccl-o" aria-live="polite"><b class="ccl-n"></b><p><span class="ccl-t"></span><small>' + T.need + '</small></p></div></div>' +
+    '<p class="ccl-a"><button type="button" class="ccl-btn"></button><span class="ccl-m"></span></p>';
+  var hx = function (h) { h = h.trim().replace(/^#?/, '#').toUpperCase(); return /^#[0-9A-F]{6}$/.test(h) ? h : null; };
+  var rgb = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); };
+  var lum = function (h) { var c = rgb(h).map(function (v) { return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  var ratio = function (a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+  var toHsl = function (h) { var c = rgb(h), mx = Math.max.apply(0, c), mn = Math.min.apply(0, c), l = (mx + mn) / 2, d = mx - mn, s = 0, H = 0;
+    if (d) { s = d / (1 - Math.abs(2 * l - 1)); H = mx === c[0] ? ((c[1] - c[2]) / d) % 6 : mx === c[1] ? (c[2] - c[0]) / d + 2 : (c[0] - c[1]) / d + 4; H *= 60; if (H < 0) H += 360; }
+    return [H, s, l]; };
+  var toHex = function (H, s, l) { var C = (1 - Math.abs(2 * l - 1)) * s, X = C * (1 - Math.abs((H / 60) % 2 - 1)), m = l - C / 2, k = Math.floor(H / 60) % 6;
+    var p = [[C, X, 0], [X, C, 0], [0, C, X], [0, X, C], [X, 0, C], [C, 0, X]][k];
+    return '#' + p.map(function (v) { return ('0' + Math.round((v + m) * 255).toString(16)).slice(-2); }).join('').toUpperCase(); };
+  /* busca, hacia oscuro y hacia claro, el primer paso de luminosidad que pasa, y se queda con el más cercano */
+  var fix = function (fg, bg) { var q = toHsl(fg), best = null;
+    [-1, 1].forEach(function (dir) { for (var i = 1; i <= 1000; i++) { var l = q[2] + dir * i / 1000; if (l < 0 || l > 1) break; var h = toHex(q[0], q[1], l);
+      if (ratio(h, bg) >= 4.5) { if (!best || i < best.i) best = { h: h, i: i, dir: dir }; break; } } });
+    return best; };
+  var fmt = function (r) { var v = (Math.floor(r * 10) / 10).toFixed(1); return (EN ? v : v.replace('.', ',')) + ':1'; };
+  var btn = $('.ccl-btn', el), msg = $('.ccl-m', el);
+  function paint() {
+    el.style.setProperty('--fg', st.fg); el.style.setProperty('--bgc', st.bg);
+    ['fg', 'bg'].forEach(function (k) { var c = $('[data-c="' + k + '"]', el), t = $('[data-h="' + k + '"]', el); c.value = st[k].toLowerCase(); if (document.activeElement !== t) t.value = st[k]; });
+    var r = ratio(st.fg, st.bg), pass = r >= 4.5;
+    $('.ccl-n', el).textContent = fmt(r);
+    var t = $('.ccl-t', el); t.textContent = pass ? T.ok : T.fail; t.className = 'ccl-t ' + (pass ? 'ok' : 'ko');
+    btn.classList.toggle('alt', !!orig);
+    if (orig) { btn.textContent = T.back; btn.disabled = false; return; }
+    btn.textContent = T.go; btn.disabled = pass; msg.textContent = pass ? T.pass : T.hint;
+  }
+  function set(k, v) { orig = null; st[k] = v; paint(); }
+  $$('input[type=color]', el).forEach(function (i) { i.addEventListener('input', function () { set(i.dataset.c, i.value.toUpperCase()); }); });
+  $$('input[type=text]', el).forEach(function (i) {
+    i.addEventListener('input', function () { var v = hx(i.value); i.classList.toggle('bad', !v && i.value.length >= 6); if (v) set(i.dataset.h, v); });
+    i.addEventListener('blur', function () { i.classList.remove('bad'); i.value = st[i.dataset.h]; });
+  });
+  btn.addEventListener('click', function () {
+    if (orig) { st.fg = orig; orig = null; paint(); return; }
+    var f = fix(st.fg, st.bg); if (!f) { msg.textContent = T.no; return; }
+    orig = st.fg; st.fg = f.h; paint();
+    msg.textContent = (f.dir < 0 ? T.dk : T.lt) + ': ' + orig + ' → ' + f.h;
+  });
+  paint();
 })();
 })();

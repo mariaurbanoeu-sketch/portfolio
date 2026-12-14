@@ -649,3 +649,6 @@ html.ix-hold .hero *{animation-play-state:paused!important}
   html.mv .bt.in .tl{clip-path:inset(0 0 0 0 round 18px)}
   html.mv .bt:nth-child(2) .tl{transition-delay:.12s}html.mv .bt:nth-child(3) .tl{transition-delay:.24s}
 }
+/* en táctil, terminado el montaje la captura completa manda: sin piezas encima que puedan descuadrarse ni robar el scroll */
+@media (hover:none){.lay.f .pc.in,.lay.vid .pc{visibility:hidden}}
+@media (max-width:760px){.stp{font-size:.78rem;max-width:100%}.stp>span{padding:0 .45rem}.stp i{width:16px}.stp em{display:none}}
